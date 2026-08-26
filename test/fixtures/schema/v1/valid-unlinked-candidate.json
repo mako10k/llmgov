@@ -1,0 +1,83 @@
+{
+  "schema": "llmgov.rule-bundle/v1",
+  "bundle_digest": {
+    "algorithm": "sha256",
+    "value": "571444f981783d3b66a0a638b08a9cdfa7d8b93ac5872e7a2fe969dff3517190"
+  },
+  "entrypoints": [
+    {
+      "key": {
+        "domain": "delivery",
+        "namespace": ["service"],
+        "name": "SERVICE_POLICY"
+      },
+      "revision": {
+        "algorithm": "sha256",
+        "value": "f620c10385c5dccba4f416663f3a6f89ac58d450fb55123094e431618d5b4c19"
+      }
+    }
+  ],
+  "rules": [
+    {
+      "schema": "llmgov.rule/v1",
+      "revision": {
+        "algorithm": "sha256",
+        "value": "f620c10385c5dccba4f416663f3a6f89ac58d450fb55123094e431618d5b4c19"
+      },
+      "rule": {
+        "key": {
+          "domain": "delivery",
+          "namespace": ["service"],
+          "name": "SERVICE_POLICY"
+        },
+        "parents": [],
+        "scope": {
+          "profile": "llmgov.scope.opaque/v1",
+          "value": {
+            "service": "example"
+          }
+        },
+        "statement": {
+          "profile": "llmgov.statement.opaque/v1",
+          "value": {
+            "text": "The service follows its declared delivery policy."
+          }
+        },
+        "exception_policy": {
+          "mode": "deny"
+        }
+      }
+    },
+    {
+      "schema": "llmgov.rule/v1",
+      "revision": {
+        "algorithm": "sha256",
+        "value": "cf002429eca832902f5491d1cc3a54cb2be9443a581f70ffdfcaa78f6466148a"
+      },
+      "rule": {
+        "key": {
+          "domain": "delivery",
+          "namespace": ["organization"],
+          "name": "POTENTIAL_BASELINE"
+        },
+        "parents": [],
+        "scope": {
+          "profile": "llmgov.scope.opaque/v1",
+          "value": {
+            "area": "delivery"
+          }
+        },
+        "statement": {
+          "profile": "llmgov.statement.opaque/v1",
+          "value": {
+            "text": "Candidate upper rule requiring applicability review."
+          }
+        },
+        "exception_policy": {
+          "mode": "deny"
+        }
+      }
+    }
+  ],
+  "exclusive_groups": []
+}

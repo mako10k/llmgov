@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:llmgov:schema:exception-assessment:v1",
+  "title": "Llmgov ExceptionAssessment v1",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "llmgov.exception-assessment/v1"
+    },
+    "assessment_digest": {
+      "$ref": "urn:llmgov:schema:audit-common:v1#/$defs/Sha256DigestRef"
+    },
+    "bundle_digest": {
+      "$ref": "urn:llmgov:schema:audit-common:v1#/$defs/Sha256DigestRef"
+    },
+    "upper": {
+      "$ref": "urn:llmgov:schema:common:v1#/$defs/RuleRevisionRef"
+    },
+    "grant_digests": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "urn:llmgov:schema:audit-common:v1#/$defs/Sha256DigestRef"
+      }
+    },
+    "checker": {
+      "$ref": "urn:llmgov:schema:common:v1#/$defs/ProfiledValue"
+    },
+    "outcome": {
+      "enum": ["pass", "fail", "unknown"]
+    },
+    "evidence": {
+      "$ref": "urn:llmgov:schema:common:v1#/$defs/ProfiledValue"
+    },
+    "checked_at": {
+      "$ref": "urn:llmgov:schema:audit-common:v1#/$defs/Timestamp"
+    }
+  },
+  "required": [
+    "schema",
+    "assessment_digest",
+    "bundle_digest",
+    "upper",
+    "grant_digests",
+    "checker",
+    "outcome",
+    "evidence",
+    "checked_at"
+  ],
+  "additionalProperties": false
+}

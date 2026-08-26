@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:llmgov:schema:audit-common:v1",
+  "title": "Llmgov Audit Common v1",
+  "$defs": {
+    "Sha256DigestRef": {
+      "type": "object",
+      "properties": {
+        "algorithm": {
+          "const": "sha256"
+        },
+        "value": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": ["algorithm", "value"],
+      "additionalProperties": false
+    },
+    "Timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-[0-9]{2}T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\\.[0-9]{1,9})?(Z|[+-]([01][0-9]|2[0-3]):[0-5][0-9])$"
+    },
+    "ObligationKind": {
+      "enum": ["compatibility", "scope_containment", "relation_coverage"]
+    },
+    "AuditOutcome": {
+      "enum": ["pass", "fail", "unknown", "excepted", "not_applicable"]
+    }
+  }
+}

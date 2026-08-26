@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:llmgov:schema:audit-obligation:v1",
+  "title": "Llmgov AuditObligation v1",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "llmgov.audit-obligation/v1"
+    },
+    "obligation_digest": {
+      "$ref": "urn:llmgov:schema:audit-common:v1#/$defs/Sha256DigestRef"
+    },
+    "bundle_digest": {
+      "$ref": "urn:llmgov:schema:audit-common:v1#/$defs/Sha256DigestRef"
+    },
+    "kind": {
+      "$ref": "urn:llmgov:schema:audit-common:v1#/$defs/ObligationKind"
+    },
+    "lower": {
+      "$ref": "urn:llmgov:schema:common:v1#/$defs/RuleRevisionRef"
+    },
+    "upper": {
+      "$ref": "urn:llmgov:schema:common:v1#/$defs/RuleRevisionRef"
+    }
+  },
+  "required": [
+    "schema",
+    "obligation_digest",
+    "bundle_digest",
+    "kind",
+    "lower",
+    "upper"
+  ],
+  "additionalProperties": false
+}

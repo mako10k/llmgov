@@ -1,0 +1,127 @@
+{
+  "schema": "llmgov.adr-proposal-snapshot/v1",
+  "created_at": "2026-08-26T18:09:00+09:00",
+  "adr": {
+    "path": "docs/adr/0005-independent-pre-approval-review-gate.md",
+    "byte_sha256": "17afcb8ea0573a5ed6f3cc44a723381daeb78605da48f5300ea20575a0b6523d"
+  },
+  "repository_basis": {
+    "kind": "complete-path-manifest",
+    "manifest_path": "docs/reviews/adr-0005/repository-universe-v3.json",
+    "manifest_byte_sha256": "9fab62e61594e323d3193db08b791f71fe7ef7a9f4d8a2a755c494e07b7d4622",
+    "manifest_jcs_sha256": "de6fb2b81e2b5e8439c4fb11b49da69e4744299d679aa391b4462ce975ee843b",
+    "manifest_entry_count": 50,
+    "git_state": "unborn HEAD; project files are untracked"
+  },
+  "dependency_selection": {
+    "policy": "Every repository-basis manifest entry is in scope except the ADR candidate, which is bound separately, and the exact exclusions below.",
+    "default_role": "repository-context-and-reverse-reference-candidate",
+    "exact_exclusions": [
+      {
+        "path": "docs/reviews/adr-0005/README.md",
+        "reason": "Mutable navigation registry. Its freeze-time bytes remain visible in the repository-basis manifest, but registry status, authority, verdict, and qualification statements are never gate inputs."
+      }
+    ],
+    "role_overrides": [
+      {
+        "role": "accepted-identity-dependency",
+        "paths": [
+          "docs/adr/0001-pluggable-record-backends-and-address-notation.md",
+          "docs/adr/0002-normalized-rule-bundle-v1.md",
+          "docs/adr/0003-canonical-json-sha256-v1.md",
+          "docs/process/canonical-v1-validation.md",
+          "docs/specs/canonical-json-sha256-v1.md",
+          "docs/specs/normalized-rule-bundle-v1.md",
+          "schemas/Llmgov.Common.v1.schema.json",
+          "schemas/Llmgov.Rule.v1.schema.json",
+          "schemas/Llmgov.RuleBundle.v1.schema.json",
+          "scripts/canonical-v1.mjs",
+          "test/canonical-v1.test.mjs",
+          "test/vectors/canonical-v1.json"
+        ]
+      },
+      {
+        "role": "decision-evidence",
+        "paths": [
+          "docs/evidence/E-0401-decision-owner-preapproval-review-instruction.md",
+          "docs/evidence/E-0402-adr-0004-decision-owner-review.md",
+          "docs/evidence/E-0403-adr-0005-decision-owner-review.md",
+          "docs/evidence/README.md"
+        ]
+      },
+      {
+        "role": "review-policy-and-index",
+        "paths": [
+          "docs/adr/README.md",
+          "docs/reviews/README.md"
+        ]
+      },
+      {
+        "role": "prior-proposal-and-review-lineage",
+        "paths": [
+          "docs/reviews/adr-0005/attestation-pass-01.json",
+          "docs/reviews/adr-0005/pass-01-final-review.md",
+          "docs/reviews/adr-0005/proposal-snapshot-v1.json",
+          "docs/reviews/adr-0005/proposal-snapshot-v2.json",
+          "docs/reviews/adr-0005/repository-universe-v1.json",
+          "docs/reviews/adr-0005/repository-universe-v2.json"
+        ]
+      },
+      {
+        "role": "rejected-historical-context",
+        "paths": [
+          "docs/adr/0004-audit-protocol-v1.md",
+          "docs/process/audit-v1-validation.md",
+          "docs/reviews/2026-08-26-adr-0004-history-review.md",
+          "docs/specs/audit-protocol-v1.md",
+          "schemas/Llmgov.AuditCommon.v1.schema.json",
+          "schemas/Llmgov.AuditEvidenceSet.v1.schema.json",
+          "schemas/Llmgov.AuditObligation.v1.schema.json",
+          "schemas/Llmgov.AuditReceipt.v1.schema.json",
+          "schemas/Llmgov.ExceptionAssessment.v1.schema.json",
+          "schemas/Llmgov.ExceptionGrant.v1.schema.json",
+          "schemas/Llmgov.GovernanceState.v1.schema.json",
+          "scripts/audit-v1.mjs",
+          "test/audit-v1.test.mjs",
+          "test/fixtures/audit/v1/README.md",
+          "test/fixtures/audit/v1/invalid-coverage-pass-evidence.json",
+          "test/fixtures/audit/v1/valid-multiple-parents-evidence.json",
+          "test/fixtures/audit/v1/valid-unlinked-not-applicable-evidence.json"
+        ]
+      }
+    ]
+  },
+  "discovery_methods": [
+    "Resolve every local Markdown link from the ADR and recursively inspect linked evidence and policy documents.",
+    "Search the complete repository-basis manifest for reverse references to ADR-0005, C-0401 through C-0407, E-0401 through E-0404, all four exact identity input schemas, ProposalSnapshot, ReviewReport, ReviewPersistenceAttestation, ApprovalReceipt, and BF-01 through BF-03.",
+    "Inspect ADR index, Status, Decision Owner, Supersedes and Superseded-by metadata, and the review registry while treating registry statements as non-gate navigation only.",
+    "Inspect accepted ADR-0003 and its linked canonicalization artifacts because all identity preimages use that profile.",
+    "Inspect the complete 50-entry repository basis for implementation surfaces, stale status language, unbound review reuse, wildcard output exclusions, or policy conflicts not declared by the author."
+  ],
+  "output_exclusions": [
+    {
+      "path": "docs/reviews/adr-0005/pass-02-final-review.md",
+      "role": "review-body",
+      "reason": "The fresh review body is created after proposal freeze and is bound by ReviewReport."
+    },
+    {
+      "path": "docs/reviews/adr-0005/review-report-pass-02.json",
+      "role": "review-report-record",
+      "reason": "The closed ReviewReport record is created after body persistence and has a separate JCS identity."
+    },
+    {
+      "path": "docs/reviews/adr-0005/attestation-pass-02.json",
+      "role": "review-persistence-attestation",
+      "reason": "The closed attestation is created after reviewer readback and has a separate JCS identity."
+    },
+    {
+      "path": "docs/approvals/adr-0005-decision-v1.json",
+      "role": "approval-receipt",
+      "reason": "The exact ApprovalReceipt output can exist only after an explicit owner decision and is verified during the mechanical transition."
+    }
+  ],
+  "planned_implementation": {
+    "authorized": false,
+    "summary": "If ADR-0005 is later accepted, separately plan closed schemas and a deterministic verifier for the exact preimages, cross-record chain, live snapshot recheck, and transition."
+  }
+}

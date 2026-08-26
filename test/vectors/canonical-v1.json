@@ -1,0 +1,128 @@
+{
+  "schema": "llmgov.canonical-vectors/v1",
+  "profile": "llmgov-jcs-sha256/v1",
+  "jcs_cases": [
+    {
+      "id": "rfc8785-primitives",
+      "input": {
+        "numbers": [
+          333333333.3333333,
+          1e+30,
+          4.5,
+          0.002,
+          1e-27
+        ],
+        "string": "€$\u000f\nA'B\"\\\\\"/",
+        "literals": [
+          null,
+          true,
+          false
+        ]
+      },
+      "canonical": "{\"literals\":[null,true,false],\"numbers\":[333333333.3333333,1e+30,4.5,0.002,1e-27],\"string\":\"€$\\u000f\\nA'B\\\"\\\\\\\\\\\"/\"}",
+      "sha256": "2d5e01a318d0f0879ab568c4be289c8b1f64ef8921a53c6277d5e069978baacb"
+    },
+    {
+      "id": "rfc8785-property-order",
+      "input": {
+        "1": "One",
+        "€": "Euro Sign",
+        "\r": "Carriage Return",
+        "דּ": "Hebrew Letter Dalet With Dagesh",
+        "😀": "Emoji: Grinning Face",
+        "": "Control",
+        "ö": "Latin Small Letter O With Diaeresis"
+      },
+      "canonical": "{\"\\r\":\"Carriage Return\",\"1\":\"One\",\"\":\"Control\",\"ö\":\"Latin Small Letter O With Diaeresis\",\"€\":\"Euro Sign\",\"😀\":\"Emoji: Grinning Face\",\"דּ\":\"Hebrew Letter Dalet With Dagesh\"}",
+      "sha256": "5e321556d22018a9656991a9e94f77ec175fa193e52a2429d312f8419ec8b08c"
+    }
+  ],
+  "cases": [
+    {
+      "id": "multiple-parents",
+      "fixture": "../fixtures/schema/v1/valid-multiple-parents.json",
+      "rules": [
+        {
+          "key": {
+            "domain": "delivery",
+            "namespace": ["organization"],
+            "name": "OPERATIONS_BASELINE"
+          },
+          "revision": {
+            "algorithm": "sha256",
+            "value": "7f97badc4c6eb969f27b252c8eb06a623eb0a42185f8fd9934613db428616544"
+          },
+          "canonical_byte_length": 382
+        },
+        {
+          "key": {
+            "domain": "delivery",
+            "namespace": ["organization"],
+            "name": "SECURITY_BASELINE"
+          },
+          "revision": {
+            "algorithm": "sha256",
+            "value": "88ca43e5c61ef7afd1d11c4ebaaa93ca11556582385dfd85e739c77d9d163729"
+          },
+          "canonical_byte_length": 374
+        },
+        {
+          "key": {
+            "domain": "delivery",
+            "namespace": ["service", "auth"],
+            "name": "SERVICE_POLICY"
+          },
+          "revision": {
+            "algorithm": "sha256",
+            "value": "85a8e62d8618d36aae4844e4a4d10d5c71586d13ea470f057e33eb229b62a5a3"
+          },
+          "canonical_byte_length": 880
+        }
+      ],
+      "bundle": {
+        "digest": {
+          "algorithm": "sha256",
+          "value": "7e18581286709e9d7e8a66a13e1cf5e5a8d626e8b3e1b6fd3651bb0e68a29c12"
+        },
+        "canonical_byte_length": 2203
+      }
+    },
+    {
+      "id": "unlinked-candidate",
+      "fixture": "../fixtures/schema/v1/valid-unlinked-candidate.json",
+      "rules": [
+        {
+          "key": {
+            "domain": "delivery",
+            "namespace": ["organization"],
+            "name": "POTENTIAL_BASELINE"
+          },
+          "revision": {
+            "algorithm": "sha256",
+            "value": "cf002429eca832902f5491d1cc3a54cb2be9443a581f70ffdfcaa78f6466148a"
+          },
+          "canonical_byte_length": 382
+        },
+        {
+          "key": {
+            "domain": "delivery",
+            "namespace": ["service"],
+            "name": "SERVICE_POLICY"
+          },
+          "revision": {
+            "algorithm": "sha256",
+            "value": "f620c10385c5dccba4f416663f3a6f89ac58d450fb55123094e431618d5b4c19"
+          },
+          "canonical_byte_length": 372
+        }
+      ],
+      "bundle": {
+        "digest": {
+          "algorithm": "sha256",
+          "value": "571444f981783d3b66a0a638b08a9cdfa7d8b93ac5872e7a2fe969dff3517190"
+        },
+        "canonical_byte_length": 1219
+      }
+    }
+  ]
+}

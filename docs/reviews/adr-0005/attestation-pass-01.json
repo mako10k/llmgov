@@ -1,0 +1,14 @@
+{
+  "schema": "llmgov.review-persistence-attestation/v1",
+  "proposal_digest": "9d1664f7eef82d7f311b51aae5bec6cae1a4259f968a2ba12ed30ccd04d6bdf1",
+  "report_path": "docs/reviews/adr-0005/pass-01-final-review.md",
+  "report_byte_sha256": "c5a830ee57dfdee25ba637e0164e655dc638ef99fd4fa868e2f9aef722ab5822",
+  "reviewer_id": "fresh_adr5_snapshot_review",
+  "reviewer_freshness": "Fresh, non-authoring final reviewer; did not review any earlier snapshot in this candidate lineage.",
+  "verdict": "BLOCKED",
+  "inspected_scope_preserved": true,
+  "evidence_gaps_preserved": true,
+  "findings_preserved": true,
+  "faithful": true,
+  "readback_at": "2026-08-26T17:58:33+09:00"
+}

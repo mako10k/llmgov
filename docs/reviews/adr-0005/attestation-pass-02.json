@@ -1,0 +1,16 @@
+{
+  "schema": "llmgov.review-persistence-attestation/v1",
+  "proposal_digest": "70fa6c8d80c987716f0e7cae306bab33b52105a14259495d59849fcdfdd58c23",
+  "review_report_digest": "2a09f4df5651d438fdb57c891550c4327bf7a5cbebdde11035aaa2411a08074f",
+  "report_record_path": "docs/reviews/adr-0005/review-report-pass-02.json",
+  "body_path": "docs/reviews/adr-0005/pass-02-final-review.md",
+  "body_byte_sha256": "788bd66958c54c5b9af474537baad2923b7ad960773aadef463789f8ab3f4189",
+  "reviewer_id": "fresh_adr5_v3_decision_review",
+  "reviewer_freshness": "Fresh, non-authoring, read-only final reviewer; did not author ADR-0005 or review an earlier snapshot in this lineage and is distinct from fresh_adr5_snapshot_review.",
+  "verdict": "BLOCKED",
+  "inspected_scope_preserved": true,
+  "evidence_gaps_preserved": true,
+  "findings_preserved": false,
+  "faithful": false,
+  "readback_at": "2026-08-26T18:20:37+09:00"
+}

@@ -1,0 +1,132 @@
+{
+  "schema": "llmgov.audit-evidence-set/v1",
+  "bundle_digest": {
+    "algorithm": "sha256",
+    "value": "7e18581286709e9d7e8a66a13e1cf5e5a8d626e8b3e1b6fd3651bb0e68a29c12"
+  },
+  "evaluated_at": "2026-08-26T13:00:00+09:00",
+  "receipts": [
+    {
+      "schema": "llmgov.audit-receipt/v1",
+      "receipt_digest": {
+        "algorithm": "sha256",
+        "value": "0f81ea443bf805316f8c64b2179f3908126636b33e1763f943cbe5c25472b56c"
+      },
+      "bundle_digest": {
+        "algorithm": "sha256",
+        "value": "7e18581286709e9d7e8a66a13e1cf5e5a8d626e8b3e1b6fd3651bb0e68a29c12"
+      },
+      "obligation_digest": {
+        "algorithm": "sha256",
+        "value": "03470f23c2538a7c51762c84cbfeae9fb3758517a4fd4282e3796a9fcae71dfa"
+      },
+      "checker": {
+        "profile": "llmgov.checker.fixture/v1",
+        "value": {
+          "implementation": "fixture-checker",
+          "version": "1.0.0"
+        }
+      },
+      "outcome": "pass",
+      "evidence": {
+        "profile": "llmgov.evidence.fixture/v1",
+        "value": {
+          "case": "compatibility:SECURITY_BASELINE"
+        }
+      },
+      "checked_at": "2026-08-26T12:00:00+09:00"
+    },
+    {
+      "schema": "llmgov.audit-receipt/v1",
+      "receipt_digest": {
+        "algorithm": "sha256",
+        "value": "62dd796ec6918e25c7cbb07a170e2059b33d655e7db96a9fb18874146166f132"
+      },
+      "bundle_digest": {
+        "algorithm": "sha256",
+        "value": "7e18581286709e9d7e8a66a13e1cf5e5a8d626e8b3e1b6fd3651bb0e68a29c12"
+      },
+      "obligation_digest": {
+        "algorithm": "sha256",
+        "value": "191fa315c985ceb7d09431b4a32de950022f756918e9bfc1b8bd2be277419cbf"
+      },
+      "checker": {
+        "profile": "llmgov.checker.fixture/v1",
+        "value": {
+          "implementation": "fixture-checker",
+          "version": "1.0.0"
+        }
+      },
+      "outcome": "pass",
+      "evidence": {
+        "profile": "llmgov.evidence.fixture/v1",
+        "value": {
+          "case": "scope_containment:SECURITY_BASELINE"
+        }
+      },
+      "checked_at": "2026-08-26T12:00:00+09:00"
+    },
+    {
+      "schema": "llmgov.audit-receipt/v1",
+      "receipt_digest": {
+        "algorithm": "sha256",
+        "value": "ee51aa09f06e182ee019cf569d9902e5bd27f2d234459c16e6b5f3c199792b67"
+      },
+      "bundle_digest": {
+        "algorithm": "sha256",
+        "value": "7e18581286709e9d7e8a66a13e1cf5e5a8d626e8b3e1b6fd3651bb0e68a29c12"
+      },
+      "obligation_digest": {
+        "algorithm": "sha256",
+        "value": "6adc9143e23c80f7339ce3fa87f3b9af62923fe49bc1db517b1cb28616e5f4b7"
+      },
+      "checker": {
+        "profile": "llmgov.checker.fixture/v1",
+        "value": {
+          "implementation": "fixture-checker",
+          "version": "1.0.0"
+        }
+      },
+      "outcome": "pass",
+      "evidence": {
+        "profile": "llmgov.evidence.fixture/v1",
+        "value": {
+          "case": "scope_containment:OPERATIONS_BASELINE"
+        }
+      },
+      "checked_at": "2026-08-26T12:00:00+09:00"
+    },
+    {
+      "schema": "llmgov.audit-receipt/v1",
+      "receipt_digest": {
+        "algorithm": "sha256",
+        "value": "9c26189f9e3745388eb575f34a81ae0d303a8ac1d83facc1e20f04a691b94e3b"
+      },
+      "bundle_digest": {
+        "algorithm": "sha256",
+        "value": "7e18581286709e9d7e8a66a13e1cf5e5a8d626e8b3e1b6fd3651bb0e68a29c12"
+      },
+      "obligation_digest": {
+        "algorithm": "sha256",
+        "value": "a9995f7ae5de7439847024351c49767edced2cb5d16a6844f3269786445ebccd"
+      },
+      "checker": {
+        "profile": "llmgov.checker.fixture/v1",
+        "value": {
+          "implementation": "fixture-checker",
+          "version": "1.0.0"
+        }
+      },
+      "outcome": "pass",
+      "evidence": {
+        "profile": "llmgov.evidence.fixture/v1",
+        "value": {
+          "case": "compatibility:OPERATIONS_BASELINE"
+        }
+      },
+      "checked_at": "2026-08-26T12:00:00+09:00"
+    }
+  ],
+  "exception_grants": [],
+  "exception_assessments": []
+}

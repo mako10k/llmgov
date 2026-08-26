@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:llmgov:schema:rule-bundle:v1",
+  "title": "Llmgov RuleBundle v1",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "llmgov.rule-bundle/v1"
+    },
+    "bundle_digest": {
+      "$ref": "urn:llmgov:schema:common:v1#/$defs/DigestRef"
+    },
+    "entrypoints": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 256,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "urn:llmgov:schema:common:v1#/$defs/RuleRevisionRef"
+      }
+    },
+    "rules": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 65536,
+      "items": {
+        "$ref": "urn:llmgov:schema:rule:v1"
+      }
+    },
+    "exclusive_groups": {
+      "type": "array",
+      "maxItems": 4096,
+      "items": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "$ref": "urn:llmgov:schema:common:v1#/$defs/RuleKey"
+          },
+          "members": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 256,
+            "uniqueItems": true,
+            "items": {
+              "$ref": "urn:llmgov:schema:common:v1#/$defs/RuleRevisionRef"
+            }
+          }
+        },
+        "required": ["key", "members"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["schema", "bundle_digest", "entrypoints", "rules", "exclusive_groups"],
+  "additionalProperties": false
+}

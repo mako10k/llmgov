@@ -1,0 +1,16 @@
+{
+  "schema": "llmgov.review-persistence-attestation/v1",
+  "proposal_digest": "06d9659d5e18fb01ea3384ffac48742fc453430964f229eafefeeb39fe40a517",
+  "review_report_digest": "29bbf1b8567855966988986d59f71f4362d0dfe6ad6473323e45e09f2c064f91",
+  "report_record_path": "docs/reviews/adr-0005/review-report-pass-07.json",
+  "body_path": "docs/reviews/adr-0005/pass-07-final-review.md",
+  "body_byte_sha256": "8808b2f4aa8a76329c2e697c7b9dfac8c06c25a6dccdada0afb8f3cf3ccef8c0",
+  "reviewer_id": "fresh_adr5_v9_lifecycle_final_review",
+  "reviewer_freshness": "I did not author the candidate, did not review any earlier ADR-0005 snapshot, and did not perform the unidentified E-0403 review. I am distinct from root, every identified prior reviewer listed in ProposalSnapshot v9, repository-owner, and the reviewer represented by unidentified:E-0403:1.",
+  "verdict": "READY_FOR_OWNER_DECISION",
+  "inspected_scope_preserved": true,
+  "evidence_gaps_preserved": true,
+  "findings_preserved": true,
+  "faithful": true,
+  "readback_at": "2026-08-26T20:30:15+09:00"
+}

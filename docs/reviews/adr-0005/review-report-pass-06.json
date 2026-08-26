@@ -1,0 +1,16 @@
+{
+  "schema": "llmgov.review-report/v1",
+  "proposal_digest": "ac207c5f15c40c6dab0086291e0c853671cf8ec4d5236d7bd6e477b3c501b722",
+  "reviewer_id": "fresh_adr5_v8_semantic_decision_review",
+  "reviewer_freshness": "I did not author this candidate, did not review any prior ADR-0005 snapshot, and did not perform the unidentified E-0403 review.",
+  "reviewed_at": "2026-08-26T20:05:41+09:00",
+  "verdict": "READY_FOR_OWNER_DECISION",
+  "body_path": "docs/reviews/adr-0005/pass-06-final-review.md",
+  "body_byte_sha256": "a7ed5cced447e7281580676528f531a1588db86b71fdd93a4d14e151ab7b11ab",
+  "prior_report_digests": [
+    "2a09f4df5651d438fdb57c891550c4327bf7a5cbebdde11035aaa2411a08074f",
+    "9fdd8103c42f3f6ba9142b29efe9bbcb89b908fe5729c7985a729c9499d61888",
+    "dea03414f8c6fd8e2cc2315399fa1c0a7dd352a8d7e0ae02366f296f73353932",
+    "e5ff353cad8628e9afbc2071b337a570af93a6b53a6e07de495ed9cc5ed4e78e"
+  ]
+}

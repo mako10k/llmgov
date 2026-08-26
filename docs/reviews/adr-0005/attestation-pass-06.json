@@ -1,0 +1,16 @@
+{
+  "schema": "llmgov.review-persistence-attestation/v1",
+  "proposal_digest": "ac207c5f15c40c6dab0086291e0c853671cf8ec4d5236d7bd6e477b3c501b722",
+  "review_report_digest": "87fa72b7ec29f8d5d429d7867a41231d9387826dab4aabbb5974286d2c848996",
+  "report_record_path": "docs/reviews/adr-0005/review-report-pass-06.json",
+  "body_path": "docs/reviews/adr-0005/pass-06-final-review.md",
+  "body_byte_sha256": "a7ed5cced447e7281580676528f531a1588db86b71fdd93a4d14e151ab7b11ab",
+  "reviewer_id": "fresh_adr5_v8_semantic_decision_review",
+  "reviewer_freshness": "I did not author this candidate, did not review any prior ADR-0005 snapshot, and did not perform the unidentified E-0403 review.",
+  "verdict": "READY_FOR_OWNER_DECISION",
+  "inspected_scope_preserved": true,
+  "evidence_gaps_preserved": true,
+  "findings_preserved": true,
+  "faithful": true,
+  "readback_at": "2026-08-26T20:09:04+09:00"
+}

@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:llmgov:schema:audit-evidence-set:v1",
+  "title": "Llmgov AuditEvidenceSet v1",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "llmgov.audit-evidence-set/v1"
+    },
+    "bundle_digest": {
+      "$ref": "urn:llmgov:schema:audit-common:v1#/$defs/Sha256DigestRef"
+    },
+    "evaluated_at": {
+      "$ref": "urn:llmgov:schema:audit-common:v1#/$defs/Timestamp"
+    },
+    "receipts": {
+      "type": "array",
+      "items": {
+        "$ref": "urn:llmgov:schema:audit-receipt:v1"
+      }
+    },
+    "exception_grants": {
+      "type": "array",
+      "items": {
+        "$ref": "urn:llmgov:schema:exception-grant:v1"
+      }
+    },
+    "exception_assessments": {
+      "type": "array",
+      "items": {
+        "$ref": "urn:llmgov:schema:exception-assessment:v1"
+      }
+    }
+  },
+  "required": [
+    "schema",
+    "bundle_digest",
+    "evaluated_at",
+    "receipts",
+    "exception_grants",
+    "exception_assessments"
+  ],
+  "additionalProperties": false
+}

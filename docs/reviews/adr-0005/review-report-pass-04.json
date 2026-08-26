@@ -1,0 +1,14 @@
+{
+  "schema": "llmgov.review-report/v1",
+  "proposal_digest": "b1b1abbc56ea6f6f61da4707c64843916ad788b1e1fd699c8b47213353bcca86",
+  "reviewer_id": "fresh_adr5_v6_final_review",
+  "reviewer_freshness": "Fresh, non-authoring, read-only final reviewer; did not author ADR-0005 or review an earlier snapshot in this lineage and is distinct from root and every prior reviewer named in the snapshot lineage.",
+  "reviewed_at": "2026-08-26T18:59:08+09:00",
+  "verdict": "BLOCKED",
+  "body_path": "docs/reviews/adr-0005/pass-04-final-review.md",
+  "body_byte_sha256": "6ce4957e81dfe9b81bb9e30dc73b4cbae6c0bbc082389ee161e93edb0491b12c",
+  "prior_report_digests": [
+    "2a09f4df5651d438fdb57c891550c4327bf7a5cbebdde11035aaa2411a08074f",
+    "e5ff353cad8628e9afbc2071b337a570af93a6b53a6e07de495ed9cc5ed4e78e"
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:llmgov:schema:governance-state:v1",
+  "title": "Llmgov GovernanceState v1",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "llmgov.governance-state/v1"
+    },
+    "bundle_digest": {
+      "$ref": "urn:llmgov:schema:audit-common:v1#/$defs/Sha256DigestRef"
+    },
+    "evaluated_at": {
+      "$ref": "urn:llmgov:schema:audit-common:v1#/$defs/Timestamp"
+    },
+    "status": {
+      "enum": [
+        "conformant",
+        "accepted_with_exceptions",
+        "nonconformant",
+        "unknown",
+        "invalid"
+      ]
+    },
+    "complete": {
+      "type": "boolean"
+    },
+    "counts": {
+      "type": "object",
+      "properties": {
+        "total": { "type": "integer", "minimum": 0 },
+        "pass": { "type": "integer", "minimum": 0 },
+        "fail": { "type": "integer", "minimum": 0 },
+        "unknown": { "type": "integer", "minimum": 0 },
+        "excepted": { "type": "integer", "minimum": 0 },
+        "not_applicable": { "type": "integer", "minimum": 0 },
+        "missing": { "type": "integer", "minimum": 0 }
+      },
+      "required": [
+        "total",
+        "pass",
+        "fail",
+        "unknown",
+        "excepted",
+        "not_applicable",
+        "missing"
+      ],
+      "additionalProperties": false
+    },
+    "exception_assessments": {
+      "type": "object",
+      "properties": {
+        "required": { "type": "integer", "minimum": 0 },
+        "pass": { "type": "integer", "minimum": 0 },
+        "fail": { "type": "integer", "minimum": 0 },
+        "unknown": { "type": "integer", "minimum": 0 },
+        "missing": { "type": "integer", "minimum": 0 }
+      },
+      "required": ["required", "pass", "fail", "unknown", "missing"],
+      "additionalProperties": false
+    },
+    "stale_records": {
+      "type": "object",
+      "properties": {
+        "receipts": { "type": "integer", "minimum": 0 },
+        "exception_grants": { "type": "integer", "minimum": 0 },
+        "exception_assessments": { "type": "integer", "minimum": 0 }
+      },
+      "required": ["receipts", "exception_grants", "exception_assessments"],
+      "additionalProperties": false
+    },
+    "diagnostics": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]{2,63}$"
+          },
+          "severity": {
+            "enum": ["error", "warning", "info"]
+          },
+          "obligation_digest": {
+            "$ref": "urn:llmgov:schema:audit-common:v1#/$defs/Sha256DigestRef"
+          },
+          "record_digest": {
+            "$ref": "urn:llmgov:schema:audit-common:v1#/$defs/Sha256DigestRef"
+          },
+          "detail": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024
+          }
+        },
+        "required": ["code", "severity", "detail"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "schema",
+    "bundle_digest",
+    "evaluated_at",
+    "status",
+    "complete",
+    "counts",
+    "exception_assessments",
+    "stale_records",
+    "diagnostics"
+  ],
+  "additionalProperties": false
+}

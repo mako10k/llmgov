@@ -1,0 +1,42 @@
+{
+  "schema": "llmgov.audit-evidence-set/v1",
+  "bundle_digest": {
+    "algorithm": "sha256",
+    "value": "571444f981783d3b66a0a638b08a9cdfa7d8b93ac5872e7a2fe969dff3517190"
+  },
+  "evaluated_at": "2026-08-26T13:00:00+09:00",
+  "receipts": [
+    {
+      "schema": "llmgov.audit-receipt/v1",
+      "receipt_digest": {
+        "algorithm": "sha256",
+        "value": "8ff283dcf699af6cb4bda1a44d8814e0b6295871baa0176f90afdc10cef22e79"
+      },
+      "bundle_digest": {
+        "algorithm": "sha256",
+        "value": "571444f981783d3b66a0a638b08a9cdfa7d8b93ac5872e7a2fe969dff3517190"
+      },
+      "obligation_digest": {
+        "algorithm": "sha256",
+        "value": "2a2ccfaf2c8e1b795ed2807a6128850257e450ebc3cfdd86427e066cb32b87a3"
+      },
+      "checker": {
+        "profile": "llmgov.checker.fixture/v1",
+        "value": {
+          "implementation": "fixture-checker",
+          "version": "1.0.0"
+        }
+      },
+      "outcome": "pass",
+      "evidence": {
+        "profile": "llmgov.evidence.fixture/v1",
+        "value": {
+          "case": "relation_coverage:pass"
+        }
+      },
+      "checked_at": "2026-08-26T12:00:00+09:00"
+    }
+  ],
+  "exception_grants": [],
+  "exception_assessments": []
+}

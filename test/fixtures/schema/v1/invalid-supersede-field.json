@@ -1,0 +1,27 @@
+{
+  "schema": "llmgov.rule/v1",
+  "revision": {
+    "algorithm": "sha256",
+    "value": "1111111111111111111111111111111111111111111111111111111111111111"
+  },
+  "rule": {
+    "key": {
+      "domain": "delivery",
+      "namespace": ["service"],
+      "name": "INVALID_OVERRIDE"
+    },
+    "parents": [],
+    "scope": {
+      "profile": "llmgov.scope.opaque/v1",
+      "value": {}
+    },
+    "statement": {
+      "profile": "llmgov.statement.opaque/v1",
+      "value": {}
+    },
+    "exception_policy": {
+      "mode": "deny"
+    },
+    "supersedes": "delivery::organization::BASELINE"
+  }
+}

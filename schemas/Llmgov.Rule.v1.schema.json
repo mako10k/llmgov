@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:llmgov:schema:rule:v1",
+  "title": "Llmgov Rule v1",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "llmgov.rule/v1"
+    },
+    "revision": {
+      "$ref": "urn:llmgov:schema:common:v1#/$defs/DigestRef"
+    },
+    "rule": {
+      "type": "object",
+      "properties": {
+        "key": {
+          "$ref": "urn:llmgov:schema:common:v1#/$defs/RuleKey"
+        },
+        "parents": {
+          "type": "array",
+          "maxItems": 256,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "urn:llmgov:schema:common:v1#/$defs/RuleRevisionRef"
+          }
+        },
+        "scope": {
+          "$ref": "urn:llmgov:schema:common:v1#/$defs/ProfiledValue"
+        },
+        "statement": {
+          "$ref": "urn:llmgov:schema:common:v1#/$defs/ProfiledValue"
+        },
+        "exception_policy": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "mode": {
+                  "const": "deny"
+                }
+              },
+              "required": ["mode"],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "mode": {
+                  "const": "allow"
+                },
+                "constraints": {
+                  "$ref": "urn:llmgov:schema:common:v1#/$defs/ProfiledValue"
+                }
+              },
+              "required": ["mode", "constraints"],
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "required": ["key", "parents", "scope", "statement", "exception_policy"],
+      "additionalProperties": false
+    }
+  },
+  "required": ["schema", "revision", "rule"],
+  "additionalProperties": false
+}

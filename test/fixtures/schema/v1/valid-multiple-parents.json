@@ -1,0 +1,142 @@
+{
+  "schema": "llmgov.rule-bundle/v1",
+  "bundle_digest": {
+    "algorithm": "sha256",
+    "value": "7e18581286709e9d7e8a66a13e1cf5e5a8d626e8b3e1b6fd3651bb0e68a29c12"
+  },
+  "entrypoints": [
+    {
+      "key": {
+        "domain": "delivery",
+        "namespace": ["service", "auth"],
+        "name": "SERVICE_POLICY"
+      },
+      "revision": {
+        "algorithm": "sha256",
+        "value": "85a8e62d8618d36aae4844e4a4d10d5c71586d13ea470f057e33eb229b62a5a3"
+      }
+    }
+  ],
+  "rules": [
+    {
+      "schema": "llmgov.rule/v1",
+      "revision": {
+        "algorithm": "sha256",
+        "value": "88ca43e5c61ef7afd1d11c4ebaaa93ca11556582385dfd85e739c77d9d163729"
+      },
+      "rule": {
+        "key": {
+          "domain": "delivery",
+          "namespace": ["organization"],
+          "name": "SECURITY_BASELINE"
+        },
+        "parents": [],
+        "scope": {
+          "profile": "llmgov.scope.opaque/v1",
+          "value": {
+            "area": "production"
+          }
+        },
+        "statement": {
+          "profile": "llmgov.statement.opaque/v1",
+          "value": {
+            "text": "Production changes require security review."
+          }
+        },
+        "exception_policy": {
+          "mode": "deny"
+        }
+      }
+    },
+    {
+      "schema": "llmgov.rule/v1",
+      "revision": {
+        "algorithm": "sha256",
+        "value": "7f97badc4c6eb969f27b252c8eb06a623eb0a42185f8fd9934613db428616544"
+      },
+      "rule": {
+        "key": {
+          "domain": "delivery",
+          "namespace": ["organization"],
+          "name": "OPERATIONS_BASELINE"
+        },
+        "parents": [],
+        "scope": {
+          "profile": "llmgov.scope.opaque/v1",
+          "value": {
+            "area": "production"
+          }
+        },
+        "statement": {
+          "profile": "llmgov.statement.opaque/v1",
+          "value": {
+            "text": "Production changes require an operational record."
+          }
+        },
+        "exception_policy": {
+          "mode": "deny"
+        }
+      }
+    },
+    {
+      "schema": "llmgov.rule/v1",
+      "revision": {
+        "algorithm": "sha256",
+        "value": "85a8e62d8618d36aae4844e4a4d10d5c71586d13ea470f057e33eb229b62a5a3"
+      },
+      "rule": {
+        "key": {
+          "domain": "delivery",
+          "namespace": ["service", "auth"],
+          "name": "SERVICE_POLICY"
+        },
+        "parents": [
+          {
+            "key": {
+              "domain": "delivery",
+              "namespace": ["organization"],
+              "name": "SECURITY_BASELINE"
+            },
+            "revision": {
+              "algorithm": "sha256",
+              "value": "88ca43e5c61ef7afd1d11c4ebaaa93ca11556582385dfd85e739c77d9d163729"
+            }
+          },
+          {
+            "key": {
+              "domain": "delivery",
+              "namespace": ["organization"],
+              "name": "OPERATIONS_BASELINE"
+            },
+            "revision": {
+              "algorithm": "sha256",
+              "value": "7f97badc4c6eb969f27b252c8eb06a623eb0a42185f8fd9934613db428616544"
+            }
+          }
+        ],
+        "scope": {
+          "profile": "llmgov.scope.opaque/v1",
+          "value": {
+            "service": "auth"
+          }
+        },
+        "statement": {
+          "profile": "llmgov.statement.opaque/v1",
+          "value": {
+            "text": "Authentication service changes use its reviewed release workflow."
+          }
+        },
+        "exception_policy": {
+          "mode": "allow",
+          "constraints": {
+            "profile": "llmgov.exception.opaque/v1",
+            "value": {
+              "requires": "incident-approval"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "exclusive_groups": []
+}

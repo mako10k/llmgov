@@ -1,0 +1,312 @@
+{
+  "schema": "llmgov.repository-candidate-universe/v1",
+  "created_at": "2026-08-26T18:24:00+09:00",
+  "root": ".",
+  "excludes": [
+    {
+      "path": ".git/",
+      "reason": "Repository metadata is not proposal content."
+    },
+    {
+      "path": "docs/reviews/adr-0005/repository-universe-v4.json",
+      "reason": "This manifest cannot contain its own byte digest."
+    },
+    {
+      "path": "docs/reviews/adr-0005/proposal-snapshot-v4.json",
+      "reason": "The proposal snapshot is derived from this universe manifest."
+    },
+    {
+      "path": "docs/reviews/adr-0005/pass-03-final-review.md",
+      "reason": "The fresh review body is a post-freeze output bound separately."
+    },
+    {
+      "path": "docs/reviews/adr-0005/review-report-pass-03.json",
+      "reason": "The ReviewReport record is a post-freeze output bound separately."
+    },
+    {
+      "path": "docs/reviews/adr-0005/attestation-pass-03.json",
+      "reason": "The persistence attestation is a post-freeze output bound separately."
+    },
+    {
+      "path": "docs/approvals/adr-0005-decision-v1.json",
+      "reason": "The exact ApprovalReceipt output can exist only after an explicit owner decision."
+    }
+  ],
+  "files": [
+    {
+      "mode": "644",
+      "path": "docs/adr/0001-pluggable-record-backends-and-address-notation.md",
+      "sha256": "7dc194bcdcac6d4b8bf75058242b01053842c77457f73186f49c97de15e33d01"
+    },
+    {
+      "mode": "644",
+      "path": "docs/adr/0002-normalized-rule-bundle-v1.md",
+      "sha256": "8b578d4dc7817291dfad1fe44f3107bab018255f12109d332dccea847694d810"
+    },
+    {
+      "mode": "644",
+      "path": "docs/adr/0003-canonical-json-sha256-v1.md",
+      "sha256": "7d046a5f2392a3354ed976b50a28fe5db3ac82df8686bde3e31db5c6c5f74181"
+    },
+    {
+      "mode": "644",
+      "path": "docs/adr/0004-audit-protocol-v1.md",
+      "sha256": "9dddcdc933e628bf382549669f0f913f87b1e825c81ac26d65951e1999d41107"
+    },
+    {
+      "mode": "644",
+      "path": "docs/adr/0005-independent-pre-approval-review-gate.md",
+      "sha256": "c6714f0534f7fe4a2561f80256e7c46eb730c699e8de05f7747e8d60ba412d2c"
+    },
+    {
+      "mode": "644",
+      "path": "docs/adr/README.md",
+      "sha256": "d2a38930b9cb03dc00c91e6e0d8569496f4b48361a8005f74342575e149a8eb2"
+    },
+    {
+      "mode": "644",
+      "path": "docs/evidence/E-0401-decision-owner-preapproval-review-instruction.md",
+      "sha256": "d245ed59d864ea6cf8c701226cce6a22082ab4ccc4c7f20c5a88ebef8e292f7f"
+    },
+    {
+      "mode": "644",
+      "path": "docs/evidence/E-0402-adr-0004-decision-owner-review.md",
+      "sha256": "6bf5f3100c1f70357e239aa96932e45f3f35c6c8baa4fce804fec4c6008ebadb"
+    },
+    {
+      "mode": "644",
+      "path": "docs/evidence/E-0403-adr-0005-decision-owner-review.md",
+      "sha256": "839f0071738a7811b72aedacd5b75cee8e75d3ff38007065e3e1569bb987e84c"
+    },
+    {
+      "mode": "644",
+      "path": "docs/evidence/README.md",
+      "sha256": "80663e906070cb3609e67e284a29fe4b0a5bc2347fdaae2fad33c7877c0ed851"
+    },
+    {
+      "mode": "644",
+      "path": "docs/process/audit-v1-validation.md",
+      "sha256": "db9daaf3810516d03f2ca5b8b87302ceed0dc292107b14dfd427a85ece87ebe9"
+    },
+    {
+      "mode": "644",
+      "path": "docs/process/canonical-v1-validation.md",
+      "sha256": "0991c5d7f3fdfe66ead5d5ffe6667187be01d60dcb0ffc1ead826cf1b3450e0e"
+    },
+    {
+      "mode": "644",
+      "path": "docs/reviews/2026-08-26-adr-0004-history-review.md",
+      "sha256": "52310377ba57190e0fa48543f39f8f7305bb1b4214f3673d16c773af3ca9f26d"
+    },
+    {
+      "mode": "644",
+      "path": "docs/reviews/README.md",
+      "sha256": "647845f617af9dd81398cadc5aca5fb08217826feb3ea5022f6dd7eefba83669"
+    },
+    {
+      "mode": "644",
+      "path": "docs/reviews/adr-0005/README.md",
+      "sha256": "185fc1ff4ba8cf1c51ca68e04702bcf1490e4c2c2052c46a0b8e80bcd5607869"
+    },
+    {
+      "mode": "644",
+      "path": "docs/reviews/adr-0005/attestation-pass-01.json",
+      "sha256": "538162e6a28b7027a3351d3bea2bc630f4158d62cd75659c5caad7257da8c5b0"
+    },
+    {
+      "mode": "644",
+      "path": "docs/reviews/adr-0005/attestation-pass-02.json",
+      "sha256": "614f4953ad891dee021ed643b9604f7fd640ab3758c1ea7809f4096ffd542d5b"
+    },
+    {
+      "mode": "644",
+      "path": "docs/reviews/adr-0005/pass-01-final-review.md",
+      "sha256": "c5a830ee57dfdee25ba637e0164e655dc638ef99fd4fa868e2f9aef722ab5822"
+    },
+    {
+      "mode": "644",
+      "path": "docs/reviews/adr-0005/pass-02-final-review.md",
+      "sha256": "788bd66958c54c5b9af474537baad2923b7ad960773aadef463789f8ab3f4189"
+    },
+    {
+      "mode": "644",
+      "path": "docs/reviews/adr-0005/proposal-snapshot-v1.json",
+      "sha256": "c194f6231a8db260d0b648a870ab5f333c272a39788f39f0680432e150893336"
+    },
+    {
+      "mode": "644",
+      "path": "docs/reviews/adr-0005/proposal-snapshot-v2.json",
+      "sha256": "4791646c48f8da1dc84f915375b2866da07521a9bde4598c84f1a11a1930ab94"
+    },
+    {
+      "mode": "644",
+      "path": "docs/reviews/adr-0005/proposal-snapshot-v3.json",
+      "sha256": "157addd7086a8b19cc48b109ad70fa5d54662714ce83e2d32021cbcae081365e"
+    },
+    {
+      "mode": "644",
+      "path": "docs/reviews/adr-0005/repository-universe-v1.json",
+      "sha256": "e11d935f4f5323c667b4319f3e3802f1660e2069882d78bb5fdf627c9d0cb781"
+    },
+    {
+      "mode": "644",
+      "path": "docs/reviews/adr-0005/repository-universe-v2.json",
+      "sha256": "5299373fa4a9af25f4e31f5a722570ed782051d1e0786bcafa89a119a1a6e9c3"
+    },
+    {
+      "mode": "644",
+      "path": "docs/reviews/adr-0005/repository-universe-v3.json",
+      "sha256": "9fab62e61594e323d3193db08b791f71fe7ef7a9f4d8a2a755c494e07b7d4622"
+    },
+    {
+      "mode": "644",
+      "path": "docs/reviews/adr-0005/review-report-pass-02.json",
+      "sha256": "9ca566f54fffdb02354f8a3d68d3b7563654ff7131260172feba0b08465731ee"
+    },
+    {
+      "mode": "644",
+      "path": "docs/specs/audit-protocol-v1.md",
+      "sha256": "aeeeb76f36f00c7825e45ce2e4ffe9e2da89de30d1ed483b5de8ee6c171e1ec6"
+    },
+    {
+      "mode": "644",
+      "path": "docs/specs/canonical-json-sha256-v1.md",
+      "sha256": "6fb3d46b6f58d5a1aa545c470fdc23061062da65c9510618fc88e708ec79745f"
+    },
+    {
+      "mode": "644",
+      "path": "docs/specs/normalized-rule-bundle-v1.md",
+      "sha256": "f827f9d8dee745fd8f69266bded50c2c11682bb762e2fae2fb132b104a475571"
+    },
+    {
+      "mode": "644",
+      "path": "schemas/Llmgov.AuditCommon.v1.schema.json",
+      "sha256": "7bd042220ffac5ede3664375ab257c36bca338c37148e05bd11d049c4028ee79"
+    },
+    {
+      "mode": "644",
+      "path": "schemas/Llmgov.AuditEvidenceSet.v1.schema.json",
+      "sha256": "ecff091bbb809e020df5317f6dd82f6bed8a461daa9e2dc718f95a0ce09bb86b"
+    },
+    {
+      "mode": "644",
+      "path": "schemas/Llmgov.AuditObligation.v1.schema.json",
+      "sha256": "99b00e1c4ec5abf7474ca4fba587b071ede8b3247145bef2069b44090b08a3f2"
+    },
+    {
+      "mode": "644",
+      "path": "schemas/Llmgov.AuditReceipt.v1.schema.json",
+      "sha256": "c7dc89d8e72a2f810da95d1f0c2e45ee08719d4b47a2527f8b9defe598dade7d"
+    },
+    {
+      "mode": "644",
+      "path": "schemas/Llmgov.Common.v1.schema.json",
+      "sha256": "40afc9dca2956d7beeddf5f0b64afd1556960a8719a06d9e98d9a04e3984cb6c"
+    },
+    {
+      "mode": "644",
+      "path": "schemas/Llmgov.ExceptionAssessment.v1.schema.json",
+      "sha256": "9fd4f65755cc733031467e7c09e77bdd81c5703b8b6cec4dbe3fa8a374934dbc"
+    },
+    {
+      "mode": "644",
+      "path": "schemas/Llmgov.ExceptionGrant.v1.schema.json",
+      "sha256": "ec7533d58e814fed11625057eb3d7383fb420c21d50a46647ac46966c0048cc1"
+    },
+    {
+      "mode": "644",
+      "path": "schemas/Llmgov.GovernanceState.v1.schema.json",
+      "sha256": "30f5ba575247ddb4f2bcef16812e6a340339f2c419b0c02942239762564387f6"
+    },
+    {
+      "mode": "644",
+      "path": "schemas/Llmgov.Rule.v1.schema.json",
+      "sha256": "2be958503dc8c83d2b3c211f139a0e47470b0bbedde1f397da944474c251c443"
+    },
+    {
+      "mode": "644",
+      "path": "schemas/Llmgov.RuleBundle.v1.schema.json",
+      "sha256": "79e3f7a2ba3c790577b53fc45b0e57ad839896e7972fced0afa875b7efe2c7ab"
+    },
+    {
+      "mode": "644",
+      "path": "schemas/README.md",
+      "sha256": "aff45519f28a537aa9720ecfd4249a2d87a183a2f8946c23e3b02b4703db0af1"
+    },
+    {
+      "mode": "644",
+      "path": "scripts/README.md",
+      "sha256": "4818a985847a174c32d3d3bac0ea1f1096ba0d8fc5f7d88dc494c94a9afd483d"
+    },
+    {
+      "mode": "755",
+      "path": "scripts/audit-v1.mjs",
+      "sha256": "a321eba1cd283142fdf1081c52ae373a9ebf1263b015ad076feb29c4aca86544"
+    },
+    {
+      "mode": "755",
+      "path": "scripts/canonical-v1.mjs",
+      "sha256": "d5fe08eb5485b4da40e9df83d04022979a52667f4ce3aaaf7bff941edf8448d3"
+    },
+    {
+      "mode": "644",
+      "path": "test/audit-v1.test.mjs",
+      "sha256": "fd132e08a4436c6ffd0ade11ba43d6a6d4ac0a6a3299f074463ec4c672d75141"
+    },
+    {
+      "mode": "644",
+      "path": "test/canonical-v1.test.mjs",
+      "sha256": "c3c8257fee46c8623d7a86481eaca3c1a384da6662415d848edb69e02261e670"
+    },
+    {
+      "mode": "644",
+      "path": "test/fixtures/audit/v1/README.md",
+      "sha256": "46197f5b41dca0180e4634b0ac3a41ba296911aacc15c0e00e26e770e5893b50"
+    },
+    {
+      "mode": "644",
+      "path": "test/fixtures/audit/v1/invalid-coverage-pass-evidence.json",
+      "sha256": "e37561810f36f47ccbb5d117d302630cf856c762a451eeac818a687da721f4d5"
+    },
+    {
+      "mode": "644",
+      "path": "test/fixtures/audit/v1/valid-multiple-parents-evidence.json",
+      "sha256": "248cc17c63992037af7e85f7cef8ae4ed89f08da5b6294f49196d25e4bd8b64f"
+    },
+    {
+      "mode": "644",
+      "path": "test/fixtures/audit/v1/valid-unlinked-not-applicable-evidence.json",
+      "sha256": "f8197e059b7f8448ed14ec5b87bcdf10c4d5b1f3d0c41bc2202b066a75a6a57b"
+    },
+    {
+      "mode": "644",
+      "path": "test/fixtures/schema/v1/README.md",
+      "sha256": "82866b2f22c62bc078a5f99f2a1706f880dcb8f7563d7f65f64a1824d0f7fa79"
+    },
+    {
+      "mode": "644",
+      "path": "test/fixtures/schema/v1/invalid-supersede-field.json",
+      "sha256": "67dda45f5b5bc6f947b15def35d7ba24659a483384308d12dfe86fd3c1ca3605"
+    },
+    {
+      "mode": "644",
+      "path": "test/fixtures/schema/v1/invalid-unconstrained-exception.json",
+      "sha256": "ff1847dac4d069585237bc6faf915f8ae5a6843f864de96bdc73525aca3de205"
+    },
+    {
+      "mode": "644",
+      "path": "test/fixtures/schema/v1/valid-multiple-parents.json",
+      "sha256": "8ac25d380186bc4d5e1082b0e7de9601793233e674833ab8370ceef434158bcc"
+    },
+    {
+      "mode": "644",
+      "path": "test/fixtures/schema/v1/valid-unlinked-candidate.json",
+      "sha256": "6d5f12a52413d58b719be3b0301674ff7d0e1aa1448bd97b51b88fdec747dd7e"
+    },
+    {
+      "mode": "644",
+      "path": "test/vectors/canonical-v1.json",
+      "sha256": "eb622ee12b612a9272c1b37e010548ec95bfd8f4b3d68513de9c6a7fde9626fb"
+    }
+  ]
+}

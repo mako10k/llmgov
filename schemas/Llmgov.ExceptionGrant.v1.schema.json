@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:llmgov:schema:exception-grant:v1",
+  "title": "Llmgov ExceptionGrant v1",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "llmgov.exception-grant/v1"
+    },
+    "grant_digest": {
+      "$ref": "urn:llmgov:schema:audit-common:v1#/$defs/Sha256DigestRef"
+    },
+    "bundle_digest": {
+      "$ref": "urn:llmgov:schema:audit-common:v1#/$defs/Sha256DigestRef"
+    },
+    "obligation_digest": {
+      "$ref": "urn:llmgov:schema:audit-common:v1#/$defs/Sha256DigestRef"
+    },
+    "scope": {
+      "$ref": "urn:llmgov:schema:common:v1#/$defs/ProfiledValue"
+    },
+    "grantor": {
+      "$ref": "urn:llmgov:schema:common:v1#/$defs/ProfiledValue"
+    },
+    "justification": {
+      "$ref": "urn:llmgov:schema:common:v1#/$defs/ProfiledValue"
+    },
+    "terms": {
+      "$ref": "urn:llmgov:schema:common:v1#/$defs/ProfiledValue"
+    },
+    "issued_at": {
+      "$ref": "urn:llmgov:schema:audit-common:v1#/$defs/Timestamp"
+    },
+    "not_before": {
+      "$ref": "urn:llmgov:schema:audit-common:v1#/$defs/Timestamp"
+    },
+    "not_after": {
+      "$ref": "urn:llmgov:schema:audit-common:v1#/$defs/Timestamp"
+    }
+  },
+  "required": [
+    "schema",
+    "grant_digest",
+    "bundle_digest",
+    "obligation_digest",
+    "scope",
+    "grantor",
+    "justification",
+    "terms",
+    "issued_at",
+    "not_before",
+    "not_after"
+  ],
+  "additionalProperties": false
+}
