@@ -512,6 +512,18 @@ evidence that must never be selected or validated as a v1 attestation.
   - `findings_preserved=true`
   - `faithful=true`
 
+## Read-only verifier follow-up review
+
+- [`read-only-mvp-independent-review-2026-08-28.md`](read-only-mvp-independent-review-2026-08-28.md)
+  - Candidate commit: `3216915c34240089da30ff630d68b9efcda0c574`
+  - Candidate tree: `7674c642a404cbf2c3666ffbf38578302e69d73e`
+  - Integrated verdict: `FAIL`
+
+This three-scope implementation follow-up is bound to the exact read-only MVP
+checkpoint. It is not an ADR proposal ReviewReport, does not alter the Accepted
+ADR decision, and cannot satisfy decision-owner acceptance for a successor
+candidate.
+
 ## Decision-owner review
 
 - [E-0403 BLOCKED review of the prior ADR-0005 digest](../../evidence/E-0403-adr-0005-decision-owner-review.md)

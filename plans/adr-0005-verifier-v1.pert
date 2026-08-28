@@ -166,6 +166,7 @@ task READ_ONLY_INDEPENDENT_REVIEW CONFORMANCE_READY -> READ_ONLY_REVIEWED:
   title "Obtain a fresh independent review of the read-only MVP"
   description "Have a non-authoring reviewer inspect the full exact candidate and persist findings. Any material correction invalidates the review evidence and requires a fresh full-candidate review."
   duration 3p
+  status active
   priority 75
   requires:
     REVIEWERS 1
@@ -324,3 +325,10 @@ work_event WE-31742fc9ccac435c4996973dfe965af27f86cee6c8698173b2c4f0073c1db726:
   task CONFORMANCE_KIT
   kind finish
   occurred_at 2026-08-28T15:30:31+09:00
+
+work_event WE-3d6d20203400a11c94dd259baba95a81ac212f1f088cc31b2a7be3f1f2f220a0:
+  model 1
+  task READ_ONLY_INDEPENDENT_REVIEW
+  kind start
+  occurred_at 2026-08-28T15:40:46+09:00
+  planned_value 3p
