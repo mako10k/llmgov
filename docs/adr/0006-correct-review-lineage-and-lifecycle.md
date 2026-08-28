@@ -9,7 +9,7 @@
   C-0507, C-0508
 - Related Evidence: E-0501, E-0502, E-0503, E-0504, E-0505, E-0506,
   E-0507, E-0508, E-0509, E-0510, E-0511, E-0512, E-0513, E-0514,
-  E-0515, E-0516
+  E-0515, E-0516, E-0517
 - Related Reviews: docs/reviews/adr-0006/README.md
 - Reviewed Proposal: Pending
 - Approval Receipt: Pending
@@ -123,7 +123,7 @@ object, not a string. The mapping is closed:
 | `RepositoryGenerationDigest` | `llmgov.repository-regular-file-generation/v1` | `llmgov.repository-regular-file-generation-digest-input/v1` | `generation` |
 | `ReviewAuthorityRootDigest` | `llmgov.adr-review-authority-root/v1` | `llmgov.adr-review-authority-root-digest-input/v1` | `root` |
 | `GovernanceDomainLineageRegistryDigest` | `llmgov.governance-domain-lineage-registry-generation/v1` | `llmgov.governance-domain-lineage-registry-digest-input/v1` | `registry` |
-| `ReviewOutputRecordIdAllocationDigest` | `llmgov.review-output-record-id-allocation/v1` | `llmgov.review-output-record-id-allocation-digest-input/v1` | `allocation` |
+| `GovernanceOutputRecordIdAllocationDigest` | `llmgov.governance-output-record-id-allocation/v1` | `llmgov.governance-output-record-id-allocation-digest-input/v1` | `allocation` |
 | `LegacyAdrIdentityMappingDigest` | `llmgov.legacy-adr-identity-mapping/v1` | `llmgov.legacy-adr-identity-mapping-digest-input/v1` | `mapping` |
 | `ReceiptGateBoundaryDigest` | `llmgov.receipt-gate-boundary/v1` | `llmgov.receipt-gate-boundary-digest-input/v1` | `boundary` |
 | `LegacyAcceptedDecisionAdmissionDigest` | `llmgov.legacy-accepted-decision-admission/v1` | `llmgov.legacy-accepted-decision-admission-digest-input/v1` | `admission` |
@@ -166,7 +166,7 @@ The staged array keys are closed:
 | Array | Unique key and order |
 | --- | --- |
 | authority-root `policy_bindings` | `policy_id` |
-| review-output allocation `outputs` | `role`; `path` and `record_id` are also independently unique |
+| governance-output allocation `outputs` | `role`; `path` and `record_id` are also independently unique |
 | domain-registry generation `lineages` | `lineage_id`; `adr_id` and `adr_path` are also independently unique |
 | domain-registry generation `file_classifications` | `path`; `record_id` is also independently unique |
 | file-classification `event_refs` | tuple `(lineage_id, event_id)` |
@@ -227,7 +227,7 @@ contains exact bytes for:
 - every authenticated `llmgov.legacy-adr-identity-mapping/v1` referenced by
   that registry;
 - one authenticated `llmgov.receipt-gate-boundary/v1`;
-- one `llmgov.review-output-record-id-allocation/v1` issued before the
+- one `llmgov.governance-output-record-id-allocation/v1` issued before the
   ProposalDigest is computed; and
 - one authenticated current lineage-seal head digest for every lineage in the
   current registry and the complete finite immutable seal-record sets needed to
@@ -262,7 +262,7 @@ keys are closed to:
 | Typed namespace | Resolution key | Exact immutable target |
 | --- | --- | --- |
 | raw governance record | `record_id` | one byte sequence |
-| output allocation | `allocation_id` | one `llmgov.review-output-record-id-allocation/v1` record |
+| output allocation | `allocation_id` | one `llmgov.governance-output-record-id-allocation/v1` record |
 | legacy ADR mapping | `mapping_id` | one `llmgov.legacy-adr-identity-mapping/v1` record |
 | receipt-gate boundary | `boundary_id` | one `llmgov.receipt-gate-boundary/v1` record |
 | legacy decision admission | `admission_id` | one `llmgov.legacy-accepted-decision-admission/v1` record |
@@ -300,12 +300,21 @@ authority-root `authority_id`. It is closed and contains exactly `schema`,
 `allocation_id`, `governance_domain_id`, `lineage_id`,
 `allocator_authority_id`, `issued_at`, `candidate_adr_byte_sha256`,
 `repository_universe_digest`, `uniqueness_assertion`, and `outputs`.
-`uniqueness_assertion` is fixed to `RESERVED_UNIQUE_AT_ISSUE`. `outputs` is the
-role-sorted exact five-item set of closed objects containing exactly `role`,
-`path`, and `record_id` for the five ProposalSnapshot v6 review-output roles.
-Its roles, paths, and record IDs are independently unique. Its domain, lineage,
-allocator, candidate ADR byte hash, and recomputed universe digest equal the
-external root and exact candidate inputs directly. Every allocated record ID is
+`uniqueness_assertion` is fixed to `RESERVED_UNIQUE_AT_ISSUE`. Each closed
+`outputs` item contains exactly `role`, `path`, and `record_id`. The role-sorted
+set is exactly:
+
+- one `universe-self` and one `proposal-snapshot` item;
+- the five ProposalSnapshot v6 review-output roles; and
+- for every declared owner decision attempt, one role each named
+  `owner-decision-request:<attempt_id>`,
+  `decision-assessment:<attempt_id>`, and
+  `approval-receipt:<attempt_id>`.
+
+Its cardinality is therefore `7 + 3 * decision_attempts.length`; roles, paths,
+and record IDs are independently unique. Its domain, lineage, allocator,
+candidate ADR byte hash, and recomputed universe digest equal the external root
+and exact candidate inputs directly. Every allocated record ID is
 absent from every file-classification record ID in the complete registry chain,
 every legacy-mapping or legacy-admission evidence binding, the prior seal, and
 every earlier authenticated allocation in the authority's complete allocation
@@ -313,7 +322,18 @@ history. Authentication
 of the record means the allocation authority warrants that complete uniqueness
 at `issued_at`; backend resolution or a previously unused spelling is not an
 allocation witness. The proposal copies the exact allocation ID, digest, and
-five tuples and cannot self-allocate another key.
+every tuple into the matching repository-basis, review-output, or
+decision-attempt member and cannot self-allocate another key.
+
+Construction is acyclic and ordered. The registry source generation is captured
+first; Universe v6 is then created and its digest recomputed. The authority next
+issues the allocation from that Universe digest, candidate ADR byte hash,
+lineage, and the exact predeclared output path/role set. The allocation contains
+no ProposalDigest, ProposalSnapshot byte hash, or lineage event digest. Only
+after allocation does the caller construct ProposalSnapshot v6, which copies the
+allocation and yields ProposalDigest. The later reservation event binds the
+already-created Universe and ProposalSnapshot records under their allocated
+portable IDs.
 
 The domain-lineage registry is append-only. Each closed
 `llmgov.governance-domain-lineage-registry-generation/v1` contains exactly
@@ -375,12 +395,16 @@ Registry refresh and seal history are joined bidirectionally. For this join,
 the repository-source projection of a seal event is closed:
 
 - `LEGACY_REVIEW` contributes every legacy evidence-set `source_item`;
-- `REVIEWER_RESERVED` contributes its eligibility-evidence-set and
-  eligibility-assessment bindings;
+- `REVIEWER_RESERVED` contributes its repository-universe, proposal-snapshot,
+  eligibility-evidence-set, and eligibility-assessment bindings;
 - `REVIEW_COMPLETED` contributes its body, report, and attestation bindings;
-  and
 - `REVIEW_ABORTED` contributes each raw `aborted-output:<role>` binding and
-  does not duplicate the matching structured identity binding.
+  does not duplicate the matching structured identity binding;
+- `OWNER_ATTEMPT_RECORDED` contributes its request, assessment, and optional
+  receipt bindings; and
+- `OWNER_ATTEMPT_ABORTED` contributes each raw
+  `aborted-owner-output:<role>` binding and does not duplicate a matching
+  structured identity binding.
 
 Each projected item is the tuple `(lineage_id, event_id, record_id,
 byte_sha256)`. For the candidate lineage, the coverage boundary is the exact
@@ -396,12 +420,13 @@ Consequently, every new or changed `lineage-review` or `lineage-support` item
 in a `SOURCE_REFRESH` has at least one exact, already sealed source binding, and
 every such `(classification, event_ref)` pair resolves exactly one projected
 tuple. A new or changed review/support candidate without that join is
-`unresolved` and
-fails closed. Removal or reclassification in a later source generation cannot
-erase its prior immutable registry occurrence or seal binding. The five current
-attempt outputs are absent at the registry snapshot and are joined separately
-by the reservation/terminal event-output mapping; before any later proposal
-they must enter a `SOURCE_REFRESH` under the rules above.
+`unresolved` and fails closed. Removal or reclassification in a later source
+generation cannot erase its prior immutable registry occurrence or seal
+binding. The current universe-self, ProposalSnapshot, five review outputs, and
+owner-decision outputs are absent at registry source capture and are joined
+separately by the reservation, review-terminal, or owner-terminal event-output
+mappings; before any later proposal they must enter a `SOURCE_REFRESH` under
+the rules above.
 
 The kernel proves current full path coverage and registry-chain equality; it
 does not infer whether prose is review-related. The independent reviewer
@@ -550,15 +575,19 @@ pair defined below. `kind` is exactly one of:
 - `LEGACY_REVIEW`, imported once into generation zero;
 - `REVIEWER_RESERVED`, written before candidate bytes are delivered to that
   reviewer;
-- `REVIEW_COMPLETED`, binding a valid attested ReviewReport; or
+- `REVIEW_COMPLETED`, binding a valid attested ReviewReport;
 - `REVIEW_ABORTED`, permanently binding every output created after reservation
-  for an attempt that cannot complete.
+  for a review attempt that cannot complete;
+- `OWNER_ATTEMPT_RECORDED`, binding one structurally complete owner attempt; or
+- `OWNER_ATTEMPT_ABORTED`, permanently binding every output created for an
+  owner attempt that cannot complete.
 
-`failure` is JSON null for all kinds except `REVIEW_ABORTED`. For that kind it
-is a closed object containing exactly non-empty `code`, `failed_transition`,
-and `observed_state`. `record_bindings` may be empty only for
-`REVIEW_ABORTED`, so cancellation immediately after reservation still has a
-valid sealed terminal. Every record ID is a portable governance key. Resolution
+`failure` is JSON null except for `REVIEW_ABORTED` and
+`OWNER_ATTEMPT_ABORTED`. For either aborted kind it is a closed object
+containing exactly non-empty `code`, `failed_transition`, and `observed_state`.
+`record_bindings` may be empty only for an aborted kind, so cancellation before
+the first output still has a valid sealed terminal. Every record ID is a
+portable governance key. Resolution
 returns exact immutable bytes. `byte_sha256` always binds those stored bytes;
 `record_digest` is separately recomputed under `digest_profile`. For
 `raw-byte-sha256/v1`, `record_schema` is `opaque` and the two digests are equal.
@@ -605,8 +634,11 @@ Binding roles and cardinality are closed by event kind:
   binding presence is exactly the validator-derived recognition result; support
   files require no additional event binding. Thus an arbitrary number of
   support files remains representable without making typed recognition optional.
-- `REVIEWER_RESERVED` has exactly one `eligibility-evidence-set` and one
-  `eligibility-assessment` binding under their staged profiles.
+- `REVIEWER_RESERVED` has exactly one `repository-universe`, one
+  `proposal-snapshot`, one `eligibility-evidence-set`, and one
+  `eligibility-assessment` binding. The first two use
+  `RepositoryUniverseDigest` and `ProposalDigest`; the latter two use their
+  staged profiles.
 - `REVIEW_COMPLETED` has exactly one `review-body` raw binding, one
   `review-report` v3 binding, and one `review-persistence-attestation` v3
   binding.
@@ -618,16 +650,51 @@ Binding roles and cardinality are closed by event kind:
   validates as v3; each identity binding names the same record ID and byte hash
   as its raw output binding. The allowed raw suffixes are `review-body`,
   `review-report-record`, and `review-persistence-attestation`.
+- `OWNER_ATTEMPT_RECORDED` has exactly one `owner-decision-request`, one
+  `owner-decision-assessment`, and zero or one `approval-receipt` binding under
+  the staged v2/v3/v5 profiles. The receipt binding exists exactly when the
+  assessment result is `OK` or `DENY`; `AMBIGUOUS` has none.
+- `OWNER_ATTEMPT_ABORTED` has exactly one raw
+  `aborted-owner-output:<role>` binding for every present declared owner output,
+  no binding for an absent output, and permits zero. It also has the matching
+  `aborted-owner-request-identity`, `aborted-owner-assessment-identity`, or
+  `aborted-owner-receipt-identity` exactly when those present bytes validate
+  under v2, v3, or v5. Each identity binding uses the same record ID and byte
+  hash as its raw binding. The allowed raw suffixes are
+  `owner-decision-request`, `decision-assessment`, and `approval-receipt`.
 
 For each current attempt there is exactly one `REVIEWER_RESERVED` event and at
 most one later terminal event, `REVIEW_COMPLETED` or `REVIEW_ABORTED`, with the
 same `attempt_id`, `proposal_digest`, and `reviewer_id`. The reservation's
 assessment and evidence roots equal the current ProposalSnapshot and review
 records. A terminal event sequence is greater than its reservation. No other
-event may repeat that attempt ID. A current seal-event `attempt_id` is a
-portable review-attempt key in a namespace separate from the inherited
-OwnerDecisionRequest `attempt_id`; no equality between those fields exists, and
-one completed review may support multiple append-only owner-decision attempts.
+review event may repeat that attempt ID. A review-event `attempt_id` is a
+portable key in a namespace separate from an owner-attempt ID; no equality
+between those fields exists.
+
+One completed review may support multiple append-only owner attempts. Each
+terminal owner attempt has exactly one later `OWNER_ATTEMPT_RECORDED` or
+`OWNER_ATTEMPT_ABORTED` event keyed by `(proposal_digest, attempt_id)`. Its
+`attempt_id` equals the current predeclared ProposalSnapshot decision-attempt ID
+and also equals the parsed OwnerDecisionRequest attempt ID when that request is
+valid; its `proposal_digest` and `reviewer_id` equal the completed review event
+and ReviewReport directly. The event sequence follows the review completion and
+every earlier owner-attempt event for that proposal in declared attempt order.
+For `OWNER_ATTEMPT_RECORDED`, the seal generation containing it has
+`previous_seal_digest` equal to the request's `decision_prior_seal_digest`; no
+other lineage event may intervene. `OWNER_ATTEMPT_ABORTED` without a valid
+request instead follows the authenticated head observed when the attempt is
+aborted and cannot claim a request-derived prior digest.
+
+`OWNER_ATTEMPT_RECORDED` requires exact raw state `AMBIGUOUS` or
+`RECEIPT_RECORDED` under the decision-state rules below and binds the unique
+parsed request, assessment, and conditional receipt records. An ambiguous
+attempt has no receipt and permits the next declared attempt only after this
+event is sealed. An `OK` or `DENY` attempt binds its receipt and is terminal for
+that proposal. `OWNER_ATTEMPT_ABORTED` binds the exact present outputs and
+cannot support authority or a success conclusion. Owner-attempt events never
+enter the derived prior-reviewer or prior-report set.
+
 A legacy event with a historical proposal
 uses its exact ProposalDigest. A body-only legacy event has
 `proposal_digest=null` and
@@ -743,24 +810,27 @@ hash. Its one `excluded_entries` item equals the ProposalSnapshot
 exclusion reason above. At source capture the universe-self, ProposalSnapshot,
 all five review outputs, and every current decision-attempt output are absent.
 
-At ProposalDigest computation, universe-self and ProposalSnapshot have been
-created at their exact authorized exclusion paths, the mutable registry remains
-a regular file at its expected mode, and the review and decision outputs remain
-absent under the inherited rules. No ordinary file path, mode, or byte hash may
-differ from the registry source generation. Thus the only file-population
-change between source capture and ProposalDigest computation is creation of the
-two self-describing snapshot records; mutable-registry content remains excluded
-from both identities. The ProposalSnapshot copies the current registry's exact
-source-generation key and recomputed digest. A registry head whose source
-generation does not satisfy these direct equalities is stale and produces
-`NOT_REVIEWABLE`, even when the head itself is authenticated.
+The caller then creates universe-self, obtains the governance-output allocation
+in the acyclic order above, and creates ProposalSnapshot at their exact
+authorized exclusion paths. At ProposalDigest computation both snapshot files
+exist, the mutable registry remains a regular file at its expected mode, and the
+review and decision outputs remain absent under the inherited rules. No ordinary
+file path, mode, or byte hash may differ from the registry source generation.
+Thus the only repository file-population change between source capture and
+ProposalDigest computation is creation of the two self-describing snapshot
+records; the external allocation is not a repository path, and mutable-registry
+content remains excluded from both identities. The ProposalSnapshot copies the
+current registry's exact source-generation key and recomputed digest. A registry
+head whose source generation does not satisfy these direct equalities is stale
+and produces `NOT_REVIEWABLE`, even when the head itself is authenticated.
 
 The same Universe v6 live-snapshot rules continue after review and decision
-outputs are created. Current output paths remain authorized exclusions and are
-joined by their exact lifecycle records. On any later materially different
-proposal those prior output paths are ordinary input files, so they must appear
-in the next registry source, Universe `files`, classification, and seal-event
-join rather than remaining silently excluded.
+outputs are created. The current universe-self, ProposalSnapshot, review, and
+decision paths remain authorized exclusions and are joined by their exact
+lifecycle events. On any later materially different proposal those prior paths
+are ordinary input files, so they must appear in the next registry source,
+Universe `files`, classification, and seal-event join rather than remaining
+silently excluded.
 
 Report and attestation recognition is exactly the current and historical
 schema/profile mappings in this ADR. Seals never require an unlisted
@@ -868,7 +938,7 @@ The staged successor contract contains these record profiles:
 - `llmgov.adr-lineage/v1`;
 - `llmgov.adr-review-authority-root/v1`;
 - `llmgov.governance-domain-lineage-registry-generation/v1`;
-- `llmgov.review-output-record-id-allocation/v1`;
+- `llmgov.governance-output-record-id-allocation/v1`;
 - `llmgov.legacy-adr-identity-mapping/v1`;
 - `llmgov.receipt-gate-boundary/v1`;
 - `llmgov.legacy-accepted-decision-admission/v1`;
@@ -889,13 +959,18 @@ ProposalSnapshot v6 retains every v5 member except that:
 - `repository_basis.manifest_schema` identifies universe v6;
 - `repository_basis.manifest_jcs_sha256` is replaced by `manifest_digest`, the
   exact `RepositoryUniverseDigest` defined above; raw
-  `manifest_byte_sha256` remains unchanged;
+  `manifest_byte_sha256` remains unchanged; `repository_basis` additionally
+  contains exactly `manifest_record_id` and `snapshot_record_id`;
 - `review_outputs` contains exactly five filesystem roles:
   `reviewer-eligibility-evidence-set`, `reviewer-eligibility-assessment`,
   `review-body`, `review-report-record`, and
   `review-persistence-attestation`; every closed v6 output item retains the v5
   members and adds exactly one portable `record_id`; its five role/path/record-ID
-  tuples equal the authenticated allocation record directly; and
+  tuples equal the authenticated allocation record directly;
+- every closed `decision_attempts` item retains its v5 members and adds exactly
+  `request_record_id`, `assessment_record_id`, and `receipt_record_id`;
+  its three attempt-qualified allocation tuples equal its three paths and IDs
+  directly; and
 - `review_lineage` contains exactly `governance_domain_id`, `lineage_id`,
   `authority_root_digest`, `domain_lineage_registry_digest`,
   `registry_source_generation_key`, `registry_source_generation_digest`,
@@ -908,27 +983,31 @@ Author-provided `author_ids` and `prior_reviewer_ids` are absent. Review outputs
 retain v5 path sorting and unique-role/path rules in addition to unique record
 IDs. The allocation was issued before the ProposalDigest and is not a
 candidate-selected uniqueness claim. Every stored path equals the matching
-review-output declaration. Every
-domain, registry, registry-source, root, policy, and seal claim must equal the authenticated
-external read context; candidate bytes cannot choose the expected values. The
-five filesystem outputs are exact universe exclusions. Seal records are
+repository-basis, review-output, or decision-attempt declaration. Every domain,
+registry, registry-source, root, policy, and seal claim must equal the
+authenticated external read context; candidate bytes cannot choose the expected
+values. The five review outputs are exact universe exclusions. Seal records are
 immutable backend records resolved by digest and are not repository paths or
 universe exclusions.
 
-For a current review attempt, event/output equality is closed by this mapping:
+For a current review attempt, snapshot and review-output equality is closed by
+this mapping:
 
-| ProposalSnapshot output role | Required event and binding role | Required record schema / binding `digest_profile` |
+| Allocated ProposalSnapshot source | Required event and binding role | Required record schema / binding `digest_profile` |
 | --- | --- | --- |
+| repository basis `universe-self` | reservation / `repository-universe` | `llmgov.repository-candidate-universe/v6` / `llmgov.repository-candidate-universe-digest-input/v6` |
+| repository basis `proposal-snapshot` | reservation / `proposal-snapshot` | `llmgov.adr-proposal-snapshot/v6` / `llmgov.adr-proposal-digest-input/v6` |
 | `reviewer-eligibility-evidence-set` | reservation / `eligibility-evidence-set` | `llmgov.reviewer-eligibility-evidence-set/v1` / `llmgov.reviewer-eligibility-evidence-set-digest-input/v1` |
 | `reviewer-eligibility-assessment` | reservation / `eligibility-assessment` | `llmgov.reviewer-eligibility-assessment/v1` / `llmgov.reviewer-eligibility-assessment-digest-input/v1` |
 | `review-body` | completed terminal / `review-body` | `opaque` and `raw-byte-sha256/v1` |
 | `review-report-record` | completed terminal / `review-report` | `llmgov.review-report/v3` / `llmgov.review-report-digest-input/v3` |
 | `review-persistence-attestation` | completed terminal / `review-persistence-attestation` | `llmgov.review-persistence-attestation/v3` / `llmgov.review-persistence-attestation-digest-input/v3` |
 
-For every row, the binding `record_id` equals the declared output `record_id`;
-the binding resolves byte-for-byte to the regular file at the declared literal
-path and expected mode; `byte_sha256` equals the hash of those live bytes; and
-`record_digest` equals the digest recomputed under the listed exact profile.
+For every row, the binding `record_id` equals the allocation and matching
+repository-basis or review-output record ID; the binding resolves byte-for-byte
+to the regular file at the declared literal path and expected mode;
+`byte_sha256` equals the hash of those live bytes; and `record_digest` equals
+the digest recomputed under the listed exact profile.
 The completed report binding digest equals the canonical
 `review_report_digest`, and the completed attestation binding digest equals the
 canonical `review_persistence_attestation_digest`. The report `body_path` and
@@ -946,6 +1025,23 @@ byte hash while recomputing its structured digest; otherwise no structured
 identity is invented. These direct mappings apply even though an aborted event
 cannot support an owner request.
 
+Owner-attempt output equality is separately closed:
+
+| ProposalSnapshot decision-attempt source | Recorded binding role | Required record schema / binding `digest_profile` |
+| --- | --- | --- |
+| `request_path` / `request_record_id` | `owner-decision-request` | `llmgov.owner-decision-request/v2` / `llmgov.owner-decision-request-digest-input/v2` |
+| `assessment_path` / `assessment_record_id` | `owner-decision-assessment` | `llmgov.owner-decision-assessment/v3` / `llmgov.owner-decision-assessment-digest-input/v3` |
+| `receipt_path` / `receipt_record_id` | conditional `approval-receipt` | `llmgov.approval-receipt/v5` / `llmgov.approval-receipt-digest-input/v5` |
+
+Each recorded binding's ID equals the attempt-qualified allocation and
+ProposalSnapshot ID; its bytes, literal path, expected mode, byte hash, parsed
+schema, and recomputed digest equal the live declared file directly. The
+receipt row exists exactly for a non-ambiguous assessment. For
+`OWNER_ATTEMPT_ABORTED`, every present declared file has the same direct ID,
+path, mode, and byte-hash equality in its raw binding, and every validating
+structured identity uses that same ID and byte hash. No decision event may bind
+an undeclared or differently allocated output.
+
 The staged verifier is read-only and derives exactly one classification from
 the supplied bytes and external heads:
 
@@ -953,7 +1049,10 @@ the supplied bytes and external heads:
   one reservation event after the claimed prior head, valid body/report/
   attestation outputs, and one later `REVIEW_COMPLETED` terminal event. The
   report and attestation reservation digests must equal the reservation seal,
-  and the terminal digest must equal the authenticated current head.
+  and `completion_seal_digest` is the digest of that terminal seal. The
+  authenticated current head is either that seal or a descendant whose exact
+  suffix contains only valid, declared-order `OWNER_ATTEMPT_RECORDED` or
+  `OWNER_ATTEMPT_ABORTED` events for this proposal.
 - `REVIEW_ABORTED_HISTORY` requires one reservation and one later
   `REVIEW_ABORTED` terminal for the same attempt, with the terminal digest equal
   the authenticated current head. It preserves history but never supports an
@@ -962,10 +1061,10 @@ the supplied bytes and external heads:
   unauthenticated, or otherwise non-complete combination is `NOT_REVIEWABLE`.
 
 Only `REVIEW_COMPLETED` can support `READY_FOR_OWNER_DECISION`. This ADR does
-not authorize creation, compare-and-set, retry, repair, transition, or recovery
-of any filesystem or backend record. Those write semantics are deliberately
-deferred to a separate ADR so that a read-only structural contract cannot
-silently become mutation authority.
+not authorize creation, compare-and-set, retry, repair, transition, owner-event
+sealing, or recovery of any filesystem or backend record. Those write semantics
+are deliberately deferred to a separate ADR so that a read-only structural
+contract cannot silently become mutation authority.
 
 ReviewReport v3 is a closed object containing exactly `schema`,
 `proposal_digest`, `lineage_id`, `reviewer_id`, `reviewer_freshness`,
@@ -1026,11 +1125,12 @@ Request v2 retains request v1, replaces its schema, and adds exactly
 `output_record_id_allocation_digest`, `lineage_id`,
 `eligibility_policy_digest`, `eligibility_evidence_set_digest`,
 `eligibility_assessment_digest`, `prior_lineage_seal_digest`,
-`reservation_seal_digest`, and `completion_seal_digest`. Owner assessment v3
-retains owner assessment v2, replaces its schema, and adds those twelve members
+`reservation_seal_digest`, `completion_seal_digest`, and
+`decision_prior_seal_digest`. Owner assessment v3
+retains owner assessment v2, replaces its schema, and adds those thirteen members
 plus `review_report_digest` and
 `review_persistence_attestation_digest`. Receipt v5 retains receipt v4,
-replaces its schema, and adds the same twelve lineage/root members added to the
+replaces its schema, and adds the same thirteen lineage/root members added to the
 request; its inherited v4 members already include both review digests. All
 inherited and added members remain required and unknown members are rejected.
 
@@ -1056,6 +1156,7 @@ EligibilityAssessmentDigest: <eligibility_assessment_digest>
 PriorLineageSealDigest: <prior_lineage_seal_digest>
 ReservationSealDigest: <reservation_seal_digest>
 CompletionSealDigest: <completion_seal_digest>
+DecisionPriorSealDigest: <decision_prior_seal_digest>
 ReviewReport: <review_report_path>#sha256=<review_report_digest>
 ReviewBodySHA256: <review_body_sha256>
 ReviewPersistenceAttestation: <review_persistence_attestation_path>#sha256=<review_persistence_attestation_digest>
@@ -1085,16 +1186,16 @@ through another record is never a substitute:
 | `output_record_id_allocation_digest` | recomputed authenticated output allocation | ProposalSnapshot `review_lineage`, report freshness, attestation, request, owner assessment, receipt |
 | `candidate_adr_byte_sha256` / `adr.byte_sha256` | exact bound ADR candidate bytes | output allocation, ProposalSnapshot |
 | `repository_universe_digest` / `manifest_digest` | recomputed Universe v6 | output allocation, ProposalSnapshot |
-| output `(role, path, record_id)` | authenticated output allocation | ProposalSnapshot review outputs and the corresponding reservation or terminal binding under the event/output table |
+| allocated `(role, path, record_id)` | authenticated output allocation | ProposalSnapshot repository-basis IDs, review outputs, decision-attempt IDs, and every corresponding reservation, review-terminal, or owner-terminal binding under the event/output tables |
 | `policy_id` / `eligibility_policy_id` | selected unique authority-root policy binding | selected policy, ProposalSnapshot `review_lineage`, eligibility evidence set, eligibility assessment |
-| `proposal_digest` | recomputed ProposalSnapshot v6 | eligibility evidence set, eligibility assessment, report, attestation, request, owner assessment, receipt, reservation event, terminal event |
+| `proposal_digest` | recomputed ProposalSnapshot v6 | eligibility evidence set, eligibility assessment, report, attestation, request, owner assessment, receipt, reservation event, review-terminal event, owner-terminal event |
 | `authority_root_digest` | authenticated external authority root | ProposalSnapshot, report freshness, attestation, request, owner assessment, receipt |
 | `domain_lineage_registry_digest` | recomputed authenticated current domain-registry head | ProposalSnapshot, report freshness, attestation, request, owner assessment, receipt |
 | `source_repository_key` / `repository_basis.root_id` / Universe `root_id` | current registry head `source_repository_key` | current source generation, Universe v6, ProposalSnapshot repository basis |
 | `registry_source_generation_key` / source `generation_key` | current registry head `source_generation_key` | current source generation, ProposalSnapshot, report freshness, attestation, request, owner assessment, receipt |
 | `registry_source_generation_digest` / registry `source_generation_digest` | recomputed current registry source generation | current registry head, ProposalSnapshot, report freshness, attestation, request, owner assessment, receipt |
 | `lineage_id` | recomputed LineageIdDigest | registry entry, output allocation, manifest, every seal, every legacy evidence set, ProposalSnapshot, eligibility evidence set, eligibility assessment, report, attestation, request, owner assessment, receipt |
-| `reviewer_id` | current reservation event | eligibility evidence set, eligibility assessment, terminal event, report, attestation |
+| `reviewer_id` | current reservation event | eligibility evidence set, eligibility assessment, review-terminal event, every owner-terminal event for the proposal, report, attestation |
 | `reviewer_freshness.derived_prior_reviewer_ids` | mechanical derivation from the exact seal prefix through `prior_lineage_seal_digest` | ReviewReport v3 and attestation v3 nested freshness members |
 | `prior_report_digests` | mechanical report-identity derivation from that same prior seal prefix | ReviewReport v3 top-level member |
 | complete `reviewer_freshness` JSON value | exact validated `ReviewReport.reviewer_freshness` | `ReviewPersistenceAttestation.reviewer_freshness` |
@@ -1106,14 +1207,15 @@ through another record is never a substitute:
 | `eligibility_assessment_digest` | recomputed exact declared live `OK` assessment output | reservation event's unique `eligibility-assessment` binding `record_digest`; report freshness; attestation; request; owner assessment; receipt |
 | `prior_lineage_seal_digest` | ProposalSnapshot claim equal to the authenticated head before reservation | reservation seal's `previous_seal_digest`; report freshness; attestation; request; owner assessment; receipt |
 | `reservation_seal_digest` | recomputed seal containing the current reservation | report freshness, attestation, request, owner assessment, receipt |
-| `completion_seal_digest` | recomputed `REVIEW_COMPLETED` seal equal to the authenticated current head | request, owner assessment, receipt |
+| `completion_seal_digest` | recomputed seal containing the proposal's `REVIEW_COMPLETED` event | request, owner assessment, receipt |
+| `decision_prior_seal_digest` | authenticated current lineage head immediately before the owner request | request, owner assessment, receipt, and the owner-terminal seal's `previous_seal_digest` |
 | `body_path` | ProposalSnapshot `review-body` output path | report, attestation |
 | `review_body_sha256` / `body_byte_sha256` | exact declared live body bytes | completed event's `review-body` binding `record_digest` and `byte_sha256`, report, attestation, request `review_body_sha256` |
 | `review_report_path` / `report_record_path` | ProposalSnapshot `review-report-record` output path | attestation, request, receipt |
 | `review_report_digest` | recomputed exact declared live ReviewReport v3 | completed event's `review-report` binding `record_digest`, attestation, request, owner assessment, receipt |
 | `review_persistence_attestation_path` | ProposalSnapshot attestation output path | request, receipt |
 | `review_persistence_attestation_digest` | recomputed exact declared live attestation v3 | completed event's attestation binding `record_digest`, request, owner assessment, receipt |
-| owner `attempt_id` | current eligible predeclared ProposalSnapshot decision attempt | request, owner assessment, receipt; never a seal-event review attempt ID |
+| owner `attempt_id` | current eligible predeclared ProposalSnapshot decision attempt | owner-terminal event, request, owner assessment, receipt; never a seal-event review-attempt ID |
 | `decision_owner_id` | ProposalSnapshot `adr.decision_owner_id` | request, owner assessment, receipt |
 | `adr_id` | ProposalSnapshot `adr.id` | receipt |
 | `request_kind` | validated request v2 | owner assessment |
@@ -1139,6 +1241,19 @@ classification, attempt ordering, result precedence, and derived replay
 conclusions are retained, substituting request v2, owner assessment v3, receipt
 v5, and the direct matrix above. This is read-only recognition; it grants no
 permission to create the next file or transition the ADR.
+
+Request v2 `decision_prior_seal_digest` equals the authenticated current head
+before that request is presented. It remains equal in the assessment and
+conditional receipt, and no lineage event may intervene before the owner
+terminal event is appended. Raw `AMBIGUOUS` or `RECEIPT_RECORDED` without its
+matching terminal event derives `OWNER_EVENT_PENDING`, not
+`AMBIGUOUS_COMPLETE` or `DECIDED`. Exact `OWNER_ATTEMPT_RECORDED` at the
+authenticated current head converts the corresponding raw state to the retained
+final conclusion and alone permits the next ambiguous retry or exact three-line
+ADR transition. `OWNER_ATTEMPT_ABORTED` preserves its files but produces no
+decision conclusion. The event binds the assessment and receipt rather than the
+receipt attempting to bind its later event digest, so the identity construction
+has no cycle.
 
 The staged schemas are closed: all declared members are required and unknown
 members are rejected. Historical v1-v5 profiles remain identity-only or replay
@@ -1467,6 +1582,15 @@ Neutral:
   unjoined post-genesis review classifications, incomplete portable resolution
   namespaces, and omitted canonical-source rows. The exact report is
   [`docs/reviews/adr-0006/pass-08-three-scope-review.md`](../reviews/adr-0006/pass-08-three-scope-review.md).
+- **E-0517:** ADR-0006 pass-09 at commit
+  `a632edd0d75a8a45f32805850320abda754b2ec4`, tree
+  `2b34e70ffa46fe9295d435cb4cf451ac23cdbfe4`, and ADR byte SHA-256
+  `87e98b614f3b84e47fbcdeda8e398af95f7281ffe90c7196061e23543d18f5b0`
+  returned integrated `FAIL`; its ADR-internal and related-ADR scopes passed.
+  The repository scope identified that prior owner request, assessment, and
+  receipt outputs were required in a successor registry join but had no closed
+  lineage event kind or source projection. The exact report is
+  [`docs/reviews/adr-0006/pass-09-three-scope-review.md`](../reviews/adr-0006/pass-09-three-scope-review.md).
 
 - **C-0501 📜❌:** Current role-filtered report discovery does not satisfy
   ADR-0005's exact selected-dependency requirement.
@@ -1483,7 +1607,7 @@ Neutral:
   author-controlled completeness boundary. This Claim does not assert
   sufficiency; exact-candidate review evidence is separate.
   - References: E-0503, E-0505, E-0506, E-0509, E-0510, E-0511, E-0512,
-    E-0513, E-0514, E-0515, E-0516.
+    E-0513, E-0514, E-0515, E-0516, E-0517.
 - **C-0505 📜❌:** Three-line transitions require phase-neutral body prose
   to produce an internally coherent after-image.
   - References: E-0501, E-0502.
@@ -1496,7 +1620,7 @@ Neutral:
   authority. This Claim does not assert sufficiency; exact-candidate review
   evidence is separate.
   - References: E-0507, E-0509, E-0510, E-0511, E-0512, E-0513, E-0514,
-    E-0515, E-0516.
+    E-0515, E-0516, E-0517.
 - **C-0508 📜➖:** Exact commands are necessary to reproduce aggregate
   conformance counts.
   - References: E-0508.
@@ -1510,8 +1634,9 @@ If Accepted, implementation requires:
   source-to-Universe freshness alignment, legacy identity mappings,
   receipt-gate boundary, genesis manifests,
   authenticated output-record-ID allocations, portable governance keys,
-  append-only reservation, completion, and abortion seals, boundary-selected
-  legacy decision admissions, and exact prior reviewer reconciliation;
+  append-only reservation, review completion/abortion, and owner-attempt
+  recorded/aborted seals, boundary-selected legacy decision admissions, and
+  exact prior reviewer reconciliation;
 - read-only validation of supplied eligibility evidence and assessment;
 - direct authority, policy, eligibility, and seal roots through report,
   attestation, request, assessment, and receipt;
@@ -1533,9 +1658,13 @@ If Accepted, implementation requires:
   profile-selection attempts, derived reviewer/report-set substitution,
   report-to-attestation freshness/scope/count substitution, v5/v6 artifact
   inheritance conflict, omitted owner-packet roots, inherited owner equality
-  substitution, boundary-selected missing-receipt handling, backend migration,
-  precedence ambiguity, historical profile pairs, and eligibility evidence
-  `UNKNOWN`; and
+  substitution, owner-output allocation substitution, unsealed owner output,
+  owner-event omission or substitution, receipt/event state mismatch,
+  decision-prior-seal rollback or intervening event, ambiguous retry before its
+  terminal event, accepted/rejected transition before its receipt-bearing
+  terminal event, successor source refresh after owner outputs,
+  boundary-selected missing-receipt handling, backend migration, precedence
+  ambiguity, historical profile pairs, and eligibility evidence `UNKNOWN`; and
 - conformance evidence containing exact commands and runtime versions.
 
 The existing v5 read-only verifier remains a historical replay candidate. A v6
