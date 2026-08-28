@@ -1,0 +1,31 @@
+{
+  "schema": "llmgov.review-report/v2",
+  "proposal_digest": "d337620a5ac709a13f424a72a84391e3260e51f8ff65f779613cdef33e190f46",
+  "reviewer_id": "fresh_adr5_v14_constructive_state_final_review",
+  "reviewer_freshness": {
+    "profile": "fresh-non-authoring/v1",
+    "did_not_author": true,
+    "did_not_review_prior_snapshot": true,
+    "legacy_reviews_not_performed": true,
+    "unidentified_prior_review_sentinels": [
+      "unidentified:E-0403:1",
+      "unidentified:E-0413:1"
+    ]
+  },
+  "reviewed_at": "2026-08-27T16:18:21+09:00",
+  "scope_complete": true,
+  "blocking_finding_count": 1,
+  "verdict": "BLOCKED",
+  "body_path": "docs/reviews/adr-0005/pass-12-final-review.md",
+  "body_byte_sha256": "26d1c3a78df94729104f462905e9f05f5f00bfb053455c6be0e0aa0e21d383d2",
+  "prior_report_digests": [
+    "29bbf1b8567855966988986d59f71f4362d0dfe6ad6473323e45e09f2c064f91",
+    "2a09f4df5651d438fdb57c891550c4327bf7a5cbebdde11035aaa2411a08074f",
+    "87fa72b7ec29f8d5d429d7867a41231d9387826dab4aabbb5974286d2c848996",
+    "9fdd8103c42f3f6ba9142b29efe9bbcb89b908fe5729c7985a729c9499d61888",
+    "dea03414f8c6fd8e2cc2315399fa1c0a7dd352a8d7e0ae02366f296f73353932",
+    "e5ff353cad8628e9afbc2071b337a570af93a6b53a6e07de495ed9cc5ed4e78e",
+    "f39f1f6d8ab4f8ea455e9636eac44bf66e1bd89d8e725a914e36d9057b5d55ae",
+    "fadad7916ca6af0d5601d9d42dfc6dcd766fe7776a99b43d1673decfd2104fb3"
+  ]
+}

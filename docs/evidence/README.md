@@ -43,3 +43,22 @@ qualifying review report separately.
   `BLOCKED` review of the exact Proposal v9 ADR bytes, identifying bootstrap,
   request binding, retry, freshness, exclusion-set, review-chain, transition,
   and verdict-precedence defects.
+- [E-0414](E-0414-adr-0005-v11-blocked-review.md): fresh full-snapshot review
+  of Proposal v11, with exact v2 report and faithful same-reviewer attestation;
+  four lifecycle and reproducibility defects keep the proposal `BLOCKED`.
+- [E-0415](E-0415-adr-0005-pass-10-persistence-failure.md): Proposal v12
+  review body was READY and faithfully preserved, but the create-only pass-10
+  report contained one substituted prior digest and failed before
+  `REVIEW_REPORTED`; no attestation or owner request is permitted.
+- [E-0416](E-0416-adr-0005-v13-blocked-review.md): fresh full-snapshot review
+  of Proposal v13, with a faithful v2 report chain; one self-referential
+  `ASSESSED`/`DECIDED` validation defect keeps the proposal `BLOCKED`.
+- [E-0417](E-0417-adr-0005-v14-blocked-review.md): fresh full-snapshot review
+  of Proposal v14, with a faithful v2 report chain; Phase B omitted three
+  ApprovalReceipt source-binding equalities and remains `BLOCKED`.
+- [E-0418](E-0418-adr-0005-v15-blocked-review.md): fresh full-snapshot review
+  of Proposal v15, with a faithful v2 report chain; request proposal and owner
+  values lacked direct authoritative snapshot equalities.
+- [E-0419](E-0419-adr-0005-v16-blocked-review.md): fresh full-snapshot review
+  of Proposal v16, with a faithful v2 report chain; the snapshot ADR ID lacked
+  an unambiguous metadata, heading, path, and registry root.

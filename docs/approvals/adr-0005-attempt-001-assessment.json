@@ -1,0 +1,22 @@
+{
+  "schema": "llmgov.owner-decision-assessment/v2",
+  "attempt_id": "attempt-001",
+  "proposal_digest": "0abb56721cd1bdbb290ef74bc42a8f1b906624a894207839d6bb387d74defab3",
+  "decision_owner_id": "repository-owner",
+  "request_kind": "approval-or-rejection",
+  "assessed_at": "2026-08-28T11:38:24+09:00",
+  "owner_decision_request_path": "docs/approvals/adr-0005-attempt-001-request.json",
+  "owner_decision_request_digest": "0b7e968db6b37b7e4c81af7a43d3f2f7c83e8f58f3540d8346adab5c1f9c0a0e",
+  "response_evidence": {
+    "capture_profile": "llmgov.inline-utf8-text/v1",
+    "media_type": "text/plain;charset=utf-8",
+    "content": "承認します。",
+    "content_sha256": "3da297c83e81b88ba62881acff55351bea6c6182023a96096468d94717800edd"
+  },
+  "interpreter": {
+    "id": "root",
+    "profile": "codex-semantic-owner-response/v1"
+  },
+  "result": "OK",
+  "rationale": "The decision owner gave a clear, unconditional, in-scope approval of the exact attempt-001 approval-or-rejection request. No exact response token was required."
+}

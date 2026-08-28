@@ -1,10 +1,10 @@
 # ADR-0005 review registry
 
 - Candidate: [`docs/adr/0005-independent-pre-approval-review-gate.md`](../../adr/0005-independent-pre-approval-review-gate.md)
-- Candidate status: Proposed
-- Governing authority for this candidate's review and bounded bootstrap:
-  E-0401, E-0409, and E-0413 only
-- General repository policy active: No
+- Candidate status: Accepted
+- Bounded bootstrap completed under E-0401, E-0409, and E-0413
+- General repository policy active: Yes; schemas and verifier implementation
+  remain separate follow-up work
 
 ## Proposal snapshots
 
@@ -90,6 +90,117 @@
     `2061bda4d3183cc75323e7ffc059b546558eadc4d44342e4aa3ba36421ac24cc`
   - State: superseded before a ProposalSnapshot was created; retained as
     historical pre-snapshot WIP and must not be used as a review basis
+- [`proposal-snapshot-v11.json`](proposal-snapshot-v11.json), with repository
+  basis [`repository-universe-v11.json`](repository-universe-v11.json)
+  - ProposalDigest:
+    `fafdbe8b4418a8040f94a0b7e495d641d1019c4979307363e6cbfa61727def52`
+  - Proposal snapshot byte SHA-256:
+    `64e59d3ee2200a6b1df7c69c2a4d9f1e170e2effdd9672b90eb9c0467a96e40e`
+  - Proposal snapshot JCS SHA-256:
+    `1dd6272f86ee38faf2c8d3926feac122467afe4fb030d82bbc91466d555c1fdf`
+  - Repository-universe byte SHA-256:
+    `fd6dd03ffb38d46b0b36d3e65e4bff507b30ef3ef8d331ee91f91a726d258b59`
+  - Repository-universe JCS SHA-256:
+    `9f28961a374180e5f7b5225ee2e828646bef8edae151755c19d8db812f3e5d46`
+  - Repository-universe entries: 87 files and 15 exact authorized exclusions
+  - Review state: faithfully attested `BLOCKED`; BF-V11-01 through
+    BF-V11-04 require a material successor snapshot
+- [`proposal-snapshot-v12.json`](proposal-snapshot-v12.json), with repository
+  basis [`repository-universe-v12.json`](repository-universe-v12.json)
+  - ProposalDigest:
+    `6c22d1017d2654846eeee78bc1e2d9c89493fbac7276fbe5bdc0ebe8cfa93bcd`
+  - Proposal snapshot byte SHA-256:
+    `b922e8fa87e4e48c44d0436bb573139925684c196d4e104c4ff779d774699826`
+  - Proposal snapshot JCS SHA-256:
+    `b3948681f58318ccc0fd6f03e11742c428355d6a0b0c8907200dae7741e5e321`
+  - Repository-universe byte SHA-256:
+    `f845b5c2201f1ba3bcb70e2d637424655652c5915cb1942c3c2f21608805faa9`
+  - Repository-universe JCS SHA-256:
+    `9a4caaaf71bac67c8219e485dca2239aa0e6628b765f31972b9fd5abf3435bf1`
+  - Repository-universe entries: 93 files and 15 exact authorized exclusions
+  - Review state: fresh body verdict `READY_FOR_OWNER_DECISION`, but report
+    persistence failed closed before `REVIEW_REPORTED`; no attestation or owner
+    request is permitted and a material successor snapshot is required
+- [`proposal-snapshot-v13.json`](proposal-snapshot-v13.json), with repository
+  basis [`repository-universe-v13.json`](repository-universe-v13.json)
+  - ProposalDigest:
+    `2560666a8425e97c15c0d9397c0cb335e580072091cbe01dd565a19e8d424ebc`
+  - Proposal snapshot byte SHA-256:
+    `471a889593e9582ec480cbb1d0c744092333f4f65a831359fc6e997096cf24a4`
+  - Proposal snapshot JCS SHA-256:
+    `20076835fafaa320bf3eff02ae033afe07d4a063dad4603d985a4c8b82180b80`
+  - Repository-universe byte SHA-256:
+    `3070fb9f29e26a883c4392e0ade33e34dd2df4cafbe3f329e127522a9d31da71`
+  - Repository-universe JCS SHA-256:
+    `79ecffe5728acae2df844766ce242ca568c30fc9a96fe1ce0becfbe3d985ea20`
+  - Repository-universe entries: 98 files and 15 exact authorized exclusions
+  - Review state: faithfully attested `BLOCKED`; BF-V13-01 requires a
+    material successor snapshot
+
+- [`proposal-snapshot-v14.json`](proposal-snapshot-v14.json), with repository
+  basis [`repository-universe-v14.json`](repository-universe-v14.json)
+  - ProposalDigest:
+    `d337620a5ac709a13f424a72a84391e3260e51f8ff65f779613cdef33e190f46`
+  - Proposal snapshot byte SHA-256:
+    `b6fe8e140363d8e61aece611152634a50e1d878299369c3da68f363be5180dbf`
+  - Proposal snapshot JCS SHA-256:
+    `45da692cbfb1da480d9b462e6e3bde64dbaa2c09d8a3a6005a359e627695c234`
+  - Repository-universe byte SHA-256:
+    `467dca8f97d2dd85ae816210e0f04aa395dd9eff2bbd0f1fcebc7bf679add1ec`
+  - Repository-universe JCS SHA-256:
+    `cb5fb0f67fa965c96d5ddf203cbd9f08ea22757690ae51fe5a4ed23e671c641c`
+  - Repository-universe entries: 104 files and 15 exact authorized exclusions
+  - Review state: faithfully attested `BLOCKED`; BF-V14-01 requires a
+    material successor snapshot
+
+- [`proposal-snapshot-v15.json`](proposal-snapshot-v15.json), with repository
+  basis [`repository-universe-v15.json`](repository-universe-v15.json)
+  - ProposalDigest:
+    `0bd9a248b7ca17a3746700dd030299b47aab11e14553de6568d62bcb5b33b665`
+  - Proposal snapshot byte SHA-256:
+    `23f8421e131eca0b2b21fac4e93b2a90d2f7048fc8ea1627de0d222645783ef0`
+  - Proposal snapshot JCS SHA-256:
+    `5ad68518b6b4cfcfd964d3e1de750568d3576f369321c5c7909c6f8803d94ea8`
+  - Repository-universe byte SHA-256:
+    `9a9c3fc874f997b005182a83f9b4e58aef0e143f7efda9a813d27f3eb87d43f9`
+  - Repository-universe JCS SHA-256:
+    `50ff59dc67ad97863b4dd7d223b6945dc924606511aebf575959fa689279e9f7`
+  - Repository-universe entries: 110 files and 15 exact authorized exclusions
+  - Review state: faithfully attested `BLOCKED`; BF-V15-01 requires a
+    material successor snapshot
+
+- [`proposal-snapshot-v16.json`](proposal-snapshot-v16.json), with repository
+  basis [`repository-universe-v16.json`](repository-universe-v16.json)
+  - ProposalDigest:
+    `3d285cc3eb5cb864973399c338684c08ad7949df881d75f17240718fa1b84be4`
+  - Proposal snapshot byte SHA-256:
+    `969c99b83b4a3d5b8667290474fcc50de702ffe2515038ab563474ba23423168`
+  - Proposal snapshot JCS SHA-256:
+    `dc350fa3bb92e50f809e73cd62ac5b4403ebb1f2cc30365ce877d6fdec0a7146`
+  - Repository-universe byte SHA-256:
+    `7ce4cce86d047fcbbd7f1ff903a0c4f9decdb2f199b88affa5d1414b3ccc1b38`
+  - Repository-universe JCS SHA-256:
+    `387cd9ea9fde050d74b78547273a6b4c0ed41353c161236909a01b7e5bd7dd7b`
+  - Repository-universe entries: 116 files and 15 exact authorized exclusions
+  - Review state: faithfully attested `BLOCKED`; BF-V16-01 requires a
+    material successor snapshot
+
+- [`proposal-snapshot-v17.json`](proposal-snapshot-v17.json), with repository
+  basis [`repository-universe-v17.json`](repository-universe-v17.json)
+  - ProposalDigest:
+    `0abb56721cd1bdbb290ef74bc42a8f1b906624a894207839d6bb387d74defab3`
+  - Proposal snapshot byte SHA-256:
+    `cd86ddf053e6fe7d48ade59af3f7de656d323ece75a3d23cbadc94fc1b795e74`
+  - Proposal snapshot JCS SHA-256:
+    `9a4cd13c73aeb8a25da78a72083e1d7fd39d3da345e09edfd4884cb3300fba3d`
+  - Repository-universe byte SHA-256:
+    `9190a6691dc7614551129258352cf48787a34a0e1ccb86d991124574d70ac2ff`
+  - Repository-universe JCS SHA-256:
+    `444ba1b47ccf1da3988f583b218fef5bd5797f64885760f3be2638c5ebbd96ee`
+  - Repository-universe entries: 122 files and 15 exact authorized exclusions
+  - Review state: faithfully attested `READY_FOR_OWNER_DECISION`
+  - Decision state: attempt-001 raw `RECEIPT_RECORDED`; Phase B derived
+    `DECIDED`; ADR transitioned to `Accepted`
 
 ## ADR-0005-specific review reports
 
@@ -183,10 +294,136 @@ ID or review time, so it is historical body-only review evidence rather than a
 qualifying ReviewReport. Its blocking findings nevertheless invalidate the v9
 owner-decision route and require material correction.
 
+- [`pass-09-final-review.md`](pass-09-final-review.md), with closed
+  [`review-report-pass-09.json`](review-report-pass-09.json)
+  - ProposalDigest:
+    `fafdbe8b4418a8040f94a0b7e495d641d1019c4979307363e6cbfa61727def52`
+  - ReviewReportDigest:
+    `f39f1f6d8ab4f8ea455e9636eac44bf66e1bd89d8e725a914e36d9057b5d55ae`
+  - Body byte SHA-256:
+    `e8367e421647279179f52ae843b383c76d7de5b93e7436c9e18af0a3a2b046c4`
+  - Verdict: `BLOCKED`
+  - Scope complete: `true`
+  - Blocking findings: 4
+
+The fresh reviewer reproduced the complete v11 identity and repository basis,
+then found missing review-output and non-ambiguous decision intermediate
+states, an undeclared historical ReviewReport v1 validation contract, and
+duplicate exact transition before-lines. The same reviewer read the persisted
+body and record back with exact fidelity. This report is non-qualifying
+historical evidence and no OwnerDecisionRequest may be created from v11.
+
+- [`pass-10-final-review.md`](pass-10-final-review.md), with invalid persisted
+  [`review-report-pass-10.json`](review-report-pass-10.json)
+  - ProposalDigest:
+    `6c22d1017d2654846eeee78bc1e2d9c89493fbac7276fbe5bdc0ebe8cfa93bcd`
+  - Body byte SHA-256:
+    `d0cf33414eee0a2a599fd292a9588bffa85503677a0d22687deb5017a956f07e`
+  - Body verdict: `READY_FOR_OWNER_DECISION`
+  - Body fidelity readback: `PASS`
+  - Invalid record identity-wrapper digest:
+    `8e71be56bc6f5a9a38abeaed3a692fa8eac2dc521e80528486ec51b21dcb22d6`
+  - Prior-report exact-set equality: `FAIL`
+  - Valid v2 ReviewReport: `NO`
+
+The same reviewer confirmed that the body is faithful but the persisted record
+substitutes one unknown prior digest. The record must not be repaired in place,
+no pass-10 attestation may be created, and v12 cannot open an owner-decision
+route. See E-0415.
+
+- [`pass-11-final-review.md`](pass-11-final-review.md), with closed
+  [`review-report-pass-11.json`](review-report-pass-11.json)
+  - ProposalDigest:
+    `2560666a8425e97c15c0d9397c0cb335e580072091cbe01dd565a19e8d424ebc`
+  - ReviewReportDigest:
+    `fadad7916ca6af0d5601d9d42dfc6dcd766fe7776a99b43d1673decfd2104fb3`
+  - Body byte SHA-256:
+    `f612e5d17a83c8ef6950875b5625aeb87cce5b1aba271028cb0cada37271a1d5`
+  - Verdict: `BLOCKED`
+  - Scope complete: `true`
+  - Blocking findings: 1
+
+The fresh reviewer independently confirmed that E-0415 did not hide a valid
+report, then found that `ASSESSED` and `DECIDED` were required by the checks
+used to establish those same conclusions. The same reviewer attested exact
+body and record fidelity. No OwnerDecisionRequest may be created from v13.
+
+- [`pass-12-final-review.md`](pass-12-final-review.md), with closed
+  [`review-report-pass-12.json`](review-report-pass-12.json)
+  - ProposalDigest:
+    `d337620a5ac709a13f424a72a84391e3260e51f8ff65f779613cdef33e190f46`
+  - ReviewReportDigest:
+    `d59d2855187db11843c7b7cb640127dab1b7809f7333898e66ee7642d5bfa937`
+  - Body byte SHA-256:
+    `26d1c3a78df94729104f462905e9f05f5f00bfb053455c6be0e0aa0e21d383d2`
+  - Verdict: `BLOCKED`
+  - Scope complete: `true`
+  - Blocking findings: 1
+
+The fresh reviewer confirmed that the raw-state and derived-conclusion repair
+is constructive, then found that Phase B omitted the receipt ADR ID and exact
+assessment path and digest equalities. The same reviewer attested exact body
+and record fidelity. No OwnerDecisionRequest may be created from v14.
+
+- [`pass-13-final-review.md`](pass-13-final-review.md), with closed
+  [`review-report-pass-13.json`](review-report-pass-13.json)
+  - ProposalDigest:
+    `0bd9a248b7ca17a3746700dd030299b47aab11e14553de6568d62bcb5b33b665`
+  - ReviewReportDigest:
+    `9341ed83ac5270cdf2e08de6c18f8eeabb0d7827b472b1b523ad2afbfdcb9bc1`
+  - Body byte SHA-256:
+    `11a42e9d447b1b457d5d53b972ed75aad7c0c9a6d32a66190d1cfca5a3c7170a`
+  - Verdict: `BLOCKED`
+  - Scope complete: `true`
+  - Blocking findings: 1
+
+The fresh reviewer confirmed the E-0417 receipt-source equalities, then found
+that proposal and decision-owner values were not directly bound to their
+snapshot roots. The same reviewer attested exact body and record fidelity. No
+OwnerDecisionRequest may be created from v15.
+
+- [`pass-14-final-review.md`](pass-14-final-review.md), with closed
+  [`review-report-pass-14.json`](review-report-pass-14.json)
+  - ProposalDigest:
+    `3d285cc3eb5cb864973399c338684c08ad7949df881d75f17240718fa1b84be4`
+  - ReviewReportDigest:
+    `45a8bcd99c66cc014b027a59ab2c0a81d2b6c18c6babd7ba4695332e7b414286`
+  - Body byte SHA-256:
+    `ad29aa898239828bddcc952ca95629af9793d4d6095b5cb2608dcd0eb2754df7`
+  - Verdict: `BLOCKED`
+  - Scope complete: `true`
+  - Blocking findings: 1
+
+The fresh reviewer confirmed the direct proposal, owner, review-chain,
+assessment, and receipt bindings, then found that snapshot ADR ID lacked an
+unambiguous document root. The same reviewer attested exact body and record
+fidelity. No OwnerDecisionRequest may be created from v16.
+
+- [`pass-15-final-review.md`](pass-15-final-review.md), with closed
+  [`review-report-pass-15.json`](review-report-pass-15.json)
+  - ProposalDigest:
+    `0abb56721cd1bdbb290ef74bc42a8f1b906624a894207839d6bb387d74defab3`
+  - ReviewReportDigest:
+    `baa78ecc78061889bbdaa7f1a52e95047707d9095c236d51864a463ceaabe2d6`
+  - Body byte SHA-256:
+    `fcb42ecf87df2a47ef348a3ab7b39e4d1ed41119d12e1dc2f115d6126a7746c1`
+  - Verdict: `READY_FOR_OWNER_DECISION`
+  - Scope complete: `true`
+  - Blocking findings: 0
+
+The different fresh reviewer reproduced the full v17 candidate and all
+historical findings, found no blocking finding, and attested exact body and
+record fidelity. This is readiness for an exact bounded owner-decision
+request, not approval.
+
 ## Owner-decision-qualifying reports
 
-None for the current revision. The v7, v8, and v9 readiness chains remain
-historical and were invalidated by E-0409, E-0411, and E-0413, respectively.
+Pass-15 is the sole owner-decision-qualifying report for exact ProposalDigest
+`0abb56721cd1bdbb290ef74bc42a8f1b906624a894207839d6bb387d74defab3`,
+subject to the mandatory live pre-request recheck. The v7, v8, and v9
+readiness chains remain historical and were invalidated by E-0409, E-0411, and
+E-0413. The exact v11 and v13 through v16 reports are faithfully attested
+`BLOCKED`; the v12 body was READY but its report persistence failed closed.
 
 ## Persistence attestations
 
@@ -232,6 +469,48 @@ evidence that must never be selected or validated as a v1 attestation.
   - `evidence_gaps_preserved=true`
   - `findings_preserved=true`
   - `faithful=true`
+- [`attestation-pass-09.json`](attestation-pass-09.json)
+  - AttestationDigest:
+    `80061b63d5e92f64a5ff23eb8c740fe0c9981730b90f9f5e8bca158fc047d58e`
+  - `inspected_scope_preserved=true`
+  - `evidence_gaps_preserved=true`
+  - `findings_preserved=true`
+  - `faithful=true`
+- [`attestation-pass-11.json`](attestation-pass-11.json)
+  - AttestationDigest:
+    `a1997a5ad4f46eec36a40e401ae774f8c9a87367f2ea2212c945fa9529f1c17b`
+  - `inspected_scope_preserved=true`
+  - `evidence_gaps_preserved=true`
+  - `findings_preserved=true`
+  - `faithful=true`
+- [`attestation-pass-12.json`](attestation-pass-12.json)
+  - AttestationDigest:
+    `9128da579d86c516d0d13c39df6248f30536cbe619bf969074b225c3ec3cdc8f`
+  - `inspected_scope_preserved=true`
+  - `evidence_gaps_preserved=true`
+  - `findings_preserved=true`
+  - `faithful=true`
+- [`attestation-pass-13.json`](attestation-pass-13.json)
+  - AttestationDigest:
+    `f4227ef655398c41b598ec5b5889677f429bd358098b2305bd5fb13f329b7bb3`
+  - `inspected_scope_preserved=true`
+  - `evidence_gaps_preserved=true`
+  - `findings_preserved=true`
+  - `faithful=true`
+- [`attestation-pass-14.json`](attestation-pass-14.json)
+  - AttestationDigest:
+    `c47a1764200f785d8f6c96961db2e6f12ad593ba2093ca5374871c3a070e27c0`
+  - `inspected_scope_preserved=true`
+  - `evidence_gaps_preserved=true`
+  - `findings_preserved=true`
+  - `faithful=true`
+- [`attestation-pass-15.json`](attestation-pass-15.json)
+  - AttestationDigest:
+    `03d12a5df3bdad2fd131a2e6250415066733698323292722b0c90797bcf6b0df`
+  - `inspected_scope_preserved=true`
+  - `evidence_gaps_preserved=true`
+  - `findings_preserved=true`
+  - `faithful=true`
 
 ## Decision-owner review
 
@@ -239,6 +518,24 @@ evidence that must never be selected or validated as a v1 attestation.
 - [E-0409 mediated decision-interpretation review request](../../evidence/E-0409-mediated-owner-decision-interpretation.md)
 - [E-0411 ambiguous-assessment lifecycle conflict](../../evidence/E-0411-adr-0005-ambiguous-assessment-lifecycle-conflict.md)
 - [E-0413 owner-supplied BLOCKED review](../../evidence/E-0413-owner-supplied-adr-0005-blocked-review.md)
+
+## Bounded decision attempts
+
+- [`attempt-001 OwnerDecisionRequest`](../../approvals/adr-0005-attempt-001-request.json)
+  - OwnerDecisionRequestDigest:
+    `0b7e968db6b37b7e4c81af7a43d3f2f7c83e8f58f3540d8346adab5c1f9c0a0e`
+  - Packet content SHA-256:
+    `e5171ee69a0c29a875b2a25ea410739d0d274077bf3cd101aaf37fa49d2d22aa`
+  - [`OwnerDecisionAssessment`](../../approvals/adr-0005-attempt-001-assessment.json)
+    - OwnerDecisionAssessmentDigest:
+      `6650b0021dc44d90a0a97aa2111ad95d5baa6049aed2fa87f74bea35f12eaad4`
+    - Result: `OK`
+  - [`ApprovalReceipt`](../../approvals/adr-0005-attempt-001-receipt.json)
+    - ApprovalReceiptDigest:
+      `1ca02ec27da5ae7e878bbc90dca0450cf5b394d3fe1776b2c7a93ba4896f5735`
+    - Decision: `OK`
+  - Raw state: `RECEIPT_RECORDED`
+  - Derived state: `DECIDED`
 
 ## Historical non-qualifying context
 

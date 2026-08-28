@@ -1,0 +1,43 @@
+{
+  "schema": "llmgov.owner-decision-request/v1",
+  "attempt_id": "attempt-001",
+  "proposal_digest": "0abb56721cd1bdbb290ef74bc42a8f1b906624a894207839d6bb387d74defab3",
+  "decision_owner_id": "repository-owner",
+  "request_kind": "approval-or-rejection",
+  "created_at": "2026-08-27T17:17:16+09:00",
+  "review_report_path": "docs/reviews/adr-0005/review-report-pass-15.json",
+  "review_report_digest": "baa78ecc78061889bbdaa7f1a52e95047707d9095c236d51864a463ceaabe2d6",
+  "review_body_sha256": "fcb42ecf87df2a47ef348a3ab7b39e4d1ed41119d12e1dc2f115d6126a7746c1",
+  "review_persistence_attestation_path": "docs/reviews/adr-0005/attestation-pass-15.json",
+  "review_persistence_attestation_digest": "03d12a5df3bdad2fd131a2e6250415066733698323292722b0c90797bcf6b0df",
+  "reproduced_evidence": [
+    "Proposal v17 identity, ADR-ID root, 122-file repository basis, 15 exact exclusions, and git basis were independently reproduced.",
+    "Pass-15 is a fresh full-snapshot review with scope complete, zero blocking findings, and verdict READY_FOR_OWNER_DECISION.",
+    "The pass-15 body, v2 ReviewReport, eleven-report prior set, and v2 persistence attestation were independently read back with exact fidelity.",
+    "All historical blocking findings through E-0419 were preserved and assessed as resolved; the failed pass-10 output remains exact opaque history.",
+    "The mandatory live pre-request recheck found no selected-path, mode, byte, exclusion-set, review-chain, or attempt-state drift; 23 of 23 repository tests passed."
+  ],
+  "unreproduced_evidence": [
+    "Decision-owner, reviewer, and caller identities are not cryptographically authenticated by these digests.",
+    "UI delivery and decision-owner authentication remain external trust boundaries.",
+    "Digest-bound timestamps are structurally valid but their truth was not independently authenticated.",
+    "The general ADR verifier and schemas are not implemented and remain unauthorized while ADR-0005 is Proposed."
+  ],
+  "recommendations": [
+    "Approve ADR-0005 only if the exact Proposal v17 policy and disclosed residual risks are acceptable.",
+    "Keep general schema, verifier, release, deployment, and other implementation work separate until a valid OK receipt and exact Accepted transition exist."
+  ],
+  "risks": [
+    "The semantic caller can misinterpret natural-language owner wording even when structural bindings are valid.",
+    "Exact request and response capture creates privacy and retention obligations.",
+    "SHA-256 identity detects byte changes but does not authenticate actors or provide a tamper-resistant backend."
+  ],
+  "request_text": "ADR-0005 Proposal v17 を承認または却下してください。自然言語で明確かつ無条件に回答できます。条件付き、不明確、または範囲外の回答は AMBIGUOUS と記録され、承認にはなりません。",
+  "request_text_sha256": "890c09915ab2e7a1088d571eeec15f502d9a03b11813c7184d5bec39cda2b7d6",
+  "packet_evidence": {
+    "capture_profile": "llmgov.inline-utf8-text/v1",
+    "media_type": "text/plain;charset=utf-8",
+    "content": "DecisionAttempt: attempt-001\nProposalDigest: 0abb56721cd1bdbb290ef74bc42a8f1b906624a894207839d6bb387d74defab3\nReviewReport: docs/reviews/adr-0005/review-report-pass-15.json#sha256=baa78ecc78061889bbdaa7f1a52e95047707d9095c236d51864a463ceaabe2d6\nReviewBodySHA256: fcb42ecf87df2a47ef348a3ab7b39e4d1ed41119d12e1dc2f115d6126a7746c1\nReviewPersistenceAttestation: docs/reviews/adr-0005/attestation-pass-15.json#sha256=03d12a5df3bdad2fd131a2e6250415066733698323292722b0c90797bcf6b0df\nReproducedEvidenceJCS: [\"Proposal v17 identity, ADR-ID root, 122-file repository basis, 15 exact exclusions, and git basis were independently reproduced.\",\"Pass-15 is a fresh full-snapshot review with scope complete, zero blocking findings, and verdict READY_FOR_OWNER_DECISION.\",\"The pass-15 body, v2 ReviewReport, eleven-report prior set, and v2 persistence attestation were independently read back with exact fidelity.\",\"All historical blocking findings through E-0419 were preserved and assessed as resolved; the failed pass-10 output remains exact opaque history.\",\"The mandatory live pre-request recheck found no selected-path, mode, byte, exclusion-set, review-chain, or attempt-state drift; 23 of 23 repository tests passed.\"]\nUnreproducedEvidenceJCS: [\"Decision-owner, reviewer, and caller identities are not cryptographically authenticated by these digests.\",\"UI delivery and decision-owner authentication remain external trust boundaries.\",\"Digest-bound timestamps are structurally valid but their truth was not independently authenticated.\",\"The general ADR verifier and schemas are not implemented and remain unauthorized while ADR-0005 is Proposed.\"]\nRecommendationsJCS: [\"Approve ADR-0005 only if the exact Proposal v17 policy and disclosed residual risks are acceptable.\",\"Keep general schema, verifier, release, deployment, and other implementation work separate until a valid OK receipt and exact Accepted transition exist.\"]\nRisksJCS: [\"The semantic caller can misinterpret natural-language owner wording even when structural bindings are valid.\",\"Exact request and response capture creates privacy and retention obligations.\",\"SHA-256 identity detects byte changes but does not authenticate actors or provide a tamper-resistant backend.\"]\nRequestKind: approval-or-rejection\nDecisionOwnerID: repository-owner\nRequestTextJCS: \"ADR-0005 Proposal v17 を承認または却下してください。自然言語で明確かつ無条件に回答できます。条件付き、不明確、または範囲外の回答は AMBIGUOUS と記録され、承認にはなりません。\"\n",
+    "content_sha256": "e5171ee69a0c29a875b2a25ea410739d0d274077bf3cd101aaf37fa49d2d22aa"
+  }
+}

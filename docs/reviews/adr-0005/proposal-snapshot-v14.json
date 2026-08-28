@@ -1,0 +1,232 @@
+{
+  "schema": "llmgov.adr-proposal-snapshot/v5",
+  "created_at": "2026-08-27T16:08:26+09:00",
+  "adr": {
+    "id": "ADR-0005",
+    "path": "docs/adr/0005-independent-pre-approval-review-gate.md",
+    "byte_sha256": "56decf064d00ff2be358c3b1821302bc12b94e53d4177e6b0902241c66ed2f9d",
+    "decision_owner_id": "repository-owner"
+  },
+  "repository_basis": {
+    "kind": "complete-path-manifest",
+    "root_id": "repository-root",
+    "snapshot_path": "docs/reviews/adr-0005/proposal-snapshot-v14.json",
+    "manifest_schema": "llmgov.repository-candidate-universe/v5",
+    "manifest_path": "docs/reviews/adr-0005/repository-universe-v14.json",
+    "manifest_byte_sha256": "467dca8f97d2dd85ae816210e0f04aa395dd9eff2bbd0f1fcebc7bf679add1ec",
+    "manifest_jcs_sha256": "cb5fb0f67fa965c96d5ddf203cbd9f08ea22757690ae51fe5a4ed23e671c641c",
+    "manifest_entry_count": 104,
+    "git_basis": "commit:9599c071fffdf964f25aad1ffd538a418840e694"
+  },
+  "dependency_selection": {
+    "universe_rule": "all-manifest-files-except-exact-authorized-exclusions",
+    "default_role": "repository-context-and-reverse-reference-candidate",
+    "role_overrides": [
+      {
+        "role": "accepted-identity-dependency",
+        "paths": [
+          "docs/adr/0001-pluggable-record-backends-and-address-notation.md",
+          "docs/adr/0002-normalized-rule-bundle-v1.md",
+          "docs/adr/0003-canonical-json-sha256-v1.md",
+          "docs/process/canonical-v1-validation.md",
+          "docs/specs/canonical-json-sha256-v1.md",
+          "docs/specs/normalized-rule-bundle-v1.md",
+          "schemas/Llmgov.Common.v1.schema.json",
+          "schemas/Llmgov.Rule.v1.schema.json",
+          "schemas/Llmgov.RuleBundle.v1.schema.json",
+          "scripts/canonical-v1.mjs",
+          "test/canonical-v1.test.mjs",
+          "test/vectors/canonical-v1.json"
+        ]
+      },
+      {
+        "role": "decision-evidence",
+        "paths": [
+          "docs/evidence/E-0401-decision-owner-preapproval-review-instruction.md",
+          "docs/evidence/E-0402-adr-0004-decision-owner-review.md",
+          "docs/evidence/E-0403-adr-0005-decision-owner-review.md",
+          "docs/evidence/E-0409-mediated-owner-decision-interpretation.md",
+          "docs/evidence/E-0411-adr-0005-ambiguous-assessment-lifecycle-conflict.md",
+          "docs/evidence/E-0413-owner-supplied-adr-0005-blocked-review.md",
+          "docs/evidence/E-0414-adr-0005-v11-blocked-review.md",
+          "docs/evidence/E-0415-adr-0005-pass-10-persistence-failure.md",
+          "docs/evidence/E-0416-adr-0005-v13-blocked-review.md",
+          "docs/evidence/README.md"
+        ]
+      },
+      {
+        "role": "failed-review-output-history",
+        "paths": [
+          "docs/reviews/adr-0005/pass-10-final-review.md",
+          "docs/reviews/adr-0005/review-report-pass-10.json"
+        ]
+      },
+      {
+        "role": "prior-proposal-and-review-lineage",
+        "paths": [
+          "docs/reviews/adr-0005/attestation-pass-01.json",
+          "docs/reviews/adr-0005/attestation-pass-02.json",
+          "docs/reviews/adr-0005/attestation-pass-03.json",
+          "docs/reviews/adr-0005/attestation-pass-04.json",
+          "docs/reviews/adr-0005/attestation-pass-05.json",
+          "docs/reviews/adr-0005/attestation-pass-06.json",
+          "docs/reviews/adr-0005/attestation-pass-07.json",
+          "docs/reviews/adr-0005/attestation-pass-09.json",
+          "docs/reviews/adr-0005/attestation-pass-11.json",
+          "docs/reviews/adr-0005/pass-01-final-review.md",
+          "docs/reviews/adr-0005/pass-02-final-review.md",
+          "docs/reviews/adr-0005/pass-03-final-review.md",
+          "docs/reviews/adr-0005/pass-04-final-review.md",
+          "docs/reviews/adr-0005/pass-05-final-review.md",
+          "docs/reviews/adr-0005/pass-06-final-review.md",
+          "docs/reviews/adr-0005/pass-07-final-review.md",
+          "docs/reviews/adr-0005/pass-08-owner-supplied-blocked-review.md",
+          "docs/reviews/adr-0005/pass-09-final-review.md",
+          "docs/reviews/adr-0005/pass-11-final-review.md",
+          "docs/reviews/adr-0005/proposal-snapshot-v1.json",
+          "docs/reviews/adr-0005/proposal-snapshot-v11.json",
+          "docs/reviews/adr-0005/proposal-snapshot-v12.json",
+          "docs/reviews/adr-0005/proposal-snapshot-v13.json",
+          "docs/reviews/adr-0005/proposal-snapshot-v2.json",
+          "docs/reviews/adr-0005/proposal-snapshot-v3.json",
+          "docs/reviews/adr-0005/proposal-snapshot-v4.json",
+          "docs/reviews/adr-0005/proposal-snapshot-v5.json",
+          "docs/reviews/adr-0005/proposal-snapshot-v6.json",
+          "docs/reviews/adr-0005/proposal-snapshot-v7.json",
+          "docs/reviews/adr-0005/proposal-snapshot-v8.json",
+          "docs/reviews/adr-0005/proposal-snapshot-v9.json",
+          "docs/reviews/adr-0005/repository-universe-v1.json",
+          "docs/reviews/adr-0005/repository-universe-v10.json",
+          "docs/reviews/adr-0005/repository-universe-v11.json",
+          "docs/reviews/adr-0005/repository-universe-v12.json",
+          "docs/reviews/adr-0005/repository-universe-v13.json",
+          "docs/reviews/adr-0005/repository-universe-v2.json",
+          "docs/reviews/adr-0005/repository-universe-v3.json",
+          "docs/reviews/adr-0005/repository-universe-v4.json",
+          "docs/reviews/adr-0005/repository-universe-v5.json",
+          "docs/reviews/adr-0005/repository-universe-v6.json",
+          "docs/reviews/adr-0005/repository-universe-v7.json",
+          "docs/reviews/adr-0005/repository-universe-v8.json",
+          "docs/reviews/adr-0005/repository-universe-v9.json",
+          "docs/reviews/adr-0005/review-report-pass-02.json",
+          "docs/reviews/adr-0005/review-report-pass-03.json",
+          "docs/reviews/adr-0005/review-report-pass-04.json",
+          "docs/reviews/adr-0005/review-report-pass-05.json",
+          "docs/reviews/adr-0005/review-report-pass-06.json",
+          "docs/reviews/adr-0005/review-report-pass-07.json",
+          "docs/reviews/adr-0005/review-report-pass-09.json",
+          "docs/reviews/adr-0005/review-report-pass-11.json"
+        ]
+      },
+      {
+        "role": "rejected-historical-context",
+        "paths": [
+          "docs/adr/0004-audit-protocol-v1.md",
+          "docs/process/audit-v1-validation.md",
+          "docs/reviews/2026-08-26-adr-0004-history-review.md",
+          "docs/specs/audit-protocol-v1.md",
+          "schemas/Llmgov.AuditCommon.v1.schema.json",
+          "schemas/Llmgov.AuditEvidenceSet.v1.schema.json",
+          "schemas/Llmgov.AuditObligation.v1.schema.json",
+          "schemas/Llmgov.AuditReceipt.v1.schema.json",
+          "schemas/Llmgov.ExceptionAssessment.v1.schema.json",
+          "schemas/Llmgov.ExceptionGrant.v1.schema.json",
+          "schemas/Llmgov.GovernanceState.v1.schema.json",
+          "scripts/audit-v1.mjs",
+          "test/audit-v1.test.mjs",
+          "test/fixtures/audit/v1/README.md",
+          "test/fixtures/audit/v1/invalid-coverage-pass-evidence.json",
+          "test/fixtures/audit/v1/valid-multiple-parents-evidence.json",
+          "test/fixtures/audit/v1/valid-unlinked-not-applicable-evidence.json"
+        ]
+      },
+      {
+        "role": "review-policy-and-index",
+        "paths": [
+          "docs/adr/README.md",
+          "docs/reviews/README.md"
+        ]
+      }
+    ]
+  },
+  "discovery_methods": [
+    "Resolve every local Markdown link from the ADR and recursively inspect linked evidence and policy documents.",
+    "Search the complete repository-basis manifest for reverse references to ADR-0005, C-0401 through C-0409, C-0414 through C-0427, E-0401 through E-0416, all current and historical ReviewReport identity wrappers, ProposalSnapshot, RepositoryCandidateUniverse, ReviewPersistenceAttestation, OwnerDecisionRequest, OwnerDecisionAssessment, ApprovalReceipt, all earlier blocking finding identifiers, E-0413 BF-01 through BF-08, E-0414 BF-V11-01 through BF-V11-04, the E-0415 pass-10 persistence failure, and E-0416 BF-V13-01.",
+    "Inspect ADR index, Status, Decision Owner, Decision Owner ID, Supersedes and Superseded-by metadata, the WIP handoff, and the mutable review registry while treating registry statements as non-gate navigation only.",
+    "Inspect accepted ADR-0001 and ADR-0003 and their linked address-neutrality and canonicalization artifacts because every current and preserved historical identity preimage must remain backend-independent and use RFC 8785 JCS with SHA-256.",
+    "Inspect the complete 104-entry repository basis for bootstrap authority cycles, create-only review states, failed-review-output recovery and non-hiding classification, request-report substitution, append-only ambiguous retry, raw attempt states and the derived AMBIGUOUS_COMPLETE, RECEIPT_ELIGIBLE, and DECIDED conclusions, freshness closure, exclusion-set equality, historical v1 and current v2 prior-report completeness, transition-line uniqueness and serialization, verdict precedence, path and mode drift, incompatible historical schema claims, stale status language, output-lifecycle contradictions, caller-versus-kernel responsibility leakage, or policy conflicts not declared by the author."
+  ],
+  "mutable_registry": {
+    "path": "docs/reviews/adr-0005/README.md",
+    "role": "mutable-registry",
+    "reason": "Append-only navigation registry; bytes are not gate input.",
+    "expected_mode": "100644"
+  },
+  "review_outputs": [
+    {
+      "path": "docs/reviews/adr-0005/attestation-pass-12.json",
+      "role": "review-persistence-attestation",
+      "reason": "Post-freeze v2 persistence attestation.",
+      "expected_mode": "100644"
+    },
+    {
+      "path": "docs/reviews/adr-0005/pass-12-final-review.md",
+      "role": "review-body",
+      "reason": "Post-freeze exact review body.",
+      "expected_mode": "100644"
+    },
+    {
+      "path": "docs/reviews/adr-0005/review-report-pass-12.json",
+      "role": "review-report-record",
+      "reason": "Post-freeze v2 ReviewReport.",
+      "expected_mode": "100644"
+    }
+  ],
+  "decision_attempts": [
+    {
+      "attempt_id": "attempt-001",
+      "request_path": "docs/approvals/adr-0005-attempt-001-request.json",
+      "assessment_path": "docs/approvals/adr-0005-attempt-001-assessment.json",
+      "receipt_path": "docs/approvals/adr-0005-attempt-001-receipt.json",
+      "expected_mode": "100644"
+    },
+    {
+      "attempt_id": "attempt-002",
+      "request_path": "docs/approvals/adr-0005-attempt-002-request.json",
+      "assessment_path": "docs/approvals/adr-0005-attempt-002-assessment.json",
+      "receipt_path": "docs/approvals/adr-0005-attempt-002-receipt.json",
+      "expected_mode": "100644"
+    },
+    {
+      "attempt_id": "attempt-003",
+      "request_path": "docs/approvals/adr-0005-attempt-003-request.json",
+      "assessment_path": "docs/approvals/adr-0005-attempt-003-assessment.json",
+      "receipt_path": "docs/approvals/adr-0005-attempt-003-receipt.json",
+      "expected_mode": "100644"
+    }
+  ],
+  "planned_implementation": {
+    "authorized": false,
+    "summary": "If ADR-0005 is accepted through its bounded bootstrap, separately plan closed schemas and a deterministic structural verifier for ProposalSnapshot and repository universe v5, historical ReviewReport v1 identity validation, ReviewReport and persistence attestation v2, create-only review output states and failed-output recovery, OwnerDecisionRequest v1, OwnerDecisionAssessment v2, ApprovalReceipt v4, append-only raw decision-attempt states with separately derived AMBIGUOUS_COMPLETE, RECEIPT_ELIGIBLE, and DECIDED conclusions, live rechecks, and exact transition bytes; natural-language interpretation remains caller-owned."
+  },
+  "review_lineage": {
+    "author_ids": [
+      "root"
+    ],
+    "prior_reviewer_ids": [
+      "fresh_adr5_snapshot_review",
+      "fresh_adr5_v11_e0413_final_review",
+      "fresh_adr5_v12_intermediate_state_final_review",
+      "fresh_adr5_v13_failed_output_recovery_review",
+      "fresh_adr5_v3_decision_review",
+      "fresh_adr5_v4_owner_gate_review",
+      "fresh_adr5_v6_final_review",
+      "fresh_adr5_v7_final_review",
+      "fresh_adr5_v8_semantic_decision_review",
+      "fresh_adr5_v9_lifecycle_final_review",
+      "repository-owner",
+      "unidentified:E-0403:1",
+      "unidentified:E-0413:1"
+    ]
+  }
+}

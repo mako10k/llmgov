@@ -1,17 +1,20 @@
 # ADR-0005: Require independently bound review before owner approval
 
-- Status: Proposed
+- ADR ID: ADR-0005
+- Status: Accepted
 - Date: 2026-08-26
 - Decision Owner: Repository owner
 - Decision Owner ID: repository-owner
 - Related Claims: C-0401, C-0402, C-0403, C-0404, C-0405, C-0406,
   C-0407, C-0408, C-0409, C-0414, C-0415, C-0416, C-0417, C-0418,
-  C-0419, C-0420, C-0421
+  C-0419, C-0420, C-0421, C-0422, C-0423, C-0424, C-0425, C-0426,
+  C-0427, C-0428, C-0429, C-0430
 - Related Evidence: E-0401, E-0402, E-0403, E-0404, E-0405, E-0406,
-  E-0407, E-0408, E-0409, E-0410, E-0411, E-0412, E-0413
+  E-0407, E-0408, E-0409, E-0410, E-0411, E-0412, E-0413, E-0414,
+  E-0415, E-0416, E-0417, E-0418, E-0419
 - Related Reviews: docs/reviews/adr-0005/README.md
-- Reviewed Proposal: Pending
-- Approval Receipt: Pending
+- Reviewed Proposal: sha256=0abb56721cd1bdbb290ef74bc42a8f1b906624a894207839d6bb387d74defab3
+- Approval Receipt: docs/approvals/adr-0005-attempt-001-receipt.json#sha256=1ca02ec27da5ae7e878bbc90dca0450cf5b394d3fe1776b2c7a93ba4896f5735
 - Supersedes: None
 - Superseded by: None
 
@@ -127,6 +130,62 @@ pre-accept this detailed procedure or activate it for other ADRs.
   [review body](../reviews/adr-0005/pass-08-owner-supplied-blocked-review.md) and
   [capture record](../evidence/E-0413-owner-supplied-adr-0005-blocked-review.md)
   are preserved separately.
+- **E-0414:** A different fresh reviewer reproduced the complete Proposal v11
+  identity and repository basis, then returned `BLOCKED` with four findings:
+  missing review-output intermediate states, an undeclared historical v1
+  ReviewReport validation contract, duplicate exact transition before-lines,
+  and a missing non-ambiguous assessed attempt state. The
+  [review body](../reviews/adr-0005/pass-09-final-review.md), closed
+  [ReviewReport](../reviews/adr-0005/review-report-pass-09.json), faithful
+  [persistence attestation](../reviews/adr-0005/attestation-pass-09.json), and
+  [capture record](../evidence/E-0414-adr-0005-v11-blocked-review.md) are
+  preserved separately.
+- **E-0415:** A different fresh reviewer returned
+  `READY_FOR_OWNER_DECISION` for Proposal v12, and its exact review body was
+  faithfully persisted. The coordinating author then wrote a pass-10 report
+  containing one substituted prior digest. Post-write validation and the same
+  reviewer's readback both failed exact-set equality before
+  `REVIEW_REPORTED`. No attestation or owner request was created. The exact
+  body, invalid record identity, mismatch, and fail-closed recovery boundary
+  are preserved in the
+  [capture record](../evidence/E-0415-adr-0005-pass-10-persistence-failure.md).
+- **E-0416:** A different fresh reviewer reproduced Proposal v13, the exact
+  E-0415 failed-output classification, and the valid prior-report set, then
+  returned `BLOCKED`. `ASSESSED` required its own successful pre-receipt
+  checks, and `DECIDED` required its own successful Phase B, making both
+  predicates self-referential. The
+  [review body](../reviews/adr-0005/pass-11-final-review.md), closed
+  [ReviewReport](../reviews/adr-0005/review-report-pass-11.json), faithful
+  [persistence attestation](../reviews/adr-0005/attestation-pass-11.json), and
+  [capture record](../evidence/E-0416-adr-0005-v13-blocked-review.md) are
+  preserved separately.
+- **E-0417:** A different fresh reviewer reproduced Proposal v14, all prior
+  report identities, and the corrected constructive state derivations, then
+  returned `BLOCKED`. Phase B did not revalidate the receipt's ADR ID or its
+  exact assessment path and digest. The
+  [review body](../reviews/adr-0005/pass-12-final-review.md), closed
+  [ReviewReport](../reviews/adr-0005/review-report-pass-12.json), faithful
+  [persistence attestation](../reviews/adr-0005/attestation-pass-12.json), and
+  [capture record](../evidence/E-0417-adr-0005-v14-blocked-review.md) are
+  preserved separately.
+- **E-0418:** A different fresh reviewer reproduced Proposal v15 and confirmed
+  the E-0417 receipt-source checks, then returned `BLOCKED`. Request,
+  assessment, and receipt could repeat the same proposal digest and owner ID
+  without directly binding either value to the current snapshot roots. The
+  [review body](../reviews/adr-0005/pass-13-final-review.md), closed
+  [ReviewReport](../reviews/adr-0005/review-report-pass-13.json), faithful
+  [persistence attestation](../reviews/adr-0005/attestation-pass-13.json), and
+  [capture record](../evidence/E-0418-adr-0005-v15-blocked-review.md) are
+  preserved separately.
+- **E-0419:** A different fresh reviewer reproduced Proposal v16 and all
+  decision-record source bindings, then returned `BLOCKED`.
+  `ProposalSnapshot.adr.id` lacked an unambiguous authoritative source in the
+  bound ADR bytes. The
+  [review body](../reviews/adr-0005/pass-14-final-review.md), closed
+  [ReviewReport](../reviews/adr-0005/review-report-pass-14.json), faithful
+  [persistence attestation](../reviews/adr-0005/attestation-pass-14.json), and
+  [capture record](../evidence/E-0419-adr-0005-v16-blocked-review.md) are
+  preserved separately.
 
 ## Decision
 
@@ -193,9 +252,10 @@ closed object with exactly these top-level members: `schema`, `created_at`,
 Its nested objects are also closed:
 
 - `adr` contains exactly `id`, `path`, `byte_sha256`, and
-  `decision_owner_id`. The ID is the exact value of the ADR metadata field
-  `Decision Owner ID`; the human-readable `Decision Owner` field is a display
-  label only.
+  `decision_owner_id`. `adr.id` is the exact value of the ADR metadata
+  field `ADR ID`. `adr.decision_owner_id` is the exact value of the
+  separate metadata field `Decision Owner ID`; the human-readable
+  `Decision Owner` field is a display label only.
 - `repository_basis` contains exactly `kind`, `root_id`,
   `snapshot_path`, `manifest_schema`, `manifest_path`,
   `manifest_byte_sha256`, `manifest_jcs_sha256`,
@@ -243,6 +303,16 @@ decision-attempt paths are globally unique and are disjoint from every manifest
 `files`. The ADR path must also occur exactly once in manifest `files`, and its
 file SHA-256 must equal `adr.byte_sha256`. A final reviewer's ID must appear in
 neither lineage array.
+
+For `adr.id=ADR-NNNN`, `NNNN` is exactly four ASCII digits. The bound ADR
+bytes must contain the exact metadata line `- ADR ID: ADR-NNNN` exactly once,
+and their first line must begin exactly `# ADR-NNNN: ` followed by a
+non-empty title. `adr.path` must match
+`docs/adr/NNNN-<slug>.md`, where `<slug>` is a non-empty lowercase ASCII
+letter-or-digit sequence separated only by single hyphens. The
+`mutable_registry.path` must be `docs/reviews/adr-NNNN/README.md`. Proposal
+validation and every mandatory live snapshot recheck parse the exact bound ADR
+bytes and require all four representations to carry the same `NNNN`.
 
 `prior_reviewer_ids` covers every reviewer of an earlier snapshot in the
 same ADR candidate lineage. An identity-bearing `reviewer_id` is copied
@@ -326,14 +396,65 @@ semantics:
 `manifest_entry_count` must exactly equal the number of universe `files`
 items. At ProposalDigest computation, the universe-self, proposal-snapshot, and
 mutable-registry paths must exist as regular files with their expected modes.
-All review outputs and all decision-attempt outputs must be absent. For common
-pre-decision validation, all three review outputs must exist with their
-expected modes and every decision-attempt output must be in one of the exact
+All review outputs and all decision-attempt outputs must be absent.
+
+The three review outputs are always in exactly one closed state:
+
+- `REVIEW_UNUSED`: body, ReviewReport, and attestation are absent. This is the
+  required ProposalDigest-computation state.
+- `REVIEW_BODY`: the exact body exists as a regular UTF-8 Markdown file with
+  its expected mode; ReviewReport and attestation are absent.
+- `REVIEW_REPORTED`: body and v2 ReviewReport exist with expected modes;
+  attestation is absent. The report is closed, its ProposalDigest and body path
+  match the snapshot, its body hash reproduces, its verdict follows the exact
+  precedence, and its complete prior-report set resolves and rehashes.
+- `REVIEW_ATTESTED`: all three outputs exist with expected modes, the v2
+  attestation resolves the exact body and report, all cross-record values
+  match, and all four preservation and fidelity booleans are true.
+
+Only `REVIEW_UNUSED -> REVIEW_BODY -> REVIEW_REPORTED -> REVIEW_ATTESTED` is
+permitted. Each arrow is one create-only write to the next predeclared absent
+path, followed immediately by a live recheck of the resulting state. An
+existing output is never deleted, overwritten, renamed, or retargeted. In
+`REVIEW_BODY`, the post-write observed body hash becomes the required
+construction input for the report. In `REVIEW_REPORTED`, every later recheck
+recomputes the report identity and body hash. Any other presence combination,
+mode, schema, path, digest, or transition is invalid and fails closed. A
+failure after a create-only write preserves the output as historical evidence
+and requires a new material ProposalSnapshot; it is not repaired in place.
+
+That successor snapshot must select every created failed output by exact path,
+mode, and byte hash, assign those dependency-selection paths the role
+`failed-review-output-history`, and predeclare new review-output paths that
+have never been written in this candidate lineage. The fresh successor
+reviewer, not the coordinating author alone, revalidates each failed output:
+
+- If a persisted report independently satisfies its declared closed schema,
+  body binding, identity preimage, and complete prior-report exact-set rules,
+  it is an earlier closed ReviewReport. Its recomputed ReviewReportDigest must
+  enter the successor's prior-report set even if it was BLOCKED, unattested, or
+  otherwise non-qualifying.
+- If a persisted report fails any of those requirements, it is an exact opaque
+  failed-output dependency, not an earlier closed ReviewReport. Its wrapper
+  hash may identify the historical bytes but is not a ReviewReportDigest in
+  the successor prior set. The successor review body must state the exact path,
+  byte hash, independently reproduced failure, and exclusion from the set.
+- A body without a conforming closed report remains body-only history and
+  receives no invented ReviewReportDigest.
+
+This classification cannot hide a valid BLOCKED or NOT_REVIEWABLE report: if
+the fresh reviewer can validate the report, exact-set inclusion is mandatory.
+Any disagreement, unavailable failed output, or ambiguous conformance is
+`NOT_REVIEWABLE` and fails closed.
+
+For common pre-decision validation, review outputs must be
+`REVIEW_ATTESTED`, and every decision attempt must be in one of the exact
 attempt states defined below. The mutable registry must exist with its expected
-mode at proposal freeze, before and after every attempt write, immediately
-before transition, and immediately after transition. Its bytes may drift only
-for navigation entries and never become a gate input. A required absence means
-no filesystem entry at the literal path; a directory or symlink fails closed.
+mode at proposal freeze, before and after every review-output or attempt write,
+immediately before transition, and immediately after transition. Its bytes may
+drift only for navigation entries and never become a gate input. A required
+absence means no filesystem entry at the literal path; a directory or symlink
+fails closed.
 
 Except for `manifest_entry_count` and `planned_implementation.authorized`,
 all ProposalSnapshot and universe leaf values are JSON strings. IDs, roles,
@@ -451,6 +572,37 @@ BLOCKED or NOT_REVIEWABLE record, listing an unknown digest, or failing to reach
 the complete historical set fails closed. A body-only legacy review has no
 invented digest; its exact path and byte hash remain snapshot dependencies and
 the current review body must identify it as body-only history.
+
+For historical identity validation only, a record declaring
+`llmgov.review-report/v1` is a closed object with exactly `schema`,
+`proposal_digest`, `reviewer_id`, `reviewer_freshness`, `reviewed_at`,
+`verdict`, `body_path`, `body_byte_sha256`, and
+`prior_report_digests`. `schema` is fixed to
+`llmgov.review-report/v1`; `reviewer_freshness` is a non-empty historical
+string; `verdict` is `BLOCKED`, `NOT_REVIEWABLE`, or
+`READY_FOR_OWNER_DECISION`; `reviewed_at` is RFC 3339; digest values are
+64 lowercase hexadecimal characters; `body_path` follows the literal path
+rules; and `prior_report_digests` is a lexically sorted, duplicate-free array
+of digest values. Every other scalar is a non-empty JSON string. Missing,
+additional, or duplicate members fail closed. The body path must resolve to
+exactly one selected regular file whose byte SHA-256 equals
+`body_byte_sha256`.
+
+The historical v1 identity preimage is exactly:
+
+~~~json
+{
+  "schema": "llmgov.review-report-input/v1",
+  "report": "<the complete historical v1 ReviewReport JSON object>"
+}
+~~~
+
+The illustrative `report` string denotes the actual object. The historical
+`ReviewReportDigest` is lowercase hexadecimal SHA-256 of the RFC 8785 JCS
+bytes of that exact wrapper. This preserved parser and preimage authorize only
+identity reproduction and prior-set traversal. They do not retroactively add
+v2 scope, count, or closed freshness semantics, make any v1 report qualifying,
+or retarget a historical verdict.
 
 The v2 ReviewReport identity preimage is exactly:
 
@@ -582,6 +734,15 @@ A closed `OwnerDecisionRequest` has exactly these members:
 - `packet_evidence`.
 
 `attempt_id` must equal the currently eligible predeclared attempt.
+`proposal_digest` must equal the recomputed ProposalDigest, and
+`decision_owner_id` must equal
+`ProposalSnapshot.adr.decision_owner_id`. The verifier checks both direct
+source equalities when creating the request and during every later request
+replay; record-to-record equality is not a substitute.
+`review_report_path`, `review_report_digest`, `review_body_sha256`,
+`review_persistence_attestation_path`, and
+`review_persistence_attestation_digest` must likewise equal the exact live
+qualifying review-chain identities at creation and every replay.
 `request_kind` is exactly `approval-or-rejection` or `rejection-only`.
 The four arrays contain non-empty JSON strings, preserve presentation order,
 and are duplicate-free. An empty array is permitted only when the packet
@@ -730,34 +891,106 @@ bytes.
 
 ### Append-only decision-attempt lifecycle
 
-Every declared attempt is always in exactly one state:
+Every declared attempt is first classified into exactly one raw state without
+assuming any later validation conclusion:
 
 - `UNUSED`: request, assessment, and receipt paths are absent;
-- `REQUESTED`: the request exists, while assessment and receipt are absent;
-- `AMBIGUOUS`: request and assessment exist, the assessment result is
-  `AMBIGUOUS`, and the receipt is absent; or
-- `DECIDED`: all three exist, assessment and receipt agree on `OK` or
-  `DENY`, and all Phase B checks succeed.
+- `REQUESTED`: the request exists with its expected mode and parses as a
+  closed v1 request for this attempt, while assessment and receipt are absent;
+- `AMBIGUOUS`: request and assessment exist with expected modes, both parse as
+  their declared closed profiles for this attempt, assessment result is
+  `AMBIGUOUS`, and receipt is absent;
+- `ASSESSED`: request and assessment exist with expected modes, both parse as
+  their declared closed profiles for this attempt, assessment result is `OK`
+  or `DENY`, and receipt is absent;
+- `RECEIPT_RECORDED`: all three paths exist with expected modes, all three
+  records parse as their declared closed profiles for this attempt, and
+  assessment result and receipt decision are the same `OK` or `DENY`; or
+- `INVALID`: every other presence, mode, parse, profile, attempt-ID, or basic
+  assessment-to-receipt result combination.
+
+Raw `ASSESSED` does not assert that pre-receipt validation succeeded, and raw
+`RECEIPT_RECORDED` does not assert that Phase B succeeded. Successful
+validation of raw `AMBIGUOUS` derives `AMBIGUOUS_COMPLETE`; successful
+pre-receipt validation derives `RECEIPT_ELIGIBLE`; and successful Phase B
+derives `DECIDED`. These conclusions are recomputed from exact live records
+whenever used; they are not additional filesystem presence states.
 
 Attempts are consumed in ascending attempt ID order. Before request creation
-for attempt N, every earlier attempt must be `AMBIGUOUS` and every attempt N
-or later must be `UNUSED`. The verifier performs common pre-decision
+for attempt N, every earlier attempt must have the derived
+`AMBIGUOUS_COMPLETE` conclusion and every attempt N or later must be
+`UNUSED`. The verifier performs common pre-decision
 validation, creates the exact OwnerDecisionRequest only at N's predeclared
 request path, rechecks the live state, and the caller presents its exact
 `packet_evidence.content`.
 
 After the response, the caller creates exactly one assessment at N's
-predeclared path. If the result is `AMBIGUOUS`, no receipt is created and the
-next declared attempt becomes eligible. If the result is `OK` or `DENY`,
-exactly one receipt is created at N's predeclared receipt path and no later
-attempt may be used.
+predeclared path and immediately rechecks the resulting raw state. For raw
+`AMBIGUOUS`, the verifier repeats the common proposal, universe, dependency,
+registry, review-chain, and live-path checks; requires earlier attempts
+`AMBIGUOUS_COMPLETE`, attempt N raw `AMBIGUOUS`, and later attempts
+`UNUSED`; validates request-to-assessment path, digest, attempt, proposal,
+owner, and request-kind equality; requires both request and assessment
+proposal digests to equal the recomputed ProposalDigest and both owner IDs to
+equal `ProposalSnapshot.adr.decision_owner_id`; requires the request's typed
+report, body, and attestation identities to equal the live qualifying review
+chain; regenerates the request packet and hashes; validates response evidence;
+requires result `AMBIGUOUS`; and requires the receipt path absent. Success
+derives `AMBIGUOUS_COMPLETE`, creates no receipt, and makes only the next
+declared attempt eligible. Failure derives no completion and permits neither
+receipt nor a later attempt.
+
+If the raw result is `OK` or `DENY`, the attempt is `ASSESSED`; no later
+attempt is eligible, and the only potentially permitted next write is the
+exact receipt at N's predeclared path after pre-receipt validation.
+
+Before that receipt write, the verifier performs the exact pre-receipt checks:
+
+- repeat the common proposal, universe, selected-dependency, mutable-registry,
+  review body, v2 report, v2 attestation, freshness, fidelity, prior-report,
+  and live-path identity checks;
+- replace the pre-request eligibility condition with earlier attempts all
+  `AMBIGUOUS_COMPLETE`, attempt N raw `ASSESSED`, and all later attempts
+  `UNUSED`;
+- require the recomputed request path and digest to equal the assessment;
+- require request and assessment attempt, proposal, owner, and request kind to
+  match;
+- require both request and assessment proposal digests to equal the recomputed
+  ProposalDigest and both decision-owner IDs to equal
+  `ProposalSnapshot.adr.decision_owner_id`;
+- regenerate the request packet and both request-text and packet-content
+  hashes, and require its typed report, body, and attestation identities to
+  equal the live qualifying review chain;
+- validate the closed assessment response evidence and content digest;
+- require result `OK` or `DENY`, with `OK` using
+  `approval-or-rejection` and a READY report, and `DENY` using either request
+  kind and any faithfully persisted primary verdict; and
+- require the exact predeclared receipt path to be absent.
+
+Success of all listed checks derives `RECEIPT_ELIGIBLE`; the checks require
+only raw `ASSESSED`, never the `RECEIPT_ELIGIBLE` conclusion itself. Only
+that derived conclusion authorizes the receipt write.
+
+The verifier then creates a closed v4 receipt. It captures one new RFC 3339
+`decided_at`; every other receipt value is copied exactly from the verified
+ADR, request, review chain, and assessment. It writes the receipt once to the
+absent predeclared path, requires the resulting raw state to be
+`RECEIPT_RECORDED`, and immediately performs full Phase B validation. Phase B
+success derives `DECIDED`; it never requires that conclusion as an input. A
+malformed or substituted assessment or receipt produces raw `INVALID` and
+fails closed; neither artifact may be repaired in place.
 
 No request, assessment, or receipt may be deleted, overwritten, renamed, or
-reused by another attempt. If every declared attempt ends `AMBIGUOUS`, a new
+reused by another attempt. If every declared attempt derives
+`AMBIGUOUS_COMPLETE`, a new
 material ProposalSnapshot is required. That new snapshot must include the old
 attempt outputs as exact historical dependencies and must receive a different
 fresh full-snapshot review before another request. This is the only retry path
-after declared attempts are exhausted.
+after declared attempts are exhausted. Raw `INVALID`, raw `AMBIGUOUS`
+without `AMBIGUOUS_COMPLETE`, raw `ASSESSED` without
+`RECEIPT_ELIGIBLE`, or raw `RECEIPT_RECORDED` without `DECIDED` permits
+neither a later attempt nor transition and also requires a material successor
+snapshot with exact historical output dependencies.
 
 ### Common pre-decision integrity validation
 
@@ -780,7 +1013,8 @@ Before creating an eligible OwnerDecisionRequest, the verifier requires:
 - every prior ReviewReport digest resolves, rehashes, and the current
   `prior_report_digests` is exact-set-equal to all earlier closed reports;
 - the attempt state sequence is valid and the current attempt is the first
-  `UNUSED` attempt after zero or more `AMBIGUOUS` attempts; and
+  `UNUSED` attempt after zero or more attempts with a derived
+  `AMBIGUOUS_COMPLETE` conclusion; and
 - the mandatory live snapshot recheck succeeds.
 
 A `rejection-only` request may use a faithfully persisted
@@ -791,13 +1025,20 @@ only when explicit rejection is sought.
 
 ### Phase B: non-ambiguous post-decision validation
 
-Phase B is reachable only for a `DECIDED` attempt. Before transition, the
-verifier repeats every common structural and identity check except the
-pre-request `UNUSED`-attempt eligibility check, replaces that check with the
-exact `DECIDED` state, and also requires:
+Phase B is evaluated only from raw `RECEIPT_RECORDED`; it never requires a
+pre-existing `DECIDED` conclusion. The verifier repeats every common
+structural and identity check except the pre-request `UNUSED` eligibility
+check, replaces that check with earlier attempts all
+`AMBIGUOUS_COMPLETE`, the current attempt raw `RECEIPT_RECORDED`, and all
+later attempts `UNUSED`, and also requires:
 
 - the OwnerDecisionRequest path and recomputed digest exactly equal the values
   in both assessment and receipt;
+- request, assessment, and receipt proposal digests each exactly equal the
+  recomputed ProposalDigest;
+- request, assessment, and receipt decision-owner IDs each exactly equal
+  `ProposalSnapshot.adr.decision_owner_id`;
+- receipt `adr_id` exactly equals `ProposalSnapshot.adr.id`;
 - request attempt, proposal, owner, and request kind equal the assessment, and
   its typed review and attestation paths and digests equal the receipt;
 - request `review_body_sha256` equals the recomputed body hash;
@@ -807,12 +1048,21 @@ exact `DECIDED` state, and also requires:
   recomputed digests equal the request and receipt;
 - receipt review verdict equals the report and attestation verdict;
 - assessment response evidence is closed and its content digest reproduces;
+- receipt `decision_assessment_path` exactly equals the current attempt's
+  predeclared assessment path; that exact assessment resolves, its v2 identity
+  digest recomputes, and the result exactly equals
+  `receipt.decision_assessment_digest`;
 - assessment and receipt attempt, proposal, owner, and result or decision
   values exactly agree;
 - `OK` uses `approval-or-rejection` and a READY report; `DENY` may use
   either request kind and any faithfully persisted primary verdict;
 - the ApprovalReceiptDigest used by transition recomputes; and
 - the mandatory live snapshot recheck succeeds immediately before the write.
+
+Success of every Phase B check derives `DECIDED`. Immediately before
+transition, the verifier reruns Phase B against the exact live raw
+`RECEIPT_RECORDED` state and may use only the newly derived `DECIDED`
+conclusion. Phase B failure derives no decision and authorizes no transition.
 
 A missing or substituted request, report, body, attestation, assessment, or
 receipt fails closed. Raw request text alone never substitutes for typed digest
@@ -821,20 +1071,27 @@ equalities.
 ### Exact mechanical transition bytes
 
 The pre-transition ADR must be UTF-8 without BOM, must use ASCII LF line
-endings, and must contain each of these exact LF-terminated lines exactly once:
+endings, and must contain each of the following exact LF-terminated byte
+strings exactly once. This JSON array is notation: each `\n` denotes one
+terminal ASCII LF, and the JSON quotes, commas, indentation, and backslash are
+not part of a matched ADR line.
 
-~~~text
-- Status: Proposed
-- Reviewed Proposal: Pending
-- Approval Receipt: Pending
+~~~json
+[
+  "- Status: Proposed\n",
+  "- Reviewed Proposal: Pending\n",
+  "- Approval Receipt: Pending\n"
+]
 ~~~
 
-For `OK`, replace them respectively with:
+For `OK`, replace them respectively with the byte strings denoted by:
 
-~~~text
-- Status: Accepted
-- Reviewed Proposal: sha256=<ProposalDigest>
-- Approval Receipt: <receipt_path>#sha256=<ApprovalReceiptDigest>
+~~~json
+[
+  "- Status: Accepted\n",
+  "- Reviewed Proposal: sha256=<ProposalDigest>\n",
+  "- Approval Receipt: <receipt_path>#sha256=<ApprovalReceiptDigest>\n"
+]
 ~~~
 
 For `DENY`, the first replacement is `- Status: Rejected` and the other
@@ -942,6 +1199,49 @@ external-write actions; ADR acceptance does not broaden their scope.
   scope.
   - **E-0413 / BF-08:** Proposal v9 allowed both `BLOCKED` and
     `NOT_REVIEWABLE` for the same observed state.
+- **C-0422:** A closed create-only review-output state machine permits required
+  after-write rechecks without accepting undeclared partial combinations.
+  - **E-0414 / BF-V11-01:** Proposal v11 required body, report, and
+    attestation writes but defined only the all-absent and all-present states.
+- **C-0423:** Preserving the complete historical v1 ReviewReport parser and
+  identity preimage makes prior-report exact-set validation reproducible
+  without upgrading old verdicts.
+  - **E-0414 / BF-V11-02:** Proposal v11 required rehashing v1 records whose
+    closed contract and identity wrapper were not selected or defined.
+- **C-0424:** Escaped byte-string notation preserves exact transition grammar
+  without duplicating the literal metadata lines that the algorithm must match
+  exactly once.
+  - **E-0414 / BF-V11-03:** Proposal v11's illustrative fenced block made all
+    three before-lines occur twice in the candidate bytes.
+- **C-0425:** An explicit `ASSESSED` state makes the append-only interval
+  between a non-ambiguous assessment write and receipt write valid and
+  fail-closed.
+  - **E-0414 / BF-V11-04:** Proposal v11 required an after-assessment recheck
+    while the resulting presence combination matched no declared state.
+- **C-0426:** Exact failed-output dependencies and independent conformance
+  classification allow create-only recovery without overwriting mistakes or
+  omitting valid unfavorable reports from the prior chain.
+  - **E-0415:** Proposal v12 preserved a faithful READY body but failed before
+    `REVIEW_REPORTED` because the persisted report substituted one prior
+    digest; no attestation or owner request was permitted.
+- **C-0427:** Separating raw presence states from derived validation
+  conclusions lets pre-receipt and Phase B checks constructively establish
+  authority without assuming their own result.
+  - **E-0416 / BF-V13-01:** Proposal v13 defined `ASSESSED` and `DECIDED`
+    partly by the same checks that required those conclusions as inputs.
+- **C-0428:** Revalidating every receipt source binding during each Phase B
+  replay prevents a recomputed receipt digest from legitimizing a substituted
+  ADR identity or an unrelated assessment reference.
+  - **E-0417 / BF-V14-01:** Proposal v14 omitted receipt ADR ID and assessment
+    path and digest equalities from the checks that derive `DECIDED`.
+- **C-0429:** Direct root equalities prevent mutually consistent decision
+  records from substituting a proposal digest or decision-owner identity.
+  - **E-0418 / BF-V15-01:** Proposal v15 required transitive record equality
+    but did not bind the request's proposal and owner values to snapshot roots.
+- **C-0430:** Binding ADR ID metadata, heading, path, and registry namespace
+  prevents a receipt from naming a different ADR than the file transitioned.
+  - **E-0419 / BF-V16-01:** Proposal v16 terminated receipt ADR equality at an
+    unbound snapshot value and used an ambiguous source-mapping sentence.
 
 ## Alternatives
 
@@ -1016,6 +1316,15 @@ Good:
 - Ambiguous attempts are retained append-only and can advance only to a
   predeclared next attempt.
 - Universe exclusions and prior ReviewReport history are exact closed sets.
+- Review body, report, and attestation writes advance through explicit
+  create-only intermediate states.
+- Non-ambiguous assessments remain auditable in an explicit `ASSESSED` state
+  before deterministic receipt creation.
+- Failed create-only review outputs remain exact dependencies and receive
+  independent valid-report-versus-opaque-failure classification in a successor
+  snapshot.
+- Raw attempt presence states remain separate from the derived
+  `RECEIPT_ELIGIBLE` and `DECIDED` validation conclusions.
 
 Bad / Risk:
 
@@ -1057,8 +1366,10 @@ The planned implementation would publish closed record schemas and a
 deterministic verifier after acceptance for ProposalSnapshot v5, universe v5,
 ReviewReport and attestation v2, OwnerDecisionRequest v1,
 OwnerDecisionAssessment v2, ApprovalReceipt v4, append-only attempt states,
-and exact transition bytes. It would not implement a kernel-owned natural-
-language interpreter.
+create-only review-output states, the non-ambiguous `ASSESSED` state, and
+failed-output recovery, raw attempt states, derived validation conclusions,
+and exact transition bytes. It would not implement a kernel-owned
+natural-language interpreter.
 
 Review navigation uses the registry at
 [`docs/reviews/adr-0005/README.md`](../reviews/adr-0005/README.md). Each pass and
@@ -1083,8 +1394,25 @@ and attestation directly.
   Proposal v8, but E-0411 then identified a blocking lifecycle contradiction.
   E-0412 returned readiness for Proposal v9; E-0413 subsequently supplied eight
   additional blocking findings in those exact ADR bytes. All three readiness
-  records are historical and cannot qualify this correction. A different fresh
-  reviewer must inspect the complete new snapshot.
+  records are historical and cannot qualify this correction. E-0414 then
+  returned a faithfully attested `BLOCKED` verdict for Proposal v11 after
+  reproducing its complete repository basis. Its four lifecycle and
+  reproducibility findings are reflected in this revision. Proposal v12 then
+  received a fresh READY body, but E-0415 records that report persistence
+  failed before `REVIEW_REPORTED`; it has no attestation and cannot qualify.
+  Proposal v13 then received the faithfully attested E-0416 BLOCKED report,
+  which found self-reference between attempt states and their establishing
+  checks. The failed-output recovery and raw-state-versus-derived-conclusion
+  corrections are reflected in this revision. Proposal v14 then received the
+  faithfully attested E-0417 BLOCKED report because Phase B omitted three
+  receipt source-binding equalities. Those equalities are reflected in this
+  revision. Proposal v15 then received the faithfully attested E-0418 BLOCKED
+  report because proposal and owner values were only transitively equal. The
+  direct root equalities are reflected in this revision. Proposal v16 then
+  received the faithfully attested E-0419 BLOCKED report because ADR ID lacked
+  a document root. The metadata, heading, path, and registry equalities are
+  reflected in this revision. A different fresh reviewer must inspect the
+  complete new snapshot.
 - Non-specialist review: E-0403 returned BLOCKED on the prior ADR-0005 digest
   and supplied the corrections incorporated in this proposal.
 - Root-chain review: No Accepted repository document defines the general
@@ -1098,7 +1426,7 @@ These items are planning records, not work authorization while this ADR remains
 Proposed:
 
 - Freeze the corrected ADR-0005 ProposalSnapshot under E-0401, E-0409, and
-  E-0413.
+  E-0413 after incorporating E-0414 through E-0419.
 - Obtain an independent review, persist it separately, and obtain immediate
   reviewer digest readback.
 - If corrections are needed, obtain a different fresh full-snapshot reviewer

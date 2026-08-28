@@ -1,0 +1,27 @@
+{
+  "schema": "llmgov.review-persistence-attestation/v2",
+  "proposal_digest": "3d285cc3eb5cb864973399c338684c08ad7949df881d75f17240718fa1b84be4",
+  "review_report_digest": "45a8bcd99c66cc014b027a59ab2c0a81d2b6c18c6babd7ba4695332e7b414286",
+  "report_record_path": "docs/reviews/adr-0005/review-report-pass-14.json",
+  "body_path": "docs/reviews/adr-0005/pass-14-final-review.md",
+  "body_byte_sha256": "ad29aa898239828bddcc952ca95629af9793d4d6095b5cb2608dcd0eb2754df7",
+  "reviewer_id": "fresh_adr5_v16_root_identity_final_review",
+  "reviewer_freshness": {
+    "profile": "fresh-non-authoring/v1",
+    "did_not_author": true,
+    "did_not_review_prior_snapshot": true,
+    "legacy_reviews_not_performed": true,
+    "unidentified_prior_review_sentinels": [
+      "unidentified:E-0403:1",
+      "unidentified:E-0413:1"
+    ]
+  },
+  "scope_complete": true,
+  "blocking_finding_count": 1,
+  "verdict": "BLOCKED",
+  "inspected_scope_preserved": true,
+  "evidence_gaps_preserved": true,
+  "findings_preserved": true,
+  "faithful": true,
+  "readback_at": "2026-08-27T16:59:06+09:00"
+}
