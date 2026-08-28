@@ -154,6 +154,7 @@ task CONFORMANCE_KIT READ_ONLY_VERIFIER_READY -> CONFORMANCE_READY:
   title "Build the read-only conformance kit"
   description "Add a golden replay of the accepted Proposal v17 package, the pass-10 invalid-persistence case, adversarial fixtures for every fail-closed branch, and regression coverage for the existing accepted tests."
   duration 6p
+  status done
   priority 80
   requires:
     ENGINEERS 1
@@ -310,3 +311,16 @@ work_event WE-e5c02f5345b834b79730a291364a410770bbc4e3ea5c0b1576fdcf74a723d183:
   task REPOSITORY_VERIFIER
   kind finish
   occurred_at 2026-08-28T14:32:48+09:00
+
+work_event WE-b51c6ced0a094500ec4baf4d2f0a09738a0d12b942135b0bc0fd2ae96761d792:
+  model 1
+  task CONFORMANCE_KIT
+  kind start
+  occurred_at 2026-08-28T15:19:19+09:00
+  planned_value 6p
+
+work_event WE-31742fc9ccac435c4996973dfe965af27f86cee6c8698173b2c4f0073c1db726:
+  model 1
+  task CONFORMANCE_KIT
+  kind finish
+  occurred_at 2026-08-28T15:30:31+09:00

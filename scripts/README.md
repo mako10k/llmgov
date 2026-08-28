@@ -28,6 +28,12 @@ natural-language semantics, write records, or perform an ADR transition. Their
 supported status begins only after the read-only MVP review and owner-
 acceptance gates in `plans/adr-0005-verifier-v1.pert`.
 
+The repository conformance entry point is
+`test/adr-conformance-kit-v1.test.mjs`. It replays the immutable Accepted
+Proposal v17 tree and the exact pass-10 failed-output history, then applies
+bounded adversarial mutations. The evidence and scope limits are recorded in
+`docs/process/adr-0005-read-only-conformance-v1.md`.
+
 `audit-v1.mjs` and its named exports are not a supported llmgov API. Do not use
 them to authorize current governance results. They remain runnable only for
 reproduction and review of the rejected candidate.
