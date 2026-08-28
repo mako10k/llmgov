@@ -1,9 +1,8 @@
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
-import { isDeepStrictEqual } from 'node:util'
 import test from 'node:test'
 
-import { canonicalizeJcs } from '../scripts/canonical-v1.mjs'
+import { createAdrSchemaRegistry } from '../scripts/adr-schema-runtime-v1.mjs'
 import { parseJsonBytes } from '../scripts/json-input-v1.mjs'
 
 const definitions = [
@@ -25,6 +24,7 @@ for (const filename of definitions) {
   assert.equal(schemas.has(schema.$id), false, `duplicate schema ID ${schema.$id}`)
   schemas.set(schema.$id, schema)
 }
+const registry = createAdrSchemaRegistry(schemas.values())
 
 const fixtures = [
   [
@@ -166,6 +166,20 @@ test('schema index distinguishes candidates from rejected ADR-0004 history', asy
   assert.match(index, /not current llmgov\s+contracts/)
 })
 
+test('runtime fails closed on a schema keyword it does not implement', () => {
+  assert.throws(
+    () =>
+      createAdrSchemaRegistry([
+        {
+          $id: 'urn:llmgov:test:unsupported',
+          type: 'string',
+          maxLength: 1,
+        },
+      ]),
+    /unsupported keyword maxLength/,
+  )
+})
+
 function assertClosedObjects(schema, path) {
   if (schema === null || typeof schema !== 'object') return
   if (schema.type === 'object') {
@@ -190,122 +204,12 @@ function assertClosedObjects(schema, path) {
 }
 
 function assertValid(instance, schema) {
-  const errors = validate(instance, schema, schema, '$')
+  const errors = registry.validate(instance, schema.$id)
   assert.deepEqual(errors, [])
 }
 
 function assertInvalid(instance, schema, context = 'instance') {
-  assert.notEqual(validate(instance, schema, schema, '$').length, 0, context)
-}
-
-function validate(instance, schema, rootSchema, path) {
-  if (schema === true) return []
-  if (schema === false) return [`${path}: false schema`]
-  if (schema.$ref) {
-    const { target, root } = resolveRef(schema.$ref, rootSchema)
-    return validate(instance, target, root, path)
-  }
-
-  const errors = []
-  if (schema.oneOf) {
-    const matches = schema.oneOf.filter((candidate) => validate(instance, candidate, rootSchema, path).length === 0)
-    if (matches.length !== 1) errors.push(`${path}: oneOf matched ${matches.length}`)
-  }
-  if (schema.allOf) {
-    for (const candidate of schema.allOf) errors.push(...validate(instance, candidate, rootSchema, path))
-  }
-  if (schema.if) {
-    const branch = validate(instance, schema.if, rootSchema, path).length === 0 ? schema.then : schema.else
-    if (branch) errors.push(...validate(instance, branch, rootSchema, path))
-  }
-  if ('const' in schema && !isDeepStrictEqual(instance, schema.const)) {
-    errors.push(`${path}: const mismatch`)
-  }
-  if (schema.enum && !schema.enum.some((value) => isDeepStrictEqual(instance, value))) {
-    errors.push(`${path}: enum mismatch`)
-  }
-  if (schema.type && !matchesType(instance, schema.type)) {
-    errors.push(`${path}: expected ${schema.type}`)
-    return errors
-  }
-  if (typeof instance === 'string') {
-    if (schema.minLength !== undefined && [...instance].length < schema.minLength) {
-      errors.push(`${path}: shorter than minLength`)
-    }
-    if (schema.pattern && !new RegExp(schema.pattern, 'u').test(instance)) {
-      errors.push(`${path}: pattern mismatch`)
-    }
-    if (schema.format === 'date-time' && !isRfc3339(instance)) {
-      errors.push(`${path}: invalid date-time`)
-    }
-  }
-  if (typeof instance === 'number' && schema.minimum !== undefined && instance < schema.minimum) {
-    errors.push(`${path}: below minimum`)
-  }
-  if (Array.isArray(instance)) {
-    if (schema.minItems !== undefined && instance.length < schema.minItems) {
-      errors.push(`${path}: fewer than minItems`)
-    }
-    if (schema.maxItems !== undefined && instance.length > schema.maxItems) {
-      errors.push(`${path}: more than maxItems`)
-    }
-    if (schema.uniqueItems) {
-      const tokens = instance.map((value) => canonicalizeJcs(value).toString('hex'))
-      if (new Set(tokens).size !== tokens.length) errors.push(`${path}: duplicate array item`)
-    }
-    if (schema.items) {
-      instance.forEach((value, index) => {
-        errors.push(...validate(value, schema.items, rootSchema, `${path}[${index}]`))
-      })
-    }
-  }
-  if (instance !== null && typeof instance === 'object' && !Array.isArray(instance)) {
-    for (const member of schema.required ?? []) {
-      if (!Object.prototype.hasOwnProperty.call(instance, member)) {
-        errors.push(`${path}: missing ${member}`)
-      }
-    }
-    for (const [member, value] of Object.entries(instance)) {
-      if (schema.properties?.[member]) {
-        errors.push(...validate(value, schema.properties[member], rootSchema, `${path}.${member}`))
-      } else if (schema.additionalProperties === false) {
-        errors.push(`${path}: additional ${member}`)
-      }
-    }
-  }
-  if (schema.not && validate(instance, schema.not, rootSchema, path).length === 0) {
-    errors.push(`${path}: matched forbidden schema`)
-  }
-  return errors
-}
-
-function resolveRef(reference, rootSchema) {
-  const [identifier, fragment = ''] = reference.split('#', 2)
-  const root = identifier ? schemas.get(identifier) : rootSchema
-  if (!root) throw new Error(`unresolved schema ${identifier}`)
-  let target = root
-  if (fragment) {
-    for (const encoded of fragment.replace(/^\//, '').split('/')) {
-      const member = decodeURIComponent(encoded).replace(/~1/g, '/').replace(/~0/g, '~')
-      target = target[member]
-      if (target === undefined) throw new Error(`unresolved JSON pointer ${reference}`)
-    }
-  }
-  return { target, root }
-}
-
-function matchesType(value, type) {
-  if (type === 'object') return value !== null && typeof value === 'object' && !Array.isArray(value)
-  if (type === 'array') return Array.isArray(value)
-  if (type === 'integer') return Number.isInteger(value)
-  return typeof value === type
-}
-
-function isRfc3339(value) {
-  return (
-    /^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\.[0-9]+)?(?:Z|[+-][0-9]{2}:[0-9]{2})$/.test(value) &&
-    !Number.isNaN(Date.parse(value))
-  )
+  assert.notEqual(registry.validate(instance, schema.$id).length, 0, context)
 }
 
 async function json(relativePath) {

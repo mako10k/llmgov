@@ -142,6 +142,7 @@ task REPOSITORY_VERIFIER LIFECYCLE_READY -> READ_ONLY_VERIFIER_READY:
   title "Implement the read-only repository verifier"
   description "Verify exact repository paths, modes, bytes and hashes; repository exclusions; ADR identifier roots; current and prior review chains; common validation; and Phase B replay through a local filesystem and Git basis reader. This task performs no record or repository writes."
   duration 7p
+  status done
   priority 85
   requires:
     ENGINEERS 1
@@ -296,3 +297,16 @@ work_event WE-7de169517b9d5c7fe040021b35c979832d4294ce1b337550a46d2d5e7d6cbb3a:
   task LIFECYCLE_CORE
   kind finish
   occurred_at 2026-08-28T14:02:38+09:00
+
+work_event WE-867692082c4508d242915de194c943f000a674ae9d149af39f4c14aba0f8fc86:
+  model 1
+  task REPOSITORY_VERIFIER
+  kind start
+  occurred_at 2026-08-28T14:11:56+09:00
+  planned_value 7p
+
+work_event WE-e5c02f5345b834b79730a291364a410770bbc4e3ea5c0b1576fdcf74a723d183:
+  model 1
+  task REPOSITORY_VERIFIER
+  kind finish
+  occurred_at 2026-08-28T14:32:48+09:00
