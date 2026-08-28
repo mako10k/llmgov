@@ -1,0 +1,43 @@
+{
+  "schema": "llmgov.owner-decision-request/v1",
+  "attempt_id": "attempt-001",
+  "proposal_digest": "c55ddb69edd48dea680b62bae73d6f843927f8ecb1f280acfdbc33986772302a",
+  "decision_owner_id": "repository-owner",
+  "request_kind": "approval-or-rejection",
+  "created_at": "2026-08-28T11:44:27Z",
+  "review_report_path": "docs/reviews/adr-0006/review-report-pass-12.json",
+  "review_report_digest": "3dc9d643dfc7c9237e85d56b5b39001200a70885e30069de4ac8325919453e78",
+  "review_body_sha256": "41cef744ec5e3e9dea8103de66a076c770ae226047c6e79ca175c8f14c27fbeb",
+  "review_persistence_attestation_path": "docs/reviews/adr-0006/attestation-pass-12.json",
+  "review_persistence_attestation_digest": "eab70086cff53b75bc841cedeb2feeeca17e4d17d72952c848d9087c0af1ea25",
+  "reproduced_evidence": [
+    "ProposalSnapshot v1, ProposalDigest, ADR root, 171-file repository basis, exact 15 exclusions, and git basis were independently reproduced under the active ADR-0005 v5 profiles.",
+    "Pass 11 gave the exact ADR candidate fresh three-scope independent review with no P0-P3 finding; pass 12 independently reviewed the complete owner-gate snapshot and returned READY_FOR_OWNER_DECISION with zero blocking findings.",
+    "The pass-12 body, v2 ReviewReport, 33-sentinel freshness set, empty exact prior-report set, and same-reviewer v2 persistence attestation were read back with exact fidelity.",
+    "The mandatory live pre-request gate returned REVIEW_ATTESTED, attempt states UNUSED/UNUSED/UNUSED, eligible attempt index 0, and no diagnostic.",
+    "Every historical blocking finding through F-0722 remains selected and was independently replayed as closed in the exact candidate."
+  ],
+  "unreproduced_evidence": [
+    "Decision-owner, reviewer, caller, authority, and backend identities are not cryptographically authenticated by the v5 digests.",
+    "UI delivery and decision-owner authentication remain external trust boundaries.",
+    "The staged v6 schemas, verifier implementation, conformance fixtures, and implementation review do not yet exist and are not proved by historical v5 tests.",
+    "Write/recovery semantics and activation evidence remain undecided and require separate independently reviewed and owner-accepted ADRs."
+  ],
+  "recommendations": [
+    "Approve ADR-0006 only if the exact non-activating staged successor contract and disclosed trust boundaries are acceptable.",
+    "Keep v6 implementation, write/recovery, migration, and activation work separate until each required later ADR and exact evidence gate is accepted."
+  ],
+  "risks": [
+    "The successor contract is intentionally detailed; a future implementation can still diverge unless closed schemas, adversarial fixtures, conformance evidence, and independent implementation review are completed.",
+    "External actor and backend authentication remain trust surfaces even though byte identity and cross-record equality fail closed.",
+    "Natural-language owner interpretation and exact response capture create semantic, privacy, and retention obligations."
+  ],
+  "request_text": "ADR-0006 ProposalSnapshot v1（ProposalDigest: c55ddb69edd48dea680b62bae73d6f843927f8ecb1f280acfdbc33986772302a）を承認または却下してください。自然言語で明確かつ無条件に回答できます。条件付き、不明確、または範囲外の回答は AMBIGUOUS と記録され、承認にはなりません。承認しても v6 は有効化されず、実装、write/recovery、activation にはそれぞれ別の承認済みADRが必要です。",
+  "request_text_sha256": "5299924d4ec1a102f1654a982f5bd0a0d142f0a5c69e537dfecf0da8bcf2d131",
+  "packet_evidence": {
+    "capture_profile": "llmgov.inline-utf8-text/v1",
+    "media_type": "text/plain;charset=utf-8",
+    "content": "DecisionAttempt: attempt-001\nProposalDigest: c55ddb69edd48dea680b62bae73d6f843927f8ecb1f280acfdbc33986772302a\nReviewReport: docs/reviews/adr-0006/review-report-pass-12.json#sha256=3dc9d643dfc7c9237e85d56b5b39001200a70885e30069de4ac8325919453e78\nReviewBodySHA256: 41cef744ec5e3e9dea8103de66a076c770ae226047c6e79ca175c8f14c27fbeb\nReviewPersistenceAttestation: docs/reviews/adr-0006/attestation-pass-12.json#sha256=eab70086cff53b75bc841cedeb2feeeca17e4d17d72952c848d9087c0af1ea25\nReproducedEvidenceJCS: [\"ProposalSnapshot v1, ProposalDigest, ADR root, 171-file repository basis, exact 15 exclusions, and git basis were independently reproduced under the active ADR-0005 v5 profiles.\",\"Pass 11 gave the exact ADR candidate fresh three-scope independent review with no P0-P3 finding; pass 12 independently reviewed the complete owner-gate snapshot and returned READY_FOR_OWNER_DECISION with zero blocking findings.\",\"The pass-12 body, v2 ReviewReport, 33-sentinel freshness set, empty exact prior-report set, and same-reviewer v2 persistence attestation were read back with exact fidelity.\",\"The mandatory live pre-request gate returned REVIEW_ATTESTED, attempt states UNUSED/UNUSED/UNUSED, eligible attempt index 0, and no diagnostic.\",\"Every historical blocking finding through F-0722 remains selected and was independently replayed as closed in the exact candidate.\"]\nUnreproducedEvidenceJCS: [\"Decision-owner, reviewer, caller, authority, and backend identities are not cryptographically authenticated by the v5 digests.\",\"UI delivery and decision-owner authentication remain external trust boundaries.\",\"The staged v6 schemas, verifier implementation, conformance fixtures, and implementation review do not yet exist and are not proved by historical v5 tests.\",\"Write/recovery semantics and activation evidence remain undecided and require separate independently reviewed and owner-accepted ADRs.\"]\nRecommendationsJCS: [\"Approve ADR-0006 only if the exact non-activating staged successor contract and disclosed trust boundaries are acceptable.\",\"Keep v6 implementation, write/recovery, migration, and activation work separate until each required later ADR and exact evidence gate is accepted.\"]\nRisksJCS: [\"The successor contract is intentionally detailed; a future implementation can still diverge unless closed schemas, adversarial fixtures, conformance evidence, and independent implementation review are completed.\",\"External actor and backend authentication remain trust surfaces even though byte identity and cross-record equality fail closed.\",\"Natural-language owner interpretation and exact response capture create semantic, privacy, and retention obligations.\"]\nRequestKind: approval-or-rejection\nDecisionOwnerID: repository-owner\nRequestTextJCS: \"ADR-0006 ProposalSnapshot v1（ProposalDigest: c55ddb69edd48dea680b62bae73d6f843927f8ecb1f280acfdbc33986772302a）を承認または却下してください。自然言語で明確かつ無条件に回答できます。条件付き、不明確、または範囲外の回答は AMBIGUOUS と記録され、承認にはなりません。承認しても v6 は有効化されず、実装、write/recovery、activation にはそれぞれ別の承認済みADRが必要です。\"\n",
+    "content_sha256": "3fa4cd4ea36ca6768049c4a189b200cbe700c294291f1eea8dd4b5a98f4f242c"
+  }
+}

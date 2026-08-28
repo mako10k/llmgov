@@ -1,0 +1,175 @@
+{
+  "schema": "llmgov.adr-proposal-snapshot/v5",
+  "created_at": "2026-08-28T11:20:03Z",
+  "adr": {
+    "id": "ADR-0006",
+    "path": "docs/adr/0006-correct-review-lineage-and-lifecycle.md",
+    "byte_sha256": "87b1ea534ef9c6e3ed468581586b37756e66a6a52b15993a471fb262bee33a30",
+    "decision_owner_id": "repository-owner"
+  },
+  "repository_basis": {
+    "kind": "complete-path-manifest",
+    "root_id": "repository-root",
+    "snapshot_path": "docs/reviews/adr-0006/proposal-snapshot-v1.json",
+    "manifest_schema": "llmgov.repository-candidate-universe/v5",
+    "manifest_path": "docs/reviews/adr-0006/repository-universe-v1.json",
+    "manifest_byte_sha256": "b4aa7803d810ba25ca3490524cce864ac27412daa531421e07f5b5965fb0918d",
+    "manifest_jcs_sha256": "917ab00e7267f141ea693436ea24e5820ede1ac7f25b872fd796b8633743718b",
+    "manifest_entry_count": 171,
+    "git_basis": "commit:5c4e3b7ac265c4f1d0f1b9380149145efec053c2"
+  },
+  "dependency_selection": {
+    "universe_rule": "all-manifest-files-except-exact-authorized-exclusions",
+    "default_role": "repository-context-and-reverse-reference-candidate",
+    "role_overrides": [
+      {
+        "role": "accepted-governance-and-active-gate",
+        "paths": [
+          "docs/adr/0001-pluggable-record-backends-and-address-notation.md",
+          "docs/adr/0003-canonical-json-sha256-v1.md",
+          "docs/adr/0005-independent-pre-approval-review-gate.md",
+          "docs/approvals/adr-0005-attempt-001-assessment.json",
+          "docs/approvals/adr-0005-attempt-001-receipt.json",
+          "docs/approvals/adr-0005-attempt-001-request.json",
+          "schemas/Llmgov.AdrCommon.v1.schema.json",
+          "schemas/Llmgov.AdrProposalSnapshot.v5.schema.json",
+          "schemas/Llmgov.ApprovalReceipt.v4.schema.json",
+          "schemas/Llmgov.OwnerDecisionAssessment.v2.schema.json",
+          "schemas/Llmgov.OwnerDecisionRequest.v1.schema.json",
+          "schemas/Llmgov.RepositoryCandidateUniverse.v5.schema.json",
+          "schemas/Llmgov.ReviewPersistenceAttestation.v2.schema.json",
+          "schemas/Llmgov.ReviewReport.v2.schema.json",
+          "scripts/adr-identity-v1.mjs",
+          "scripts/adr-lifecycle-v1.mjs",
+          "scripts/adr-repository-verifier-v1.mjs",
+          "scripts/adr-schema-runtime-v1.mjs",
+          "scripts/canonical-v1.mjs",
+          "scripts/json-input-v1.mjs",
+          "scripts/repository-reader-v1.mjs",
+          "test/adr-conformance-kit-v1.test.mjs",
+          "test/adr-identity-v1.test.mjs",
+          "test/adr-lifecycle-v1.test.mjs",
+          "test/adr-repository-verifier-v1.test.mjs",
+          "test/adr-schemas-v1.test.mjs"
+        ]
+      },
+      {
+        "role": "adr-0006-prior-review-lineage",
+        "paths": [
+          "docs/reviews/adr-0006/pass-01-three-scope-review.md",
+          "docs/reviews/adr-0006/pass-02-three-scope-review.md",
+          "docs/reviews/adr-0006/pass-03-three-scope-review.md",
+          "docs/reviews/adr-0006/pass-04-three-scope-review.md",
+          "docs/reviews/adr-0006/pass-05-three-scope-review.md",
+          "docs/reviews/adr-0006/pass-06-three-scope-review.md",
+          "docs/reviews/adr-0006/pass-07-three-scope-review.md",
+          "docs/reviews/adr-0006/pass-08-three-scope-review.md",
+          "docs/reviews/adr-0006/pass-09-three-scope-review.md",
+          "docs/reviews/adr-0006/pass-10-three-scope-review.md",
+          "docs/reviews/adr-0006/pass-11-three-scope-review.md"
+        ]
+      }
+    ]
+  },
+  "discovery_methods": [
+    "Enumerate the complete repository under working-tree-project-files/v4, reject symlinks and special entries, and reproduce every included path, mode, and stored-byte SHA-256 plus the exact authorized exclusion set.",
+    "Resolve every local Markdown link from ADR-0006 and recursively inspect linked ADR, review, evidence, schema, process, plan, and specification records.",
+    "Search the complete manifest for reverse references to ADR-0006, ADR-0005, pass-01 through pass-11 findings and evidence IDs, ProposalSnapshot, review, owner-decision, lineage, registry, seal, exception, supersession, and activation semantics.",
+    "Reproduce the exact Accepted ADR-0005 v17 proposal, review, request, assessment, receipt, and transition chain and verify that ADR-0005 remains the active gate for ADR-0006.",
+    "Inspect every pass-01 through pass-11 record as selected body-only historical review evidence, reproduce its byte hash, preserve all findings, and verify that no closed ADR-0006 ReviewReport v1 or v2 record exists in the selected lineage.",
+    "Attack path, mode, role, schema, profile, record-identity and byte substitution; stale or omitted registry and seal history; missing, partial, ambiguous, aborted, or superseding owner attempts; phase wording; authority cycles; and any implicit implementation or activation grant."
+  ],
+  "mutable_registry": {
+    "path": "docs/reviews/adr-0006/README.md",
+    "role": "mutable-registry",
+    "reason": "Append-only navigation registry; bytes are not gate input.",
+    "expected_mode": "100644"
+  },
+  "review_outputs": [
+    {
+      "path": "docs/reviews/adr-0006/attestation-pass-12.json",
+      "role": "review-persistence-attestation",
+      "reason": "Post-freeze v2 persistence attestation for the exact owner-gate review.",
+      "expected_mode": "100644"
+    },
+    {
+      "path": "docs/reviews/adr-0006/pass-12-final-review.md",
+      "role": "review-body",
+      "reason": "Post-freeze exact ADR-0005 v5 owner-gate review body.",
+      "expected_mode": "100644"
+    },
+    {
+      "path": "docs/reviews/adr-0006/review-report-pass-12.json",
+      "role": "review-report-record",
+      "reason": "Post-freeze v2 ReviewReport for the exact owner-gate review.",
+      "expected_mode": "100644"
+    }
+  ],
+  "decision_attempts": [
+    {
+      "attempt_id": "attempt-001",
+      "request_path": "docs/approvals/adr-0006-attempt-001-request.json",
+      "assessment_path": "docs/approvals/adr-0006-attempt-001-assessment.json",
+      "receipt_path": "docs/approvals/adr-0006-attempt-001-receipt.json",
+      "expected_mode": "100644"
+    },
+    {
+      "attempt_id": "attempt-002",
+      "request_path": "docs/approvals/adr-0006-attempt-002-request.json",
+      "assessment_path": "docs/approvals/adr-0006-attempt-002-assessment.json",
+      "receipt_path": "docs/approvals/adr-0006-attempt-002-receipt.json",
+      "expected_mode": "100644"
+    },
+    {
+      "attempt_id": "attempt-003",
+      "request_path": "docs/approvals/adr-0006-attempt-003-request.json",
+      "assessment_path": "docs/approvals/adr-0006-attempt-003-assessment.json",
+      "receipt_path": "docs/approvals/adr-0006-attempt-003-receipt.json",
+      "expected_mode": "100644"
+    }
+  ],
+  "planned_implementation": {
+    "authorized": false,
+    "summary": "If ADR-0006 is accepted under the active ADR-0005 v5 gate, separately implement only its staged read-only successor profiles; write/recovery semantics and activation remain subject to later independently reviewed and owner-accepted ADRs."
+  },
+  "review_lineage": {
+    "author_ids": [
+      "root"
+    ],
+    "prior_reviewer_ids": [
+      "unidentified:39e6d0a7ffa799d004e0bb6d48203dec53fbae274a7278a343b826d47752f671:1",
+      "unidentified:39e6d0a7ffa799d004e0bb6d48203dec53fbae274a7278a343b826d47752f671:2",
+      "unidentified:39e6d0a7ffa799d004e0bb6d48203dec53fbae274a7278a343b826d47752f671:3",
+      "unidentified:408cdf954f66b67bd8022c095ca370a7dd164e1337d7a43efeb61983eb8ee7ba:1",
+      "unidentified:408cdf954f66b67bd8022c095ca370a7dd164e1337d7a43efeb61983eb8ee7ba:2",
+      "unidentified:408cdf954f66b67bd8022c095ca370a7dd164e1337d7a43efeb61983eb8ee7ba:3",
+      "unidentified:416d4041ccf304bf3b2e5757243fbc41df23768a6f7cca2c8292c108ac698bc3:1",
+      "unidentified:416d4041ccf304bf3b2e5757243fbc41df23768a6f7cca2c8292c108ac698bc3:2",
+      "unidentified:416d4041ccf304bf3b2e5757243fbc41df23768a6f7cca2c8292c108ac698bc3:3",
+      "unidentified:447c756af56150b73f0024172217bc47504d4a07c2516b3f4bd94b1e4a0c8859:1",
+      "unidentified:447c756af56150b73f0024172217bc47504d4a07c2516b3f4bd94b1e4a0c8859:2",
+      "unidentified:447c756af56150b73f0024172217bc47504d4a07c2516b3f4bd94b1e4a0c8859:3",
+      "unidentified:59bb5625eea074422a25d1cff2945b85287ac4e54b0a129c95419bbbc6b911d4:1",
+      "unidentified:59bb5625eea074422a25d1cff2945b85287ac4e54b0a129c95419bbbc6b911d4:2",
+      "unidentified:59bb5625eea074422a25d1cff2945b85287ac4e54b0a129c95419bbbc6b911d4:3",
+      "unidentified:7ad35421a1922a71c1ed07a15f9bfc83f95a20aa7c75a4806735f5e516e537a9:1",
+      "unidentified:7ad35421a1922a71c1ed07a15f9bfc83f95a20aa7c75a4806735f5e516e537a9:2",
+      "unidentified:7ad35421a1922a71c1ed07a15f9bfc83f95a20aa7c75a4806735f5e516e537a9:3",
+      "unidentified:8b94ca6ac5e1c431345f3bc3a1108ffc59b575cf2eec06977fad62f9d4c864ac:1",
+      "unidentified:8b94ca6ac5e1c431345f3bc3a1108ffc59b575cf2eec06977fad62f9d4c864ac:2",
+      "unidentified:8b94ca6ac5e1c431345f3bc3a1108ffc59b575cf2eec06977fad62f9d4c864ac:3",
+      "unidentified:930050c967583ed589ba34745d21ab77918edc8ef2dbc572e000d712937caa59:1",
+      "unidentified:930050c967583ed589ba34745d21ab77918edc8ef2dbc572e000d712937caa59:2",
+      "unidentified:930050c967583ed589ba34745d21ab77918edc8ef2dbc572e000d712937caa59:3",
+      "unidentified:962b2c510aa62d44cdc3075ce5ff83d366be9ff442b497c9d1fcc3a3fb5642e3:1",
+      "unidentified:962b2c510aa62d44cdc3075ce5ff83d366be9ff442b497c9d1fcc3a3fb5642e3:2",
+      "unidentified:962b2c510aa62d44cdc3075ce5ff83d366be9ff442b497c9d1fcc3a3fb5642e3:3",
+      "unidentified:cabe158f1ee4f6c9a786fd456bf0bf222cbd4e6396e555e5f2d216c4ff48975a:1",
+      "unidentified:cabe158f1ee4f6c9a786fd456bf0bf222cbd4e6396e555e5f2d216c4ff48975a:2",
+      "unidentified:cabe158f1ee4f6c9a786fd456bf0bf222cbd4e6396e555e5f2d216c4ff48975a:3",
+      "unidentified:d4b07c57b5ca9c217fd9c0e18c18e0f806e391243fb7dba89828583316ceb4d0:1",
+      "unidentified:d4b07c57b5ca9c217fd9c0e18c18e0f806e391243fb7dba89828583316ceb4d0:2",
+      "unidentified:d4b07c57b5ca9c217fd9c0e18c18e0f806e391243fb7dba89828583316ceb4d0:3"
+    ]
+  }
+}

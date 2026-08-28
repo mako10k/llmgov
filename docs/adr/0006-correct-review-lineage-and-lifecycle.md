@@ -1,7 +1,7 @@
 # ADR-0006: Correct review lineage, lifecycle wording, and governance identity
 
 - ADR ID: ADR-0006
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-08-28
 - Decision Owner: Repository owner
 - Decision Owner ID: repository-owner
@@ -11,8 +11,8 @@
   E-0507, E-0508, E-0509, E-0510, E-0511, E-0512, E-0513, E-0514,
   E-0515, E-0516, E-0517, E-0518
 - Related Reviews: docs/reviews/adr-0006/README.md
-- Reviewed Proposal: Pending
-- Approval Receipt: Pending
+- Reviewed Proposal: sha256=c55ddb69edd48dea680b62bae73d6f843927f8ecb1f280acfdbc33986772302a
+- Approval Receipt: docs/approvals/adr-0006-attempt-001-receipt.json#sha256=376a652d8eedf251bc1ae659dd835cd3c94d78aa64c1bc53d7ed4d0d49beb7ef
 - Amends: ADR-0005 only after a separately accepted activation decision
 - Supersedes: None
 - Superseded by: None

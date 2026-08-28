@@ -1,0 +1,18 @@
+{
+  "schema": "llmgov.approval-receipt/v4",
+  "attempt_id": "attempt-001",
+  "adr_id": "ADR-0006",
+  "decision_owner_id": "repository-owner",
+  "decision": "OK",
+  "decided_at": "2026-08-28T21:15:38+09:00",
+  "proposal_digest": "c55ddb69edd48dea680b62bae73d6f843927f8ecb1f280acfdbc33986772302a",
+  "owner_decision_request_path": "docs/approvals/adr-0006-attempt-001-request.json",
+  "owner_decision_request_digest": "74e2267bc1efdd65b1db2d6596c5ab23e304e095f4669067486d89627df8f131",
+  "review_report_path": "docs/reviews/adr-0006/review-report-pass-12.json",
+  "review_report_digest": "3dc9d643dfc7c9237e85d56b5b39001200a70885e30069de4ac8325919453e78",
+  "review_persistence_attestation_path": "docs/reviews/adr-0006/attestation-pass-12.json",
+  "review_persistence_attestation_digest": "eab70086cff53b75bc841cedeb2feeeca17e4d17d72952c848d9087c0af1ea25",
+  "review_verdict": "READY_FOR_OWNER_DECISION",
+  "decision_assessment_path": "docs/approvals/adr-0006-attempt-001-assessment.json",
+  "decision_assessment_digest": "02399f43268768537f1ade5e3e40ce366aba52feeec4a2df910d8045a5b6ed29"
+}

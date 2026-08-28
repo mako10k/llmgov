@@ -1,7 +1,7 @@
 # ADR-0006 review registry
 
 - Candidate: [`docs/adr/0006-correct-review-lineage-and-lifecycle.md`](../../adr/0006-correct-review-lineage-and-lifecycle.md)
-- Candidate status: Proposed
+- Candidate status: Accepted
 - Source failure: [`ADR-0005 read-only MVP independent review`](../adr-0005/read-only-mvp-independent-review-2026-08-28.md)
 - Historical independent reviews:
   - [`pass-01-three-scope-review.md`](pass-01-three-scope-review.md)
@@ -61,6 +61,33 @@
     - Integrated verdict: `PASS`
 - Corrected candidate independent review: Pass 11 `PASS`; eligible for owner
   consideration, not accepted
+- Active ADR-0005 v5 owner-gate package:
+  - [`proposal-snapshot-v1.json`](proposal-snapshot-v1.json)
+    - ProposalDigest:
+      `c55ddb69edd48dea680b62bae73d6f843927f8ecb1f280acfdbc33986772302a`
+  - [`repository-universe-v1.json`](repository-universe-v1.json)
+    - Universe JCS SHA-256:
+      `917ab00e7267f141ea693436ea24e5820ede1ac7f25b872fd796b8633743718b`
+  - [`pass-12-final-review.md`](pass-12-final-review.md)
+    - Verdict: `READY_FOR_OWNER_DECISION`
+  - [`review-report-pass-12.json`](review-report-pass-12.json)
+    - ReviewReportDigest:
+      `3dc9d643dfc7c9237e85d56b5b39001200a70885e30069de4ac8325919453e78`
+  - [`attestation-pass-12.json`](attestation-pass-12.json)
+    - ReviewPersistenceAttestationDigest:
+      `eab70086cff53b75bc841cedeb2feeeca17e4d17d72952c848d9087c0af1ea25`
+  - [`ADR-0006 attempt-001 request`](../../approvals/adr-0006-attempt-001-request.json)
+    - OwnerDecisionRequestDigest:
+      `74e2267bc1efdd65b1db2d6596c5ab23e304e095f4669067486d89627df8f131`
+  - [`ADR-0006 attempt-001 assessment`](../../approvals/adr-0006-attempt-001-assessment.json)
+    - Result: `OK`
+    - OwnerDecisionAssessmentDigest:
+      `02399f43268768537f1ade5e3e40ce366aba52feeec4a2df910d8045a5b6ed29`
+  - [`ADR-0006 attempt-001 receipt`](../../approvals/adr-0006-attempt-001-receipt.json)
+    - Decision: `OK`
+    - ApprovalReceiptDigest:
+      `376a652d8eedf251bc1ae659dd835cd3c94d78aa64c1bc53d7ed4d0d49beb7ef`
+    - Raw state: `RECEIPT_RECORDED`; Phase B conclusion: `DECIDED`
 
 This mutable registry is navigation only. Review evidence must bind the exact
 candidate bytes or immutable candidate commit and must not treat this file's
