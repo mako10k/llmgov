@@ -44,11 +44,16 @@
     - Candidate ADR SHA-256:
       `36cfa73a3556cc283d8d0076529498968e7c6e5b3ba88075d500c02b6c35091f`
     - Integrated verdict: `FAIL`
+  - [`pass-09-three-scope-review.md`](pass-09-three-scope-review.md)
+    - Candidate commit: `a632edd0d75a8a45f32805850320abda754b2ec4`
+    - Candidate ADR SHA-256:
+      `87e98b614f3b84e47fbcdeda8e398af95f7281ffe90c7196061e23543d18f5b0`
+    - Integrated verdict: `FAIL`
 - Corrected candidate independent review: Pending
 
 This mutable registry is navigation only. Review evidence must bind the exact
 candidate bytes or immutable candidate commit and must not treat this file's
 bytes as decision authority.
 
-Passes 01 through 08 are historical for any corrected candidate and must not
+Passes 01 through 09 are historical for any corrected candidate and must not
 be retargeted.
