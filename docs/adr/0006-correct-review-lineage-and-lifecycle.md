@@ -9,7 +9,7 @@
   C-0507, C-0508
 - Related Evidence: E-0501, E-0502, E-0503, E-0504, E-0505, E-0506,
   E-0507, E-0508, E-0509, E-0510, E-0511, E-0512, E-0513, E-0514,
-  E-0515, E-0516, E-0517
+  E-0515, E-0516, E-0517, E-0518
 - Related Reviews: docs/reviews/adr-0006/README.md
 - Reviewed Proposal: Pending
 - Approval Receipt: Pending
@@ -169,7 +169,7 @@ The staged array keys are closed:
 | governance-output allocation `outputs` | `role`; `path` and `record_id` are also independently unique |
 | domain-registry generation `lineages` | `lineage_id`; `adr_id` and `adr_path` are also independently unique |
 | domain-registry generation `file_classifications` | `path`; `record_id` is also independently unique |
-| file-classification `event_refs` | tuple `(lineage_id, event_id)` |
+| file-classification `event_refs` | tuple `(lineage_id, event_id, source_role)` |
 | receipt-gate boundary `pre_gate_nodes` | `adr_id`; `adr_path` and `adr_byte_sha256` are also independently unique |
 | any `lineage_ids`, `event_ids`, `assessor_ids`, `required_evidence_kinds`, `derived_prior_reviewer_ids`, or `prior_report_digests` | the scalar value |
 | manifest `inventory` and `unresolved_review_candidates` | `path` |
@@ -376,7 +376,8 @@ path, mode, and byte-hash equality with every source-generation `entries` item.
 Each closed item contains exactly `path`, `mode`, `byte_sha256`, one
 authenticated portable `record_id`, `classification`, `lineage_ids`, and
 `event_refs`; record IDs are unique within the generation. Each closed
-`event_refs` item contains exactly `lineage_id` and `event_id`.
+`event_refs` item contains exactly `lineage_id`, `event_id`, `event_kind`,
+`source_role`, `record_schema`, `digest_profile`, and `record_digest`.
 The registry authority allocates them, so neither a lineage manifest nor an ADR
 candidate can invent or replace them. Classification is `adr-record`,
 `lineage-review`, `lineage-support`, `not-governance-review`, or `unresolved`;
@@ -394,7 +395,11 @@ file, or unresolved event reference makes the current context
 Registry refresh and seal history are joined bidirectionally. For this join,
 the repository-source projection of a seal event is closed:
 
-- `LEGACY_REVIEW` contributes every legacy evidence-set `source_item`;
+- `LEGACY_REVIEW` contributes every legacy evidence-set `source_item`. A source
+  item recognized as the historical report, historical attestation, or legacy
+  body uses that unique binding's role, schema, profile, and digest. Every other
+  source item uses `source_role=legacy-source-item`, `record_schema=opaque`,
+  `digest_profile=raw-byte-sha256/v1`, and its byte hash as record digest;
 - `REVIEWER_RESERVED` contributes its repository-universe, proposal-snapshot,
   eligibility-evidence-set, and eligibility-assessment bindings;
 - `REVIEW_COMPLETED` contributes its body, report, and attestation bindings;
@@ -406,20 +411,33 @@ the repository-source projection of a seal event is closed:
   `aborted-owner-output:<role>` binding and does not duplicate a matching
   structured identity binding.
 
-Each projected item is the tuple `(lineage_id, event_id, record_id,
-byte_sha256)`. For the candidate lineage, the coverage boundary is the exact
-snapshot-time seal head preceding the current reservation; for every other
-lineage it is the authenticated head supplied with the registry snapshot. The
-set of projected tuples through those heads equals the set of tuples produced
-by every `event_refs` occurrence across the complete registry chain, where the
-classification supplies `record_id` and `byte_sha256`. Repetition of the same
-tuple across unchanged source generations collapses as a set; any conflicting
-tuple is invalid.
+For every non-legacy source, `source_role`, `record_schema`, `digest_profile`,
+and `record_digest` equal the selected event binding directly. Its `path` and
+`mode` are derived from the exact ProposalSnapshot declaration and authorized
+Universe exclusion cross-bound to that binding; aborted raw bindings use the
+same declared output and expected mode. Legacy path and mode come from the
+evidence-set source item and admitting source generation directly.
+
+Each projected item is the complete tuple `(lineage_id, event_id, event_kind,
+source_role, path, mode, record_id, record_schema, digest_profile,
+record_digest, byte_sha256)`. For the candidate lineage, the coverage boundary
+is the exact snapshot-time seal head preceding the current reservation; for
+every other lineage it is the authenticated head supplied with the registry
+snapshot. The set of projected tuples through those heads equals the set of
+tuples produced by every `event_refs` occurrence across the complete registry
+chain: the classification supplies `path`, `mode`, `record_id`, and
+`byte_sha256`, while the closed event reference supplies the other fields. Each
+reference's event kind equals the referenced event, and all supplied fields
+equal that event's unique source projection directly. Repetition of the same
+complete tuple across unchanged source generations collapses as a set; any
+conflicting, aliased, relocated, role-substituted, or type-substituted tuple is
+invalid.
 
 Consequently, every new or changed `lineage-review` or `lineage-support` item
 in a `SOURCE_REFRESH` has at least one exact, already sealed source binding, and
 every such `(classification, event_ref)` pair resolves exactly one projected
-tuple. A new or changed review/support candidate without that join is
+tuple at that classification's own literal path and mode. A new or changed
+review/support candidate without that join is
 `unresolved` and fails closed. Removal or reclassification in a later source
 generation cannot erase its prior immutable registry occurrence or seal
 binding. The current universe-self, ProposalSnapshot, five review outputs, and
@@ -682,9 +700,18 @@ and ReviewReport directly. The event sequence follows the review completion and
 every earlier owner-attempt event for that proposal in declared attempt order.
 For `OWNER_ATTEMPT_RECORDED`, the seal generation containing it has
 `previous_seal_digest` equal to the request's `decision_prior_seal_digest`; no
-other lineage event may intervene. `OWNER_ATTEMPT_ABORTED` without a valid
-request instead follows the authenticated head observed when the attempt is
-aborted and cannot claim a request-derived prior digest.
+other lineage event may intervene. Every `OWNER_ATTEMPT_ABORTED` seal instead
+has `previous_seal_digest` equal to the authenticated current head immediately
+before the abort is appended, whether the request is absent, malformed,
+substituted, stale, or still current. If a request is fully valid and no event
+intervened, these two canonical heads are equal; otherwise the abort-time head
+takes precedence and no request-derived prior-head equality is claimed. A
+schema-valid request, assessment, or receipt preserved by an abort is identity
+evidence only and never becomes decision-authoritative through that binding.
+Here, fully valid means that the request validates as v2 and satisfies every
+applicable direct matrix equality, packet-regeneration and presentation rule,
+including equality to the authenticated head at presentation; schema-valid
+alone is insufficient.
 
 `OWNER_ATTEMPT_RECORDED` requires exact raw state `AMBIGUOUS` or
 `RECEIPT_RECORDED` under the decision-state rules below and binds the unique
@@ -1208,7 +1235,8 @@ through another record is never a substitute:
 | `prior_lineage_seal_digest` | ProposalSnapshot claim equal to the authenticated head before reservation | reservation seal's `previous_seal_digest`; report freshness; attestation; request; owner assessment; receipt |
 | `reservation_seal_digest` | recomputed seal containing the current reservation | report freshness, attestation, request, owner assessment, receipt |
 | `completion_seal_digest` | recomputed seal containing the proposal's `REVIEW_COMPLETED` event | request, owner assessment, receipt |
-| `decision_prior_seal_digest` | authenticated current lineage head immediately before the owner request | request, owner assessment, receipt, and the owner-terminal seal's `previous_seal_digest` |
+| `decision_prior_seal_digest` | authenticated current lineage head immediately before the owner request | request, owner assessment, receipt, every `OWNER_ATTEMPT_RECORDED` seal's `previous_seal_digest`, and an `OWNER_ATTEMPT_ABORTED` seal's `previous_seal_digest` only when the complete request remains valid and no lineage event intervened |
+| owner-abort `previous_seal_digest` | authenticated current lineage head immediately before the abort append | every `OWNER_ATTEMPT_ABORTED` seal; this abort-time source takes precedence when the request is missing, malformed, substituted, or stale |
 | `body_path` | ProposalSnapshot `review-body` output path | report, attestation |
 | `review_body_sha256` / `body_byte_sha256` | exact declared live body bytes | completed event's `review-body` binding `record_digest` and `byte_sha256`, report, attestation, request `review_body_sha256` |
 | `review_report_path` / `report_record_path` | ProposalSnapshot `review-report-record` output path | attestation, request, receipt |
@@ -1244,16 +1272,20 @@ permission to create the next file or transition the ADR.
 
 Request v2 `decision_prior_seal_digest` equals the authenticated current head
 before that request is presented. It remains equal in the assessment and
-conditional receipt, and no lineage event may intervene before the owner
-terminal event is appended. Raw `AMBIGUOUS` or `RECEIPT_RECORDED` without its
-matching terminal event derives `OWNER_EVENT_PENDING`, not
+conditional receipt. No lineage event may intervene before an
+`OWNER_ATTEMPT_RECORDED` event is appended. If one does intervene, or if the
+request is missing, malformed, or substituted, a recorded event is forbidden;
+only `OWNER_ATTEMPT_ABORTED` can close the attempt, using the exact abort-time
+head and treating any recognized output as identity-only evidence. Raw
+`AMBIGUOUS` or `RECEIPT_RECORDED` without its matching recorded terminal event
+derives `OWNER_EVENT_PENDING`, not
 `AMBIGUOUS_COMPLETE` or `DECIDED`. Exact `OWNER_ATTEMPT_RECORDED` at the
 authenticated current head converts the corresponding raw state to the retained
 final conclusion and alone permits the next ambiguous retry or exact three-line
 ADR transition. `OWNER_ATTEMPT_ABORTED` preserves its files but produces no
-decision conclusion. The event binds the assessment and receipt rather than the
-receipt attempting to bind its later event digest, so the identity construction
-has no cycle.
+decision conclusion and never permits retry or transition. The event binds the
+assessment and receipt rather than the receipt attempting to bind its later
+event digest, so the identity construction has no cycle.
 
 The staged schemas are closed: all declared members are required and unknown
 members are rejected. Historical v1-v5 profiles remain identity-only or replay
@@ -1591,6 +1623,15 @@ Neutral:
   receipt outputs were required in a successor registry join but had no closed
   lineage event kind or source projection. The exact report is
   [`docs/reviews/adr-0006/pass-09-three-scope-review.md`](../reviews/adr-0006/pass-09-three-scope-review.md).
+- **E-0518:** ADR-0006 pass-10 at commit
+  `1296d519aa2bd0eeba7254608d509d662c602577`, tree
+  `1adb20bbeea71843c5b5d979e6f0fb041946d7e0`, and ADR byte SHA-256
+  `f52638a262a840328b61a3cb333895cb22aa79009751acc01828c109cb3c1cc8`
+  returned integrated `FAIL`; its related-ADR and repository-wide scopes
+  passed. The ADR-internal scope identified a path/type-losing successor
+  projection and an unconditional request-time prior-seal equality that
+  contradicted no-valid-request and stale-request aborts. The exact report is
+  [`docs/reviews/adr-0006/pass-10-three-scope-review.md`](../reviews/adr-0006/pass-10-three-scope-review.md).
 
 - **C-0501 📜❌:** Current role-filtered report discovery does not satisfy
   ADR-0005's exact selected-dependency requirement.
@@ -1607,7 +1648,7 @@ Neutral:
   author-controlled completeness boundary. This Claim does not assert
   sufficiency; exact-candidate review evidence is separate.
   - References: E-0503, E-0505, E-0506, E-0509, E-0510, E-0511, E-0512,
-    E-0513, E-0514, E-0515, E-0516, E-0517.
+    E-0513, E-0514, E-0515, E-0516, E-0517, E-0518.
 - **C-0505 📜❌:** Three-line transitions require phase-neutral body prose
   to produce an internally coherent after-image.
   - References: E-0501, E-0502.
@@ -1620,7 +1661,7 @@ Neutral:
   authority. This Claim does not assert sufficiency; exact-candidate review
   evidence is separate.
   - References: E-0507, E-0509, E-0510, E-0511, E-0512, E-0513, E-0514,
-    E-0515, E-0516, E-0517.
+    E-0515, E-0516, E-0517, E-0518.
 - **C-0508 📜➖:** Exact commands are necessary to reproduce aggregate
   conformance counts.
   - References: E-0508.
@@ -1662,7 +1703,9 @@ If Accepted, implementation requires:
   owner-event omission or substitution, receipt/event state mismatch,
   decision-prior-seal rollback or intervening event, ambiguous retry before its
   terminal event, accepted/rejected transition before its receipt-bearing
-  terminal event, successor source refresh after owner outputs,
+  terminal event, successor source refresh after owner outputs, successor path,
+  mode, role, schema, or profile aliasing, zero-output owner abort, malformed or
+  substituted request abort, stale-request abort after an intervening seal,
   boundary-selected missing-receipt handling, backend migration, precedence
   ambiguity, historical profile pairs, and eligibility evidence `UNKNOWN`; and
 - conformance evidence containing exact commands and runtime versions.
