@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:llmgov:schema:approval-receipt:v4",
+  "title": "Llmgov ApprovalReceipt v4",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "llmgov.approval-receipt/v4"
+    },
+    "attempt_id": {
+      "$ref": "urn:llmgov:schema:adr-common:v1#/$defs/AttemptId"
+    },
+    "adr_id": {
+      "$ref": "urn:llmgov:schema:adr-common:v1#/$defs/AdrId"
+    },
+    "decision_owner_id": {
+      "$ref": "urn:llmgov:schema:adr-common:v1#/$defs/NonEmptyString"
+    },
+    "decision": {
+      "enum": ["OK", "DENY"]
+    },
+    "decided_at": {
+      "$ref": "urn:llmgov:schema:adr-common:v1#/$defs/Timestamp"
+    },
+    "proposal_digest": {
+      "$ref": "urn:llmgov:schema:adr-common:v1#/$defs/Sha256"
+    },
+    "owner_decision_request_path": {
+      "$ref": "urn:llmgov:schema:adr-common:v1#/$defs/RepositoryPath"
+    },
+    "owner_decision_request_digest": {
+      "$ref": "urn:llmgov:schema:adr-common:v1#/$defs/Sha256"
+    },
+    "review_report_path": {
+      "$ref": "urn:llmgov:schema:adr-common:v1#/$defs/RepositoryPath"
+    },
+    "review_report_digest": {
+      "$ref": "urn:llmgov:schema:adr-common:v1#/$defs/Sha256"
+    },
+    "review_persistence_attestation_path": {
+      "$ref": "urn:llmgov:schema:adr-common:v1#/$defs/RepositoryPath"
+    },
+    "review_persistence_attestation_digest": {
+      "$ref": "urn:llmgov:schema:adr-common:v1#/$defs/Sha256"
+    },
+    "review_verdict": {
+      "enum": ["NOT_REVIEWABLE", "BLOCKED", "READY_FOR_OWNER_DECISION"]
+    },
+    "decision_assessment_path": {
+      "$ref": "urn:llmgov:schema:adr-common:v1#/$defs/RepositoryPath"
+    },
+    "decision_assessment_digest": {
+      "$ref": "urn:llmgov:schema:adr-common:v1#/$defs/Sha256"
+    }
+  },
+  "required": [
+    "schema",
+    "attempt_id",
+    "adr_id",
+    "decision_owner_id",
+    "decision",
+    "decided_at",
+    "proposal_digest",
+    "owner_decision_request_path",
+    "owner_decision_request_digest",
+    "review_report_path",
+    "review_report_digest",
+    "review_persistence_attestation_path",
+    "review_persistence_attestation_digest",
+    "review_verdict",
+    "decision_assessment_path",
+    "decision_assessment_digest"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "decision": {
+            "const": "OK"
+          }
+        },
+        "required": ["decision"]
+      },
+      "then": {
+        "properties": {
+          "review_verdict": {
+            "const": "READY_FOR_OWNER_DECISION"
+          }
+        }
+      }
+    }
+  ],
+  "additionalProperties": false
+}

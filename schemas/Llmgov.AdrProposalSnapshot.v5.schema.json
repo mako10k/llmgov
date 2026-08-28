@@ -1,0 +1,234 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:llmgov:schema:adr-proposal-snapshot:v5",
+  "title": "Llmgov ADR ProposalSnapshot v5",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "llmgov.adr-proposal-snapshot/v5"
+    },
+    "created_at": {
+      "$ref": "urn:llmgov:schema:adr-common:v1#/$defs/Timestamp"
+    },
+    "adr": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "urn:llmgov:schema:adr-common:v1#/$defs/AdrId"
+        },
+        "path": {
+          "type": "string",
+          "pattern": "^docs/adr/[0-9]{4}-[a-z0-9]+(?:-[a-z0-9]+)*\\.md$"
+        },
+        "byte_sha256": {
+          "$ref": "urn:llmgov:schema:adr-common:v1#/$defs/Sha256"
+        },
+        "decision_owner_id": {
+          "$ref": "urn:llmgov:schema:adr-common:v1#/$defs/NonEmptyString"
+        }
+      },
+      "required": ["id", "path", "byte_sha256", "decision_owner_id"],
+      "additionalProperties": false
+    },
+    "repository_basis": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "complete-path-manifest"
+        },
+        "root_id": {
+          "const": "repository-root"
+        },
+        "snapshot_path": {
+          "$ref": "urn:llmgov:schema:adr-common:v1#/$defs/RepositoryPath"
+        },
+        "manifest_schema": {
+          "const": "llmgov.repository-candidate-universe/v5"
+        },
+        "manifest_path": {
+          "$ref": "urn:llmgov:schema:adr-common:v1#/$defs/RepositoryPath"
+        },
+        "manifest_byte_sha256": {
+          "$ref": "urn:llmgov:schema:adr-common:v1#/$defs/Sha256"
+        },
+        "manifest_jcs_sha256": {
+          "$ref": "urn:llmgov:schema:adr-common:v1#/$defs/Sha256"
+        },
+        "manifest_entry_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "git_basis": {
+          "$ref": "urn:llmgov:schema:adr-common:v1#/$defs/GitBasis"
+        }
+      },
+      "required": [
+        "kind",
+        "root_id",
+        "snapshot_path",
+        "manifest_schema",
+        "manifest_path",
+        "manifest_byte_sha256",
+        "manifest_jcs_sha256",
+        "manifest_entry_count",
+        "git_basis"
+      ],
+      "additionalProperties": false
+    },
+    "dependency_selection": {
+      "type": "object",
+      "properties": {
+        "universe_rule": {
+          "const": "all-manifest-files-except-exact-authorized-exclusions"
+        },
+        "default_role": {
+          "$ref": "urn:llmgov:schema:adr-common:v1#/$defs/NonEmptyString"
+        },
+        "role_overrides": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "role": {
+                "$ref": "urn:llmgov:schema:adr-common:v1#/$defs/NonEmptyString"
+              },
+              "paths": {
+                "$ref": "urn:llmgov:schema:adr-common:v1#/$defs/UniquePaths"
+              }
+            },
+            "required": ["role", "paths"],
+            "additionalProperties": false
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": ["universe_rule", "default_role", "role_overrides"],
+      "additionalProperties": false
+    },
+    "discovery_methods": {
+      "$ref": "urn:llmgov:schema:adr-common:v1#/$defs/UniqueNonEmptyStrings"
+    },
+    "mutable_registry": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "pattern": "^docs/reviews/adr-[0-9]{4}/README\\.md$"
+        },
+        "role": {
+          "const": "mutable-registry"
+        },
+        "reason": {
+          "const": "Append-only navigation registry; bytes are not gate input."
+        },
+        "expected_mode": {
+          "const": "100644"
+        }
+      },
+      "required": ["path", "role", "reason", "expected_mode"],
+      "additionalProperties": false
+    },
+    "review_outputs": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "$ref": "urn:llmgov:schema:adr-common:v1#/$defs/RepositoryPath"
+          },
+          "role": {
+            "enum": [
+              "review-body",
+              "review-report-record",
+              "review-persistence-attestation"
+            ]
+          },
+          "reason": {
+            "$ref": "urn:llmgov:schema:adr-common:v1#/$defs/NonEmptyString"
+          },
+          "expected_mode": {
+            "$ref": "urn:llmgov:schema:adr-common:v1#/$defs/FileMode"
+          }
+        },
+        "required": ["path", "role", "reason", "expected_mode"],
+        "additionalProperties": false
+      },
+      "uniqueItems": true
+    },
+    "decision_attempts": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "properties": {
+          "attempt_id": {
+            "$ref": "urn:llmgov:schema:adr-common:v1#/$defs/AttemptId"
+          },
+          "request_path": {
+            "$ref": "urn:llmgov:schema:adr-common:v1#/$defs/RepositoryPath"
+          },
+          "assessment_path": {
+            "$ref": "urn:llmgov:schema:adr-common:v1#/$defs/RepositoryPath"
+          },
+          "receipt_path": {
+            "$ref": "urn:llmgov:schema:adr-common:v1#/$defs/RepositoryPath"
+          },
+          "expected_mode": {
+            "$ref": "urn:llmgov:schema:adr-common:v1#/$defs/FileMode"
+          }
+        },
+        "required": [
+          "attempt_id",
+          "request_path",
+          "assessment_path",
+          "receipt_path",
+          "expected_mode"
+        ],
+        "additionalProperties": false
+      },
+      "uniqueItems": true
+    },
+    "planned_implementation": {
+      "type": "object",
+      "properties": {
+        "authorized": {
+          "const": false
+        },
+        "summary": {
+          "$ref": "urn:llmgov:schema:adr-common:v1#/$defs/NonEmptyString"
+        }
+      },
+      "required": ["authorized", "summary"],
+      "additionalProperties": false
+    },
+    "review_lineage": {
+      "type": "object",
+      "properties": {
+        "author_ids": {
+          "$ref": "urn:llmgov:schema:adr-common:v1#/$defs/UniqueNonEmptyStrings"
+        },
+        "prior_reviewer_ids": {
+          "$ref": "urn:llmgov:schema:adr-common:v1#/$defs/UniqueNonEmptyStrings"
+        }
+      },
+      "required": ["author_ids", "prior_reviewer_ids"],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schema",
+    "created_at",
+    "adr",
+    "repository_basis",
+    "dependency_selection",
+    "discovery_methods",
+    "mutable_registry",
+    "review_outputs",
+    "decision_attempts",
+    "planned_implementation",
+    "review_lineage"
+  ],
+  "additionalProperties": false
+}

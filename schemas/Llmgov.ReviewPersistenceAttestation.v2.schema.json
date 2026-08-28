@@ -1,0 +1,135 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:llmgov:schema:review-persistence-attestation:v2",
+  "title": "Llmgov ReviewPersistenceAttestation v2",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "llmgov.review-persistence-attestation/v2"
+    },
+    "proposal_digest": {
+      "$ref": "urn:llmgov:schema:adr-common:v1#/$defs/Sha256"
+    },
+    "review_report_digest": {
+      "$ref": "urn:llmgov:schema:adr-common:v1#/$defs/Sha256"
+    },
+    "report_record_path": {
+      "$ref": "urn:llmgov:schema:adr-common:v1#/$defs/RepositoryPath"
+    },
+    "body_path": {
+      "$ref": "urn:llmgov:schema:adr-common:v1#/$defs/RepositoryPath"
+    },
+    "body_byte_sha256": {
+      "$ref": "urn:llmgov:schema:adr-common:v1#/$defs/Sha256"
+    },
+    "reviewer_id": {
+      "$ref": "urn:llmgov:schema:adr-common:v1#/$defs/NonEmptyString"
+    },
+    "reviewer_freshness": {
+      "$ref": "urn:llmgov:schema:adr-common:v1#/$defs/ReviewerFreshnessV1"
+    },
+    "scope_complete": {
+      "type": "boolean"
+    },
+    "blocking_finding_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "verdict": {
+      "enum": ["NOT_REVIEWABLE", "BLOCKED", "READY_FOR_OWNER_DECISION"]
+    },
+    "inspected_scope_preserved": {
+      "type": "boolean"
+    },
+    "evidence_gaps_preserved": {
+      "type": "boolean"
+    },
+    "findings_preserved": {
+      "type": "boolean"
+    },
+    "faithful": {
+      "type": "boolean"
+    },
+    "readback_at": {
+      "$ref": "urn:llmgov:schema:adr-common:v1#/$defs/Timestamp"
+    }
+  },
+  "required": [
+    "schema",
+    "proposal_digest",
+    "review_report_digest",
+    "report_record_path",
+    "body_path",
+    "body_byte_sha256",
+    "reviewer_id",
+    "reviewer_freshness",
+    "scope_complete",
+    "blocking_finding_count",
+    "verdict",
+    "inspected_scope_preserved",
+    "evidence_gaps_preserved",
+    "findings_preserved",
+    "faithful",
+    "readback_at"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "scope_complete": {
+            "const": false
+          }
+        },
+        "required": ["scope_complete"]
+      },
+      "then": {
+        "properties": {
+          "verdict": {
+            "const": "NOT_REVIEWABLE"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "scope_complete": {
+            "const": true
+          },
+          "blocking_finding_count": {
+            "minimum": 1
+          }
+        },
+        "required": ["scope_complete", "blocking_finding_count"]
+      },
+      "then": {
+        "properties": {
+          "verdict": {
+            "const": "BLOCKED"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "scope_complete": {
+            "const": true
+          },
+          "blocking_finding_count": {
+            "const": 0
+          }
+        },
+        "required": ["scope_complete", "blocking_finding_count"]
+      },
+      "then": {
+        "properties": {
+          "verdict": {
+            "const": "READY_FOR_OWNER_DECISION"
+          }
+        }
+      }
+    }
+  ],
+  "additionalProperties": false
+}

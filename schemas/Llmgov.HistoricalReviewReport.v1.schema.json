@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:llmgov:schema:historical-review-report:v1",
+  "title": "Llmgov historical ReviewReport v1 identity-only parser",
+  "description": "Identity reproduction and prior-set traversal only; this schema never qualifies a report under ADR-0005 v2 readiness rules.",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "llmgov.review-report/v1"
+    },
+    "proposal_digest": {
+      "$ref": "urn:llmgov:schema:adr-common:v1#/$defs/Sha256"
+    },
+    "reviewer_id": {
+      "$ref": "urn:llmgov:schema:adr-common:v1#/$defs/NonEmptyString"
+    },
+    "reviewer_freshness": {
+      "$ref": "urn:llmgov:schema:adr-common:v1#/$defs/NonEmptyString"
+    },
+    "reviewed_at": {
+      "$ref": "urn:llmgov:schema:adr-common:v1#/$defs/Timestamp"
+    },
+    "verdict": {
+      "enum": ["NOT_REVIEWABLE", "BLOCKED", "READY_FOR_OWNER_DECISION"]
+    },
+    "body_path": {
+      "$ref": "urn:llmgov:schema:adr-common:v1#/$defs/RepositoryPath"
+    },
+    "body_byte_sha256": {
+      "$ref": "urn:llmgov:schema:adr-common:v1#/$defs/Sha256"
+    },
+    "prior_report_digests": {
+      "$ref": "urn:llmgov:schema:adr-common:v1#/$defs/UniqueSha256Values"
+    }
+  },
+  "required": [
+    "schema",
+    "proposal_digest",
+    "reviewer_id",
+    "reviewer_freshness",
+    "reviewed_at",
+    "verdict",
+    "body_path",
+    "body_byte_sha256",
+    "prior_report_digests"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:llmgov:schema:owner-decision-request:v1",
+  "title": "Llmgov OwnerDecisionRequest v1",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "llmgov.owner-decision-request/v1"
+    },
+    "attempt_id": {
+      "$ref": "urn:llmgov:schema:adr-common:v1#/$defs/AttemptId"
+    },
+    "proposal_digest": {
+      "$ref": "urn:llmgov:schema:adr-common:v1#/$defs/Sha256"
+    },
+    "decision_owner_id": {
+      "$ref": "urn:llmgov:schema:adr-common:v1#/$defs/NonEmptyString"
+    },
+    "request_kind": {
+      "enum": ["approval-or-rejection", "rejection-only"]
+    },
+    "created_at": {
+      "$ref": "urn:llmgov:schema:adr-common:v1#/$defs/Timestamp"
+    },
+    "review_report_path": {
+      "$ref": "urn:llmgov:schema:adr-common:v1#/$defs/RepositoryPath"
+    },
+    "review_report_digest": {
+      "$ref": "urn:llmgov:schema:adr-common:v1#/$defs/Sha256"
+    },
+    "review_body_sha256": {
+      "$ref": "urn:llmgov:schema:adr-common:v1#/$defs/Sha256"
+    },
+    "review_persistence_attestation_path": {
+      "$ref": "urn:llmgov:schema:adr-common:v1#/$defs/RepositoryPath"
+    },
+    "review_persistence_attestation_digest": {
+      "$ref": "urn:llmgov:schema:adr-common:v1#/$defs/Sha256"
+    },
+    "reproduced_evidence": {
+      "$ref": "urn:llmgov:schema:adr-common:v1#/$defs/UniqueNonEmptyStrings"
+    },
+    "unreproduced_evidence": {
+      "$ref": "urn:llmgov:schema:adr-common:v1#/$defs/UniqueNonEmptyStrings"
+    },
+    "recommendations": {
+      "$ref": "urn:llmgov:schema:adr-common:v1#/$defs/UniqueNonEmptyStrings"
+    },
+    "risks": {
+      "$ref": "urn:llmgov:schema:adr-common:v1#/$defs/UniqueNonEmptyStrings"
+    },
+    "request_text": {
+      "$ref": "urn:llmgov:schema:adr-common:v1#/$defs/NonEmptyString"
+    },
+    "request_text_sha256": {
+      "$ref": "urn:llmgov:schema:adr-common:v1#/$defs/Sha256"
+    },
+    "packet_evidence": {
+      "$ref": "urn:llmgov:schema:adr-common:v1#/$defs/InlineUtf8Evidence"
+    }
+  },
+  "required": [
+    "schema",
+    "attempt_id",
+    "proposal_digest",
+    "decision_owner_id",
+    "request_kind",
+    "created_at",
+    "review_report_path",
+    "review_report_digest",
+    "review_body_sha256",
+    "review_persistence_attestation_path",
+    "review_persistence_attestation_digest",
+    "reproduced_evidence",
+    "unreproduced_evidence",
+    "recommendations",
+    "risks",
+    "request_text",
+    "request_text_sha256",
+    "packet_evidence"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:llmgov:schema:owner-decision-assessment:v2",
+  "title": "Llmgov OwnerDecisionAssessment v2",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "llmgov.owner-decision-assessment/v2"
+    },
+    "attempt_id": {
+      "$ref": "urn:llmgov:schema:adr-common:v1#/$defs/AttemptId"
+    },
+    "proposal_digest": {
+      "$ref": "urn:llmgov:schema:adr-common:v1#/$defs/Sha256"
+    },
+    "decision_owner_id": {
+      "$ref": "urn:llmgov:schema:adr-common:v1#/$defs/NonEmptyString"
+    },
+    "request_kind": {
+      "enum": ["approval-or-rejection", "rejection-only"]
+    },
+    "assessed_at": {
+      "$ref": "urn:llmgov:schema:adr-common:v1#/$defs/Timestamp"
+    },
+    "owner_decision_request_path": {
+      "$ref": "urn:llmgov:schema:adr-common:v1#/$defs/RepositoryPath"
+    },
+    "owner_decision_request_digest": {
+      "$ref": "urn:llmgov:schema:adr-common:v1#/$defs/Sha256"
+    },
+    "response_evidence": {
+      "$ref": "urn:llmgov:schema:adr-common:v1#/$defs/InlineUtf8Evidence"
+    },
+    "interpreter": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "urn:llmgov:schema:adr-common:v1#/$defs/NonEmptyString"
+        },
+        "profile": {
+          "$ref": "urn:llmgov:schema:adr-common:v1#/$defs/NonEmptyString"
+        }
+      },
+      "required": ["id", "profile"],
+      "additionalProperties": false
+    },
+    "result": {
+      "enum": ["OK", "DENY", "AMBIGUOUS"]
+    },
+    "rationale": {
+      "$ref": "urn:llmgov:schema:adr-common:v1#/$defs/NonEmptyString"
+    }
+  },
+  "required": [
+    "schema",
+    "attempt_id",
+    "proposal_digest",
+    "decision_owner_id",
+    "request_kind",
+    "assessed_at",
+    "owner_decision_request_path",
+    "owner_decision_request_digest",
+    "response_evidence",
+    "interpreter",
+    "result",
+    "rationale"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "result": {
+            "const": "OK"
+          }
+        },
+        "required": ["result"]
+      },
+      "then": {
+        "properties": {
+          "request_kind": {
+            "const": "approval-or-rejection"
+          }
+        }
+      }
+    }
+  ],
+  "additionalProperties": false
+}

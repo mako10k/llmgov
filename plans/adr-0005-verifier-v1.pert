@@ -1,0 +1,298 @@
+project ADR_0005_VERIFIER:
+  version 6
+  title "ADR-0005 structural verifier v1"
+  description "Implement the Accepted ADR-0005 record profiles and verifier in two stages: a backend-neutral read-only structural verifier first, followed by separately accepted create-only workflow operations. Natural-language interpretation and logical contradiction checking remain caller responsibilities. Sidecar mode (Issue #1), release, deployment, remote writes, pull requests, merge, push, and plan advancement are outside this plan's automatic authority."
+  as_of 2026-08-28
+  duration_unit point
+  finish ADR_0005_VERIFIER_ACCEPTED
+  goal_owner user
+  dag_owner user
+
+milestone ADR_0005_ACCEPTED_INPUT:
+  title "ADR-0005 accepted implementation input"
+  state reached
+
+milestone CONTRACT_READY:
+  title "ADR-0005 conformance contract extracted"
+
+milestone SCHEMAS_READY:
+  title "Closed record schemas published"
+
+milestone IDENTITIES_READY:
+  title "Canonical record identities implemented"
+
+milestone CORE_INPUT:
+  title "Schemas and identities ready for lifecycle work"
+
+milestone LIFECYCLE_READY:
+  title "Pure lifecycle verifier implemented"
+
+milestone READ_ONLY_VERIFIER_READY:
+  title "Read-only repository verifier implemented"
+
+milestone CONFORMANCE_READY:
+  title "Read-only conformance kit passes"
+
+milestone READ_ONLY_REVIEWED:
+  title "Read-only MVP independently reviewed"
+
+milestone READ_ONLY_MVP_ACCEPTED:
+  title "Read-only MVP accepted by decision owner"
+
+milestone WRITE_CONTRACT_READY:
+  title "Create-only workflow contract accepted"
+
+milestone CREATE_ONLY_READY:
+  title "Create-only record operations implemented"
+
+milestone TRANSITION_READY:
+  title "Exact decision transition implemented"
+
+milestone FINAL_CANDIDATE_READY:
+  title "Complete verifier candidate passes conformance"
+
+milestone FINAL_REVIEWED:
+  title "Complete verifier independently reviewed"
+
+milestone ADR_0005_VERIFIER_ACCEPTED:
+  title "ADR-0005 verifier v1 accepted"
+
+resource ENGINEERS:
+  title "Implementation capacity"
+  capacity 1
+
+resource REVIEWERS:
+  title "Independent review capacity"
+  capacity 1
+
+resource CONTRACT_SURFACE:
+  title "Contract definition surface"
+  capacity 1
+
+resource RECORD_SURFACE:
+  title "Record and identity surface"
+  capacity 1
+
+resource REPOSITORY_SURFACE:
+  title "Repository adapter surface"
+  capacity 1
+
+resource WORKFLOW_SURFACE:
+  title "Lifecycle workflow surface"
+  capacity 1
+
+resource ACCEPTANCE_SURFACE:
+  title "Acceptance evidence surface"
+  capacity 1
+
+task CONTRACT_MATRIX ADR_0005_ACCEPTED_INPUT -> CONTRACT_READY:
+  title "Extract the ADR-0005 conformance matrix"
+  description "Record every closed schema member, enum, canonical preimage, cross-record equality, path, mode, time, raw state, derived state, validation phase, and non-goal from the exact Accepted ADR-0005 package. Bind the matrix to Proposal v17 and its accepted review and approval evidence."
+  duration 3p
+  status done
+  priority 100
+  requires:
+    ENGINEERS 1
+    REVIEWERS 1
+    CONTRACT_SURFACE 1
+  source "ADR-0005 Accepted proposal v17"
+
+task SCHEMA_PROFILES CONTRACT_READY -> SCHEMAS_READY:
+  title "Publish closed ADR-0005 JSON Schemas"
+  description "Publish closed schemas for ProposalSnapshot v5, RepositoryUniverse v5, ReviewReport and attestation v2, DecisionRequest v1, DecisionAssessment v2, and ApprovalReceipt v4. Rejected ADR-0004 schemas must not be exposed as current contracts."
+  duration 4p
+  status done
+  priority 95
+  requires:
+    ENGINEERS 1
+    CONTRACT_SURFACE 1
+    RECORD_SURFACE 1
+  source "CONTRACT_MATRIX"
+
+task RAW_IDENTITY_CORE CONTRACT_READY -> IDENTITIES_READY:
+  title "Implement raw JSON and identity core"
+  description "Implement duplicate-aware raw JSON loading, I-JSON checks, reusable RFC 8785 JCS canonicalization, domain-separated record hashes, and backend-neutral byte-reader and address contracts."
+  duration 5p
+  status done
+  priority 95
+  requires:
+    ENGINEERS 1
+    RECORD_SURFACE 1
+  source "CONTRACT_MATRIX"
+
+gate SCHEMA_CORE_INPUT SCHEMAS_READY -> CORE_INPUT:
+  reason "Lifecycle verification requires the closed schemas."
+
+gate IDENTITY_CORE_INPUT IDENTITIES_READY -> CORE_INPUT:
+  reason "Lifecycle verification requires canonical record identities."
+
+task LIFECYCLE_CORE CORE_INPUT -> LIFECYCLE_READY:
+  title "Implement pure lifecycle verification"
+  description "Implement raw review and attempt state validation plus the derived AMBIGUOUS_COMPLETE, RECEIPT_ELIGIBLE, and DECIDED states. Diagnostics must fail closed and preserve the distinction between missing, invalid, stale, denied, and ambiguous evidence."
+  duration 6p
+  status done
+  priority 90
+  requires:
+    ENGINEERS 1
+    RECORD_SURFACE 1
+    WORKFLOW_SURFACE 1
+  source "ADR-0005 lifecycle profiles"
+
+task REPOSITORY_VERIFIER LIFECYCLE_READY -> READ_ONLY_VERIFIER_READY:
+  title "Implement the read-only repository verifier"
+  description "Verify exact repository paths, modes, bytes and hashes; repository exclusions; ADR identifier roots; current and prior review chains; common validation; and Phase B replay through a local filesystem and Git basis reader. This task performs no record or repository writes."
+  duration 7p
+  priority 85
+  requires:
+    ENGINEERS 1
+    REPOSITORY_SURFACE 1
+    WORKFLOW_SURFACE 1
+  source "ADR-0005 structural verification"
+
+task CONFORMANCE_KIT READ_ONLY_VERIFIER_READY -> CONFORMANCE_READY:
+  title "Build the read-only conformance kit"
+  description "Add a golden replay of the accepted Proposal v17 package, the pass-10 invalid-persistence case, adversarial fixtures for every fail-closed branch, and regression coverage for the existing accepted tests."
+  duration 6p
+  priority 80
+  requires:
+    ENGINEERS 1
+    REVIEWERS 1
+    ACCEPTANCE_SURFACE 1
+  source "ADR-0005 accepted and rejected review history"
+
+task READ_ONLY_INDEPENDENT_REVIEW CONFORMANCE_READY -> READ_ONLY_REVIEWED:
+  title "Obtain a fresh independent review of the read-only MVP"
+  description "Have a non-authoring reviewer inspect the full exact candidate and persist findings. Any material correction invalidates the review evidence and requires a fresh full-candidate review."
+  duration 3p
+  priority 75
+  requires:
+    REVIEWERS 1
+    ACCEPTANCE_SURFACE 1
+  source "ADR-0005 independent review gate"
+
+task READ_ONLY_MVP_ACCEPTANCE READ_ONLY_REVIEWED -> READ_ONLY_MVP_ACCEPTED:
+  title "Obtain decision-owner acceptance of the read-only MVP"
+  description "Bind the decision owner's explicit result to the exact reviewed candidate and review report. Review readiness is evidence only and does not substitute for owner acceptance."
+  duration 2p
+  priority 70
+  requires:
+    REVIEWERS 1
+    ACCEPTANCE_SURFACE 1
+  source "ADR-0005 approval lifecycle"
+
+task WRITE_WORKFLOW_CONTRACT READ_ONLY_MVP_ACCEPTED -> WRITE_CONTRACT_READY:
+  title "Define and accept the create-only workflow contract"
+  description "Specify request, assessment, receipt, and transition API and CLI surfaces with preview, expected digest, create-exclusive persistence, and readback. Semantic OK or DENY is supplied by the caller and is never inferred by this tool."
+  duration 3p
+  priority 65
+  requires:
+    ENGINEERS 1
+    REVIEWERS 1
+    CONTRACT_SURFACE 1
+    WORKFLOW_SURFACE 1
+  source "Accepted read-only MVP"
+
+task CREATE_ONLY_OPERATIONS WRITE_CONTRACT_READY -> CREATE_ONLY_READY:
+  title "Implement create-only workflow records"
+  description "Implement create-exclusive DecisionRequest, DecisionAssessment, and ApprovalReceipt operations with immediate readback and common validation. Unknown or ambiguous persistence never retries as create."
+  duration 5p
+  priority 60
+  requires:
+    ENGINEERS 1
+    REPOSITORY_SURFACE 1
+    WORKFLOW_SURFACE 1
+  source "WRITE_WORKFLOW_CONTRACT"
+
+task TRANSITION_OPERATION CREATE_ONLY_READY -> TRANSITION_READY:
+  title "Implement the exact decision transition"
+  description "Implement the exact three-line decision transition with pre- and post-write Phase B replay, expected digest, and proof that every byte outside the approved span is unchanged."
+  duration 5p
+  priority 55
+  requires:
+    ENGINEERS 1
+    REPOSITORY_SURFACE 1
+    WORKFLOW_SURFACE 1
+  source "ADR-0005 decision transition"
+
+task FINAL_CONFORMANCE TRANSITION_READY -> FINAL_CANDIDATE_READY:
+  title "Run complete lifecycle conformance"
+  description "Cover all lifecycle branches, races, create-exclusive behavior, overwrite refusal, backend neutrality, documentation, and CLI contracts for the complete verifier candidate."
+  duration 5p
+  priority 50
+  requires:
+    ENGINEERS 1
+    REVIEWERS 1
+    ACCEPTANCE_SURFACE 1
+  source "ADR-0005 complete verifier candidate"
+
+task FINAL_INDEPENDENT_REVIEW FINAL_CANDIDATE_READY -> FINAL_REVIEWED:
+  title "Obtain a fresh independent full-candidate review"
+  description "Have a non-authoring reviewer inspect the complete exact candidate and persist a digest-bound report. Material changes require another full review."
+  duration 3p
+  priority 45
+  requires:
+    REVIEWERS 1
+    ACCEPTANCE_SURFACE 1
+  source "ADR-0005 independent review gate"
+
+task FINAL_ACCEPTANCE FINAL_REVIEWED -> ADR_0005_VERIFIER_ACCEPTED:
+  title "Obtain decision-owner acceptance of ADR-0005 verifier v1"
+  description "Record an explicit owner decision for the exact independently reviewed candidate. Release, deployment, pull request, merge, and push remain separately authorized actions."
+  duration 2p
+  priority 40
+  requires:
+    REVIEWERS 1
+    ACCEPTANCE_SURFACE 1
+  source "ADR-0005 approval lifecycle"
+
+work_event WE-9a9c64b229f5883812e4f3ddbb9ca5716262139fcbc91b8c58f705746de80935:
+  model 1
+  task CONTRACT_MATRIX
+  kind start
+  occurred_at 2026-08-28T13:32:46+09:00
+  planned_value 3p
+
+work_event WE-9627caf663f1f97ca3d2d4f64a30c12284964f848eb9509bbb8858b80000a200:
+  model 1
+  task CONTRACT_MATRIX
+  kind finish
+  occurred_at 2026-08-28T13:42:44+09:00
+
+work_event WE-a4ef4ad3b9326d3efac85278c518b63aae2ea5c1b5a82859b28a59a8f3fc835c:
+  model 1
+  task RAW_IDENTITY_CORE
+  kind start
+  occurred_at 2026-08-28T13:43:19+09:00
+  planned_value 5p
+
+work_event WE-77ce294de5b82332b61923248b50e023b4130c9ac2507cfd96ef682ebdb7faf6:
+  model 1
+  task RAW_IDENTITY_CORE
+  kind finish
+  occurred_at 2026-08-28T13:48:08+09:00
+
+work_event WE-b0563bb269e3416eb015a40ed4cc440ba75bbc1e20fb9b203d22584e26e69e10:
+  model 1
+  task SCHEMA_PROFILES
+  kind start
+  occurred_at 2026-08-28T13:49:51+09:00
+  planned_value 4p
+
+work_event WE-4ea98d4b45fe23ed1c1c3f3d29941e478f73bfbfaf47abe2b4d45fc2347a3baa:
+  model 1
+  task SCHEMA_PROFILES
+  kind finish
+  occurred_at 2026-08-28T13:57:26+09:00
+
+work_event WE-7a6e61598a95cb00c65a59dd59fdac0aa985cdc9b182c795a8d1e11b04367539:
+  model 1
+  task LIFECYCLE_CORE
+  kind start
+  occurred_at 2026-08-28T13:58:39+09:00
+  planned_value 6p
+
+work_event WE-7de169517b9d5c7fe040021b35c979832d4294ce1b337550a46d2d5e7d6cbb3a:
+  model 1
+  task LIFECYCLE_CORE
+  kind finish
+  occurred_at 2026-08-28T14:02:38+09:00

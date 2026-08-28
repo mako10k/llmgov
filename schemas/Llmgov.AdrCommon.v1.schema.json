@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:llmgov:schema:adr-common:v1",
+  "title": "Llmgov ADR governance common definitions v1",
+  "$defs": {
+    "NonEmptyString": {
+      "type": "string",
+      "minLength": 1
+    },
+    "Sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "Timestamp": {
+      "type": "string",
+      "minLength": 1,
+      "format": "date-time"
+    },
+    "RepositoryPath": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?!/)(?!.*//)(?!.*\\\\)(?!.*[?*\\[\\]{}])(?!(?:.*/)?\\.{1,2}(?:/|$))[^/\\u0000]+(?:/[^/\\u0000]+)*$"
+    },
+    "FileMode": {
+      "enum": ["100644", "100755"]
+    },
+    "AdrId": {
+      "type": "string",
+      "pattern": "^ADR-[0-9]{4}$"
+    },
+    "AttemptId": {
+      "type": "string",
+      "pattern": "^attempt-[0-9]{3,}$"
+    },
+    "GitBasis": {
+      "oneOf": [
+        {
+          "const": "unborn-head"
+        },
+        {
+          "type": "string",
+          "pattern": "^commit:(?:[0-9a-f]{40}|[0-9a-f]{64})$"
+        }
+      ]
+    },
+    "UniqueNonEmptyStrings": {
+      "type": "array",
+      "items": {
+        "$ref": "urn:llmgov:schema:adr-common:v1#/$defs/NonEmptyString"
+      },
+      "uniqueItems": true
+    },
+    "UniquePaths": {
+      "type": "array",
+      "items": {
+        "$ref": "urn:llmgov:schema:adr-common:v1#/$defs/RepositoryPath"
+      },
+      "uniqueItems": true
+    },
+    "UniqueSha256Values": {
+      "type": "array",
+      "items": {
+        "$ref": "urn:llmgov:schema:adr-common:v1#/$defs/Sha256"
+      },
+      "uniqueItems": true
+    },
+    "InlineUtf8Evidence": {
+      "type": "object",
+      "properties": {
+        "capture_profile": {
+          "const": "llmgov.inline-utf8-text/v1"
+        },
+        "media_type": {
+          "const": "text/plain;charset=utf-8"
+        },
+        "content": {
+          "$ref": "urn:llmgov:schema:adr-common:v1#/$defs/NonEmptyString"
+        },
+        "content_sha256": {
+          "$ref": "urn:llmgov:schema:adr-common:v1#/$defs/Sha256"
+        }
+      },
+      "required": ["capture_profile", "media_type", "content", "content_sha256"],
+      "additionalProperties": false
+    },
+    "ReviewerFreshnessV1": {
+      "type": "object",
+      "properties": {
+        "profile": {
+          "const": "fresh-non-authoring/v1"
+        },
+        "did_not_author": {
+          "const": true
+        },
+        "did_not_review_prior_snapshot": {
+          "const": true
+        },
+        "legacy_reviews_not_performed": {
+          "const": true
+        },
+        "unidentified_prior_review_sentinels": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^unidentified:[^:]+:[1-9][0-9]*$"
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "profile",
+        "did_not_author",
+        "did_not_review_prior_snapshot",
+        "legacy_reviews_not_performed",
+        "unidentified_prior_review_sentinels"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

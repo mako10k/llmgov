@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:llmgov:schema:review-report:v2",
+  "title": "Llmgov ReviewReport v2",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "llmgov.review-report/v2"
+    },
+    "proposal_digest": {
+      "$ref": "urn:llmgov:schema:adr-common:v1#/$defs/Sha256"
+    },
+    "reviewer_id": {
+      "$ref": "urn:llmgov:schema:adr-common:v1#/$defs/NonEmptyString"
+    },
+    "reviewer_freshness": {
+      "$ref": "urn:llmgov:schema:adr-common:v1#/$defs/ReviewerFreshnessV1"
+    },
+    "reviewed_at": {
+      "$ref": "urn:llmgov:schema:adr-common:v1#/$defs/Timestamp"
+    },
+    "scope_complete": {
+      "type": "boolean"
+    },
+    "blocking_finding_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "verdict": {
+      "enum": ["NOT_REVIEWABLE", "BLOCKED", "READY_FOR_OWNER_DECISION"]
+    },
+    "body_path": {
+      "$ref": "urn:llmgov:schema:adr-common:v1#/$defs/RepositoryPath"
+    },
+    "body_byte_sha256": {
+      "$ref": "urn:llmgov:schema:adr-common:v1#/$defs/Sha256"
+    },
+    "prior_report_digests": {
+      "$ref": "urn:llmgov:schema:adr-common:v1#/$defs/UniqueSha256Values"
+    }
+  },
+  "required": [
+    "schema",
+    "proposal_digest",
+    "reviewer_id",
+    "reviewer_freshness",
+    "reviewed_at",
+    "scope_complete",
+    "blocking_finding_count",
+    "verdict",
+    "body_path",
+    "body_byte_sha256",
+    "prior_report_digests"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "scope_complete": {
+            "const": false
+          }
+        },
+        "required": ["scope_complete"]
+      },
+      "then": {
+        "properties": {
+          "verdict": {
+            "const": "NOT_REVIEWABLE"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "scope_complete": {
+            "const": true
+          },
+          "blocking_finding_count": {
+            "minimum": 1
+          }
+        },
+        "required": ["scope_complete", "blocking_finding_count"]
+      },
+      "then": {
+        "properties": {
+          "verdict": {
+            "const": "BLOCKED"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "scope_complete": {
+            "const": true
+          },
+          "blocking_finding_count": {
+            "const": 0
+          }
+        },
+        "required": ["scope_complete", "blocking_finding_count"]
+      },
+      "then": {
+        "properties": {
+          "verdict": {
+            "const": "READY_FOR_OWNER_DECISION"
+          }
+        }
+      }
+    }
+  ],
+  "additionalProperties": false
+}
