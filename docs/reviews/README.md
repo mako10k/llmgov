@@ -1,20 +1,18 @@
 # Independent ADR reviews
 
 This directory stores review evidence. The repository-wide procedure in
-[ADR-0005](../adr/0005-independent-pre-approval-review-gate.md) is Proposed and
-is not active policy. Review of ADR-0005 itself proceeds under the direct
-decision-owner instructions E-0401 and E-0409.
-E-0413 supplied eight blocking correction requirements. E-0414 is the latest
-faithfully attested full-snapshot `BLOCKED` review and adds four lifecycle and
-historical-reproducibility corrections. E-0415 records that the later v12
-review body was READY but its create-only report persistence failed before
-attestation; v12 cannot open an owner-decision route. E-0416 required raw
-attempt presence states to be separated from derived validation conclusions.
-E-0417 requires Phase B to revalidate every ApprovalReceipt source binding.
-E-0418 is the latest faithfully attested `BLOCKED` review and requires direct
-root proposal and decision-owner equalities throughout the request replay
-chain. E-0419 is the latest faithfully attested `BLOCKED` review and requires
-an explicit ADR-ID root bound across metadata, heading, path, and registry.
+[ADR-0005](../adr/0005-independent-pre-approval-review-gate.md) is Accepted and
+is active architectural policy for future ADR decisions. Proposal v17 received
+a fresh, faithfully attested `READY_FOR_OWNER_DECISION` review and an exact
+owner-decision chain ending in an `OK`
+[ApprovalReceipt](../approvals/adr-0005-attempt-001-receipt.json).
+
+Earlier review bodies, reports, failed outputs, and attestations remain
+immutable historical evidence. E-0413 through E-0419 record the blocking
+requirements that were resolved before Proposal v17. Closed schemas and a
+deterministic structural verifier remain follow-up implementation work; review
+readiness and ADR acceptance remain distinct from release, deployment, or
+other external-write authority.
 
 ## Verdicts
 
