@@ -8,7 +8,7 @@
 - Related Claims: C-0501, C-0502, C-0503, C-0504, C-0505, C-0506,
   C-0507, C-0508
 - Related Evidence: E-0501, E-0502, E-0503, E-0504, E-0505, E-0506,
-  E-0507, E-0508, E-0509, E-0510, E-0511
+  E-0507, E-0508, E-0509, E-0510, E-0511, E-0512
 - Related Reviews: docs/reviews/adr-0006/README.md
 - Reviewed Proposal: Pending
 - Approval Receipt: Pending
@@ -207,9 +207,11 @@ preserve every governance digest and verification result.
 
 The authority-root record is closed and contains exactly `schema`,
 `governance_domain_id`, `policy_bindings`, and `authority_id`.
-`policy_bindings` is a sorted, duplicate-free non-empty array of closed objects
-containing exactly `policy_id` and `policy_digest`. A proposal may name one
-binding, but the verifier requires exact membership in the external root.
+`policy_bindings` is a non-empty array of closed objects containing exactly
+`policy_id` and `policy_digest`, sorted in ascending Unicode code-point order by
+unique `policy_id`. Repeating a `policy_id` is invalid regardless of whether
+the associated digest is equal or different. A proposal may name one binding,
+but the verifier requires exact membership in the external root.
 Each portable `policy_id` resolves to exact immutable bytes and the kernel
 recomputes `ReviewerEligibilityPolicyDigest`.
 
@@ -293,6 +295,20 @@ The domain inventory, manifest, generation-zero seal, and current head must all
 resolve and cross-bind the same lineage. Cycles, gaps, changed prior events, or
 a changed genesis digest fail closed.
 
+For every legacy manifest, the set of unique event IDs in
+`ordered_legacy_events` equals the union of every manifest-inventory `event_ids`
+set. Each inventory event ID resolves to exactly one `LEGACY_REVIEW` event in
+that array, and every ordered event is referenced by at least one
+`lineage-review` or `lineage-support` item. For each event, the evidence-set
+`source_items` equal exactly the reverse-reference set of inventory items whose
+`event_ids` contain that event; consequently, the union of all evidence-set
+source items equals exactly all manifest `lineage-review` and
+`lineage-support` items. A dangling inventory reference, an orphan ordered
+event, a multiply defined event ID, or either direction of source-set mismatch
+is invalid. When `ordered_legacy_events` is empty, all inventory `event_ids`
+sets are empty, there are no `lineage-review` or `lineage-support` inventory
+items, and there is no legacy evidence set.
+
 Each event is a closed object containing exactly `sequence`, `event_id`,
 `kind`, `attempt_id`, `proposal_digest`, `reviewer_id`, `record_bindings`, and
 `failure`. `record_bindings` is a role-sorted, duplicate-free array of
@@ -338,8 +354,10 @@ Binding roles and cardinality are closed by event kind:
 
 - `LEGACY_REVIEW` has exactly one `legacy-evidence-set`, zero or one
   `legacy-body`, zero or one `historical-review-report`, zero or one
-  `historical-attestation`, and at least one of body or report. The evidence-set
-  binding uses only `LegacyReviewEvidenceSetDigest`; its separate
+  `historical-attestation`, and at least one of body or report. A historical
+  attestation is permitted only when a historical v2 report binding is also
+  present. The evidence-set binding uses only
+  `LegacyReviewEvidenceSetDigest`; its separate
   `byte_sha256` binds stored bytes. That closed record contains exactly `schema`,
   `governance_domain_id`, `lineage_id`, `event_id`, and `source_items`;
   source items are sorted by unique `path` and contain exactly `path`, `mode`,
@@ -374,6 +392,26 @@ uses its exact ProposalDigest. A body-only legacy event has
 `attempt_id=legacy:<legacy-evidence-set-record-digest>`; otherwise
 `proposal_digest` is never null. A legacy attempt ID occurs in exactly one
 `LEGACY_REVIEW` event.
+
+Structured legacy equality is direct and closed. If a
+`historical-review-report` binding is present, it resolves exactly one admitted
+v1 or v2 report; the event `proposal_digest` and `reviewer_id` equal the parsed
+report values, and the binding `record_digest` equals the recomputed historical
+ReviewReportDigest. The report `body_path` identifies exactly one evidence-set
+source item whose `byte_sha256` equals `body_byte_sha256`; when a `legacy-body`
+binding is present, it names that same source item's `record_id` and byte hash.
+If a `historical-attestation` binding is present, it resolves exactly one
+admitted v2 attestation and the paired report is v2. Its `proposal_digest` and
+`reviewer_id` equal both the paired report and the enclosing event directly.
+Its `reviewer_freshness`, `scope_complete`, `blocking_finding_count`, and
+`verdict` equal the paired report directly. Its `body_path` and
+`body_byte_sha256` equal both the paired report and the exact body source item
+directly; `review_report_digest` equals the recomputed report digest; and
+`report_record_path` equals the evidence-set source-item path named by the
+report binding. Its own binding digest equals the recomputed historical
+ReviewPersistenceAttestationDigest. If no historical report is present, no
+historical attestation is permitted and the body-only null-proposal and
+deterministic-attempt rules above apply.
 
 The exact prior reviewer set is derived from every `LEGACY_REVIEW` and
 `REVIEWER_RESERVED` event in the authenticated head before the current
@@ -639,10 +677,12 @@ Request v2 retains request v1, replaces its schema, and adds exactly
 `eligibility_policy_digest`, `eligibility_evidence_set_digest`,
 `eligibility_assessment_digest`, `prior_lineage_seal_digest`,
 `reservation_seal_digest`, and `completion_seal_digest`. Owner assessment v3
-retains owner assessment v2, replaces its schema, and adds the same nine
-members. Receipt v5 retains receipt v4, replaces its schema, and adds the same
-nine members. All inherited members remain required and unknown members are
-rejected.
+retains owner assessment v2, replaces its schema, and adds those nine members
+plus `review_report_digest` and
+`review_persistence_attestation_digest`. Receipt v5 retains receipt v4,
+replaces its schema, and adds the same nine lineage/root members added to the
+request; its inherited v4 members already include both review digests. All
+inherited and added members remain required and unknown members are rejected.
 
 Direct equality is closed by this canonical-source matrix; transitive equality
 through another record is never a substitute:
@@ -654,9 +694,9 @@ through another record is never a substitute:
 | `domain_lineage_inventory_digest` | authenticated full-domain inventory | ProposalSnapshot, report freshness, attestation, request, owner assessment, receipt |
 | `lineage_id` | recomputed LineageIdDigest | inventory entry, manifest, every seal, ProposalSnapshot, assessment, report, attestation, request, owner assessment, receipt |
 | `eligibility_policy_digest` | exact member of the external authority root | ProposalSnapshot, eligibility records, report freshness, attestation, request, owner assessment, receipt |
-| `eligibility_evidence_set_digest` | recomputed live evidence set | assessment, reservation event, report freshness, attestation, request, owner assessment, receipt |
-| `eligibility_assessment_digest` | recomputed live `OK` assessment | reservation event, report freshness, attestation, request, owner assessment, receipt |
-| `prior_lineage_seal_digest` | ProposalSnapshot claim equal to the authenticated head before reservation | reservation event, report freshness, attestation, request, owner assessment, receipt |
+| `eligibility_evidence_set_digest` | recomputed live evidence set | assessment; reservation event's unique `eligibility-evidence-set` binding `record_digest`; report freshness; attestation; request; owner assessment; receipt |
+| `eligibility_assessment_digest` | recomputed live `OK` assessment | reservation event's unique `eligibility-assessment` binding `record_digest`; report freshness; attestation; request; owner assessment; receipt |
+| `prior_lineage_seal_digest` | ProposalSnapshot claim equal to the authenticated head before reservation | reservation seal's `previous_seal_digest`; report freshness; attestation; request; owner assessment; receipt |
 | `reservation_seal_digest` | recomputed seal containing the current reservation | report freshness, attestation, request, owner assessment, receipt |
 | `completion_seal_digest` | recomputed `REVIEW_COMPLETED` seal equal to the authenticated current head | request, owner assessment, receipt |
 | `review_report_digest` | recomputed ReviewReport v3 | attestation, request, owner assessment, receipt |
@@ -897,6 +937,14 @@ Neutral:
   review independence, profile inventory, precedence direction, and equality
   gaps. The exact report is
   [`docs/reviews/adr-0006/pass-03-three-scope-review.md`](../reviews/adr-0006/pass-03-three-scope-review.md).
+- **E-0512:** ADR-0006 pass-04 at commit
+  `46bdcc94afd41257576a56d07f941723ee28741b` and ADR byte SHA-256
+  `344a5e2df7fc3f03532324b8a2f143d59b5176976895a0cc148aae72067426b1`
+  returned integrated `FAIL`. It supported the staged read-only/activation
+  separation but identified incomplete legacy reference closure and structured
+  equality, an impossible matrix locator, missing owner-assessment members, and
+  an under-specified policy-binding order/key contract. The exact report is
+  [`docs/reviews/adr-0006/pass-04-three-scope-review.md`](../reviews/adr-0006/pass-04-three-scope-review.md).
 
 - **C-0501 📜❌:** Current role-filtered report discovery does not satisfy
   ADR-0005's exact selected-dependency requirement.
@@ -912,7 +960,7 @@ Neutral:
   append-only reservation seal is the proposed mechanism for removing the
   author-controlled completeness boundary. This Claim does not assert
   sufficiency; exact-candidate review evidence is separate.
-  - References: E-0503, E-0505, E-0506, E-0509, E-0510, E-0511.
+  - References: E-0503, E-0505, E-0506, E-0509, E-0510, E-0511, E-0512.
 - **C-0505 📜❌:** Three-line transitions require phase-neutral body prose
   to produce an internally coherent after-image.
   - References: E-0501, E-0502.
@@ -924,7 +972,7 @@ Neutral:
   proposed to preserve existing ADR outcomes without granting implicit cutover
   authority. This Claim does not assert sufficiency; exact-candidate review
   evidence is separate.
-  - References: E-0507, E-0509, E-0510, E-0511.
+  - References: E-0507, E-0509, E-0510, E-0511, E-0512.
 - **C-0508 📜➖:** Exact commands are necessary to reproduce aggregate
   conformance counts.
   - References: E-0508.
@@ -942,9 +990,11 @@ If Accepted, implementation requires:
   attestation, request, assessment, and receipt;
 - adversarial tests for incomplete genesis, role reassignment, report deletion,
   schema reclassification, prior reviewer omission, self-issued policy, seal
-  rollback, lineage omission, event-ID collision, unterminated attempts,
-  zero-output abortion, backend migration, precedence ambiguity, historical
-  profile pairs, and eligibility evidence `UNKNOWN`; and
+  rollback, lineage omission, dangling and orphan event references, event-ID
+  collision, duplicate policy IDs, structured legacy equality mismatch,
+  unterminated attempts, zero-output abortion, matrix-locator mismatch, backend
+  migration, precedence ambiguity, historical profile pairs, and eligibility
+  evidence `UNKNOWN`; and
 - conformance evidence containing exact commands and runtime versions.
 
 The existing v5 read-only verifier remains a historical replay candidate. A v6
